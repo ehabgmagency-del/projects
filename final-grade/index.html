@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final grade calculator · what you need on the exam</title>
+<meta name="title-en" data-title-en="Final grade calculator · what you need on the exam" data-title-ar="حاسبة درجة الفاينل · الدرجة اللي محتاجها في الامتحان">
+<meta name="description" content="Free final grade calculator: enter your grade so far and how much the final is worth, and see exactly what score you need to reach your target, or what grade a final score gives you. Runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/final-grade/">
+<meta property="og:title" content="Final grade calculator · what you need on the exam">
+<meta property="og:description" content="The exact score you need on the final to reach your target, and the grade a final score gives you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/final-grade/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:34px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .big{font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Final grade calculator","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"What score you need on the final exam to reach a target grade, and what overall grade a final score gives you.","url":"https://ehabgmagency-del.github.io/projects/final-grade/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is the needed final score worked out?","acceptedAnswer":{"@type":"Answer","text":"Your overall grade is the grade so far multiplied by the weight of the work already done, plus the final score multiplied by the weight of the final. Set the overall grade to your target and solve for the final score. That is one subtraction and one division, and the calculator does both."}},
+{"@type":"Question","name":"Why does a heavier final change so much?","acceptedAnswer":{"@type":"Answer","text":"The weight is the multiplier on both sides. When the final is worth half the course, each mark on it moves your overall grade by half a mark, so a weak grade so far drags less and a strong one helps less. When it is worth a fifth, the rest of your work already decides four fifths of the result."}},
+{"@type":"Question","name":"What if the score I need is above 100?","acceptedAnswer":{"@type":"Answer","text":"Then that target is out of reach for this course with the grades you have. The calculator shows the best grade still possible, which is what you actually have to work with."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What do you need on the final?" data-ar="محتاج كام في الفاينل؟">What do you need on the final?</h1>
+  <p class="sub" data-en="Put in your grade so far and how much the final is worth. This gives the exact score you need for the grade you want, or the grade a final score will give you, and what is still possible either way." data-ar="اكتب درجتك لحد دلوقتي والفاينل بيساوي كام من المادة. الحاسبة بتقولك الدرجة اللي محتاجها بالظبط للدرجة اللي عايزها، أو الدرجة اللي هتطلعلك لو جبت كذا، وإيه اللي لسه ممكن في الحالتين.">Put in your grade so far and how much the final is worth. This gives the exact score you need for the grade you want, or the grade a final score will give you, and what is still possible either way.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field">
+        <label for="cur" data-en="Grade so far (%)" data-ar="درجتك لحد دلوقتي (%)">Grade so far (%)</label>
+        <input type="number" id="cur" min="0" max="100" step="0.5" value="78" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="wt" data-en="Final is worth (%)" data-ar="الفاينل بيساوي (%)">Final is worth (%)</label>
+        <input type="number" id="wt" min="1" max="100" step="1" value="40" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="val" id="valLabel" data-en="Target grade (%)" data-ar="الدرجة اللي عايزها (%)">Target grade (%)</label>
+        <input type="number" id="val" min="0" max="100" step="0.5" value="85" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="One formula, both directions" data-ar="معادلة واحدة في الاتجاهين">One formula, both directions</h2>
+    <p data-en="Your overall grade is a weighted average of two numbers: the work already marked and the final. Multiply the grade so far by the share of the course it covers, multiply the final score by the share the final covers, add them, and you have the result. This page runs that sum forwards when you know your final score, and backwards when you know the grade you want, which is one subtraction and one division." data-ar="درجتك النهائية متوسط مرجّح لرقمين: الشغل اللي اتقيّم والامتحان النهائي. اضرب درجتك الحالية في نسبة المادة اللي بتغطيها، واضرب درجة الفاينل في نسبة الفاينل، اجمعهم، تطلع النتيجة. الصفحة بتحسب الجمع ده للأمام لو عارف درجة الفاينل، وللخلف لو عارف الدرجة اللي عايزها، وهي عملية طرح وقسمة واحدة.">Your overall grade is a weighted average of two numbers: the work already marked and the final. Multiply the grade so far by the share of the course it covers, multiply the final score by the share the final covers, add them, and you have the result. This page runs that sum forwards when you know your final score, and backwards when you know the grade you want, which is one subtraction and one division.</p>
+
+    <h2 style="margin-top:26px" data-en="Why the weight is the whole story" data-ar="ليه النسبة هي الحكاية كلها">Why the weight is the whole story</h2>
+    <p data-en="A final worth 60 percent of the course moves your grade by 0.6 of every mark on it, in both directions. That cuts two ways: a bad term matters less, and a good term protects you less. When the final is worth a fifth, four fifths of the result is already decided and the exam can only nudge it. Knowing which situation you are in is the difference between studying for a target and studying for damage control." data-ar="فاينل بيساوي 60% من المادة بيحرك درجتك بـ0.6 من كل درجة فيه، في الاتجاهين. وده بيقطع من الناحيتين: الترم الضعيف بيأثر أقل، والترم القوي بيحميك أقل. لما الفاينل يبقى خُمس المادة، أربعة أخماس النتيجة اتحددت خلاص والامتحان بيفرّق شوية بس. تعرف انت في أنهي حالة هو الفرق بين مذاكرة لهدف ومذاكرة لتقليل الخسارة.">A final worth 60 percent of the course moves your grade by 0.6 of every mark on it, in both directions. That cuts two ways: a bad term matters less, and a good term protects you less. When the final is worth a fifth, four fifths of the result is already decided and the exam can only nudge it. Knowing which situation you are in is the difference between studying for a target and studying for damage control.</p>
+
+    <h2 style="margin-top:26px" data-en="What the number does not include" data-ar="الرقم مش بيشمل إيه">What the number does not include</h2>
+    <ul>
+      <li data-en="Rounding rules and grade bands, which are set by the school and differ. The percentage here is exact; the letter is not." data-ar="قواعد التقريب وحدود التقديرات، ودي بتحددها المدرسة وبتختلف. النسبة هنا مضبوطة، لكن التقدير الحرفي مش محسوب.">Rounding rules and grade bands, which are set by the school and differ. The percentage here is exact; the letter is not.</li>
+      <li data-en="Dropped marks, bonus points and coursework still to be handed in. Enter the grade you expect to have, not the one you have now." data-ar="الدرجات الملغية والنقط الإضافية والشغل اللي لسه هيتسلم. اكتب الدرجة اللي متوقع تكون عليها، مش اللي عليها دلوقتي.">Dropped marks, bonus points and coursework still to be handed in. Enter the grade you expect to have, not the one you have now.</li>
+      <li data-en="Minimum pass rules that sit outside the average, such as a pass mark on the final itself." data-ar="شروط النجاح المنفصلة عن المتوسط، زي لازم تجيب حد أدنى في الفاينل نفسه.">Minimum pass rules that sit outside the average, such as a pass mark on the final itself.</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Is the grade so far a percentage of the whole course or of the work done?" data-ar="درجتي لحد دلوقتي نسبة من المادة كلها ولا من اللي اتقيّم؟">Is the grade so far a percentage of the whole course or of the work done?</b><br>
+      <span data-en="Of the work done. A 78 means you averaged 78 on everything marked so far, whatever share of the course that is." data-ar="من اللي اتقيّم. 78 معناها متوسطك 78 على كل اللي اتقيّم لحد دلوقتي، مهما كانت نسبته من المادة.">Of the work done. A 78 means you averaged 78 on everything marked so far, whatever share of the course that is.</span></p>
+    <p><b data-en="What if I need more than 100?" data-ar="لو محتاج أكتر من 100؟">What if I need more than 100?</b><br>
+      <span data-en="That target is gone for this course. The tool shows the best grade still reachable so you can pick a real one." data-ar="الهدف ده خرج بره المادة دي. الأداة بتوريك أعلى درجة لسه ممكنة عشان تختار هدف حقيقي.">That target is gone for this course. The tool shows the best grade still reachable so you can pick a real one.</span></p>
+    <p><b data-en="Does a high final score always raise my grade?" data-ar="درجة عالية في الفاينل بترفع درجتي دايمًا؟">Does a high final score always raise my grade?</b><br>
+      <span data-en="Only above your current average. Below it, the final pulls the average down, however good it looks on its own." data-ar="بس لو أعلى من متوسطك الحالي. أقل منه، الفاينل بينزّل المتوسط مهما كانت الدرجة شكلاها كويسة.">Only above your current average. Below it, the final pulls the average down, however good it looks on its own.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out');
+  var tabsEl=document.getElementById('tabs');
+  var hintEl=document.getElementById('hint');
+  var valLabel=document.getElementById('valLabel');
+  var curEl=document.getElementById('cur'), wtEl=document.getElementById('wt'), valEl=document.getElementById('val');
+  var state={cur:78, wt:40, val:85, tab:'need'};
+
+  var T={
+    en:{
+      tabNeed:'What do I need?', tabGot:'What did I get?',
+      hintNeed:'The grade so far is your average on the work already marked. The final is worth the rest of the course.',
+      hintGot:'Enter the score you think you got on the final to see the overall grade it gives you.',
+      labelTarget:'Target grade (%)', labelFinal:'Your final score (%)',
+      needVerdict:'You need {p} on the final', gotVerdict:'Your overall grade is {p}',
+      needOk:'That is {gap} your current average. Aim for it and check the table below for what each score gives you.',
+      needSecured:'Already secured: even a zero on the final leaves you at {min}.',
+      needImpossible:'Not reachable. The best you can finish with is {max}, and that needs 100 on the final.',
+      impossibleH:'That target is out of reach',
+      gotSub:'{a} from the work so far and {b} from the final.',
+      kpiSoFar:'Grade so far', kpiFinal:'Final score', kpiOverall:'Overall grade',
+      kpiMax:'Best possible', kpiMin:'Worst possible', kpiWeight:'Final weight',
+      onFinal:'on the final exam', overallIs:'overall for the course',
+      tableH:'Every final score, and the grade it gives you', colFinal:'Final score', colOverall:'Overall grade', colNote:'',
+      note:'Overall grade = grade so far × (1 − weight) + final score × weight. Rounded to one decimal.',
+      bad:'Enter a grade, a weight above zero, and a target.',
+      pts:'points', above:'above', below:'below', same:'level with'
+    },
+    ar:{
+      tabNeed:'محتاج كام؟', tabGot:'جبت كام؟',
+      hintNeed:'درجتك لحد دلوقتي هي متوسطك على اللي اتقيّم. الفاينل بيساوي باقي المادة.',
+      hintGot:'اكتب الدرجة اللي متوقع إنك جبتها في الفاينل عشان تشوف الدرجة النهائية.',
+      labelTarget:'الدرجة اللي عايزها (%)', labelFinal:'درجتك في الفاينل (%)',
+      needVerdict:'محتاج {p} في الفاينل', gotVerdict:'درجتك النهائية {p}',
+      needOk:'ده {gap} متوسطك الحالي. استهدف الرقم ده وشوف الجدول تحت كل درجة بتطلع إيه.',
+      needSecured:'مضمونة خلاص: حتى لو جبت صفر في الفاينل هتخلص على {min}.',
+      needImpossible:'مش ممكن. أعلى حاجة تقدر تخلص بيها {max}، وده محتاج 100 في الفاينل.',
+      impossibleH:'الهدف ده بره المتناول',
+      gotSub:'{a} من الشغل لحد دلوقتي و{b} من الفاينل.',
+      kpiSoFar:'درجتك لحد دلوقتي', kpiFinal:'درجة الفاينل', kpiOverall:'الدرجة النهائية',
+      kpiMax:'أعلى ممكن', kpiMin:'أقل ممكن', kpiWeight:'وزن الفاينل',
+      onFinal:'في الفاينل', overallIs:'الدرجة النهائية للمادة',
+      tableH:'كل درجة فاينل، والدرجة اللي بتطلعلك', colFinal:'درجة الفاينل', colOverall:'الدرجة النهائية', colNote:'',
+      note:'الدرجة النهائية = درجتك × (1 − وزن الفاينل) + درجة الفاينل × وزن الفاينل. مقرّبة لرقم عشري.',
+      bad:'اكتب درجة ووزن أكبر من صفر وهدف.',
+      pts:'درجة', above:'أعلى من', below:'أقل من', same:'زي'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function t(k){ return T[lang()][k]; }
+  function iso(s){ return '\u2066'+s+'\u2069'; }
+  function fill(s,map){ return s.replace(/\{(\w+)\}/g,function(m,k){ return (k in map)?map[k]:m; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function n1(x){ return new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).format(x); }
+  function n0(x){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(x); }
+
+  function buildTabs(){
+    tabsEl.innerHTML='';
+    [['need',t('tabNeed')],['got',t('tabGot')]].forEach(function(pair){
+      var b=document.createElement('button');
+      b.textContent=pair[1];
+      b.setAttribute('aria-pressed', state.tab===pair[0]);
+      b.onclick=function(){ state.tab=pair[0]; buildTabs(); render(); };
+      tabsEl.appendChild(b);
+    });
+    valLabel.textContent = state.tab==='need' ? t('labelTarget') : t('labelFinal');
+    hintEl.textContent = state.tab==='need' ? t('hintNeed') : t('hintGot');
+  }
+
+  function render(){
+    var cur=+state.cur, wt=+state.wt, val=+state.val;
+    if(!(wt>0)||wt>100||!(cur>=0)||!(val>=0)){ out.innerHTML='<p class="hint">'+esc(t('bad'))+'</p>'; return; }
+    var w=wt/100;
+    var maxGrade=cur*(1-w)+100*w;
+    var minGrade=cur*(1-w);
+
+    var html='';
+
+    if(state.tab==='need'){
+      var need=(val-cur*(1-w))/w;
+      var cls, h3, p;
+      if(need<=0){
+        cls='v-ok'; h3=esc(t('onFinal'));
+        p=fill(t('needSecured'),{min:'<b>'+iso(n1(minGrade)+'%')+'</b>'});
+      } else if(need>100){
+        cls='v-bad'; h3=esc(t('impossibleH'));
+        p=fill(t('needImpossible'),{max:'<b>'+iso(n1(maxGrade)+'%')+'</b>'});
+      } else {
+        cls = need>90 ? 'v-warn' : 'v-ok';
+        h3=esc(t('onFinal'));
+        var gap=Math.abs(need-cur), word = need>cur? t('above') : (need<cur? t('below') : t('same'));
+        p=fill(t('needOk'),{gap:'<b>'+iso(n1(gap)+' '+t('pts'))+'</b> '+word});
+      }
+      html+='<div class="verdict '+cls+'"><span class="badge">'+esc(t('tabNeed'))+'</span><div>'
+          + '<div class="big">'+iso((need>100? '100+': n1(Math.max(0,need)))+'%')+'</div>'
+          + '<h3 style="margin-top:8px">'+h3+'</h3><p>'+p+'</p></div></div>';
+    } else {
+      var overall=cur*(1-w)+val*w;
+      var fromWork=cur*(1-w), fromFinal=val*w;
+      html+='<div class="verdict v-ok"><span class="badge">'+esc(t('tabGot'))+'</span><div>'
+          + '<div class="big">'+iso(n1(overall)+'%')+'</div>'
+          + '<h3 style="margin-top:8px">'+esc(t('overallIs'))+'</h3>'
+          + '<p>'+fill(t('gotSub'),{a:'<b>'+iso(n1(fromWork)+' '+t('pts'))+'</b>',b:'<b>'+iso(n1(fromFinal)+' '+t('pts'))+'</b>'})+'</p>'
+          + '</div></div>';
+    }
+
+    html+='<div class="kpis" style="margin-top:16px">'
+        + '<div class="kpi"><span>'+esc(t('kpiSoFar'))+'</span><strong>'+iso(n1(cur)+'%')+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kpiWeight'))+'</span><strong>'+iso(n0(wt)+'%')+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kpiMax'))+'</span><strong>'+iso(n1(maxGrade)+'%')+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kpiMin'))+'</span><strong>'+iso(n1(minGrade)+'%')+'</strong></div>'
+        + '</div>';
+
+    html+='<h3 class="sec-h">'+esc(t('tableH'))+'</h3>';
+    html+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('colFinal'))+'</th><th>'+esc(t('colOverall'))+'</th></tr></thead><tbody>';
+    for(var s=0;s<=100;s+=10){
+      var ov=cur*(1-w)+s*w;
+      var own = (state.tab==='got' && Math.abs(s-val)<0.01);
+      html+='<tr'+(own?' class="own"':'')+'><td class="n">'+iso(n0(s)+'%')+'</td><td class="n">'+iso(n1(ov)+'%')+'</td></tr>';
+    }
+    html+='</tbody></table></div>';
+    html+='<p class="note">'+esc(t('note'))+'</p>';
+
+    out.innerHTML=html;
+  }
+
+  curEl.addEventListener('input',function(){ state.cur=curEl.value; render(); });
+  wtEl.addEventListener('input',function(){ state.wt=wtEl.value; render(); });
+  valEl.addEventListener('input',function(){ state.val=valEl.value; render(); });
+  document.addEventListener('langchange',function(){ buildTabs(); render(); });
+
+  var q=new URLSearchParams(location.search);
+  if(q.get('cur')) { state.cur=q.get('cur'); curEl.value=q.get('cur'); }
+  if(q.get('wt')) { state.wt=q.get('wt'); wtEl.value=q.get('wt'); }
+  if(q.get('val')) { state.val=q.get('val'); valEl.value=q.get('val'); }
+  if(q.get('tab')==='got') state.tab='got';
+
+  buildTabs();
+  render();
+})();
+</script>
+</body></html>
