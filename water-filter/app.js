@@ -87,7 +87,7 @@
     var wd=s.lit*s.waste, wm=wasteMonth(s.lit,s.waste), wc=wm*s.m3;
     outW.innerHTML = verdict(s.waste>=3?'v-warn':'v-ok', T('The waste','الهدر'),
         T('The filter sends '+lt(wd)+' a day down the drain to make '+lt(s.lit)+' of drinking water.','الفلتر بيرمي '+lt(wd)+' في اليوم في الصرف عشان يعمل '+lt(s.lit)+' مية شرب.'),
-        T('That is '+m3(wm)+' a month, and '+money(wc,1)+' a month on the water bill, for water nobody drinks.','ده '+m3(wm)+' في الشهر، و'+money(wc)+' في الشهر على فاتورة المية، لمية محدش بيشربها.'))
+        T('That is '+m3(wm)+' a month, and '+money(wc,1)+' a month on the water bill, for water nobody drinks.','ده '+m3(wm)+' في الشهر، و'+money(wc,1)+' في الشهر على فاتورة المية، لمية محدش بيشربها.'))
       + kpis([
         [T('Rejected a day','بيروح في اليوم'), lt(wd), q(s.waste,1)+':1'],
         [T('A month','الشهر'), m3(wm), T('down the drain','في الصرف')],
