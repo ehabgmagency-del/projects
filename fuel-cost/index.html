@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel cost &amp; consumption calculator · litres, money and real L/100 km</title>
+<meta name="title-en" data-title-en="Fuel cost &amp; consumption calculator · litres, money and real L/100 km" data-title-ar="حاسبة البنزين · اللترات والتكلفة والاستهلاك الحقيقي">
+<meta name="description" content="Free fuel calculator: the litres and money a trip takes, the real consumption from a fill-up in L/100 km, mpg and km per litre, and how far a budget goes. Runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/fuel-cost/">
+<meta property="og:title" content="Fuel cost &amp; consumption calculator">
+<meta property="og:description" content="What a trip costs in fuel, what your car really uses, and how far your money goes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/fuel-cost/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:34px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fuel cost & consumption calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The litres and money a trip takes, real consumption from a fill-up in L/100 km, mpg and km per litre, and how far a budget goes.","url":"https://ehabgmagency-del.github.io/projects/fuel-cost/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is litres per 100 km better than miles per gallon?","acceptedAnswer":{"@type":"Answer","text":"For money, yes. Cost per kilometre is the price per litre times litres per 100 km divided by 100, so it is proportional: double the consumption and you double what you pay. Miles per gallon runs the other way, which makes a 5 mpg improvement look the same everywhere when it is not."}},
+{"@type":"Question","name":"Why is my real figure higher than the manufacturer's?","acceptedAnswer":{"@type":"Answer","text":"The published figure comes from a standard test cycle run on a rolling road, not from town driving with the air conditioning on and the car loaded. Two to four litres per 100 km above the published figure is normal for mostly urban driving."}},
+{"@type":"Question","name":"How do I measure consumption correctly?","acceptedAnswer":{"@type":"Answer","text":"Fill the tank to the same point each time, note the odometer, drive normally, then fill again. The litres it takes to refill divided by the kilometres driven, times 100, is your consumption. Two or three tanks averaged together removes most of the fill error."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What does this drive actually cost?" data-ar="المشوار ده بيكلفك كام بنزين؟">What does this drive actually cost?</h1>
+  <p class="sub" data-en="Put in the distance, what your car uses and the pump price. You get the litres and the money for the trip, your real consumption from a fill-up, and how far a budget takes you." data-ar="اكتب المسافة واستهلاك عربيتك وسعر اللتر. هتعرف كام لتر وكام فلوس للمشوار، واستهلاكك الحقيقي من التعبئة، والمشوار اللي ميزانيتك تكفيه.">Put in the distance, what your car uses and the pump price. You get the litres and the money for the trip, your real consumption from a fill-up, and how far a budget takes you.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-dist">
+        <label for="dist" data-en="Distance (km)" data-ar="المسافة (كم)">Distance (km)</label>
+        <input type="number" id="dist" min="1" step="1" value="300" inputmode="decimal">
+      </div>
+      <div class="field" id="f-l100">
+        <label for="l100" data-en="Consumption (L per 100 km)" data-ar="الاستهلاك (لتر لكل 100 كم)">Consumption (L per 100 km)</label>
+        <input type="number" id="l100" min="0.1" step="0.1" value="8.5" inputmode="decimal">
+      </div>
+      <div class="field" id="f-price">
+        <label for="price" data-en="Pump price (per litre)" data-ar="سعر اللتر من المحطة">Pump price (per litre)</label>
+        <input type="number" id="price" min="0.01" step="0.25" value="17.75" inputmode="decimal">
+      </div>
+      <div class="field" id="f-cur">
+        <label for="cur" data-en="Currency" data-ar="العملة">Currency</label>
+        <select id="cur">
+          <option value="EGP" data-en="EGP — Egyptian pound" data-ar="EGP — جنيه مصري">EGP — Egyptian pound</option>
+          <option value="SAR" data-en="SAR — Saudi riyal" data-ar="SAR — ريال سعودي">SAR — Saudi riyal</option>
+          <option value="AED" data-en="AED — UAE dirham" data-ar="AED — درهم إماراتي">AED — UAE dirham</option>
+          <option value="KWD" data-en="KWD — Kuwaiti dinar" data-ar="KWD — دينار كويتي">KWD — Kuwaiti dinar</option>
+          <option value="USD" data-en="USD — US dollar" data-ar="USD — دولار أمريكي">USD — US dollar</option>
+          <option value="EUR" data-en="EUR — Euro" data-ar="EUR — يورو">EUR — Euro</option>
+        </select>
+      </div>
+      <div class="field" id="f-litres" hidden>
+        <label for="litres" data-en="Litres you put in" data-ar="اللترات اللي حطيتها">Litres you put in</label>
+        <input type="number" id="litres" min="0.1" step="0.01" value="26" inputmode="decimal">
+      </div>
+      <div class="field" id="f-budget" hidden>
+        <label for="budget" data-en="Budget" data-ar="الميزانية">Budget</label>
+        <input type="number" id="budget" min="1" step="10" value="500" inputmode="decimal">
+      </div>
+      <div class="field" id="f-tank">
+        <label for="tank" data-en="Tank size (L, optional)" data-ar="حجم التانك (لتر، اختياري)">Tank size (L, optional)</label>
+        <input type="number" id="tank" min="1" step="1" value="50" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="L per 100 km is the cost measure. Miles per gallon is not." data-ar="لتر لكل 100 كم هو مقياس التكلفة، مش الميل للجالون">L per 100 km is the cost measure. Miles per gallon is not.</h2>
+    <p data-en="Cost per kilometre is the price of a litre times litres per 100 km, divided by 100. It is a straight line: double the consumption and you pay double. Miles per gallon runs the other way, so a “5 mpg better” claim means very different amounts of money depending on where on the scale you start. At the price you entered:" data-ar="تكلفة الكيلومتر = سعر اللتر × عدد اللترات لكل 100 كم ÷ 100. علاقة مستقيمة: لو الاستهلاك اتضاعف، بتدفع الضعف. الميل لكل جالون ماشي في الاتجاه العكسي، فكلام «5 ميل أحسن» معناه فلوس مختلفة تمامًا حسب انت فين على السلّم. بسعر اللتر اللي كتبته:">Cost per kilometre is the price of a litre times litres per 100 km, divided by 100. It is a straight line: double the consumption and you pay double. Miles per gallon runs the other way, so a "5 mpg better" claim means very different amounts of money depending on where on the scale you start. At the price you entered:</p>
+    <p id="mpgNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why the fill-up number beats the dashboard" data-ar="ليه رقم التعبئة أدق من شاشة العربية">Why the fill-up number beats the dashboard</h2>
+    <p data-en="The trip computer estimates from injector pulses and it drifts. The pump-to-pump method uses two things you can actually check: the odometer and the litres printed on the receipt. Fill to the same point, note the kilometres, drive normally, fill again. Litres divided by kilometres, times 100, is your consumption. Do it over two or three tanks and the fill error mostly cancels out." data-ar="كمبيوتر العربية بيقدّر من نبضات البخاخات وبيتزحلق. طريقة التعبئة بتعتمد على حاجتين تقدر تتأكد منهم: العدّاد واللترات المطبوعة على الفاتورة. املا لنفس العلامة، سجّل الكيلومترات، امشي عادي، واملا تاني. اللترات ÷ الكيلومترات × 100 = استهلاكك. اعملها على تانكين أو تلاتة والخطأ بيتلاشى تقريبًا.">The trip computer estimates from injector pulses and it drifts. The pump-to-pump method uses two things you can actually check: the odometer and the litres printed on the receipt. Fill to the same point, note the kilometres, drive normally, fill again. Litres divided by kilometres, times 100, is your consumption. Do it over two or three tanks and the fill error mostly cancels out.</p>
+
+    <h2 style="margin-top:26px" data-en="How wrong the number can be" data-ar="الرقم ممكن يبقى غلط قد إيه">How wrong the number can be</h2>
+    <ul>
+      <li data-en="Two litres of fill error on a 300 km run moves the result by 0.7 L per 100 km. Short runs are noisy; measure over 300 km or more." data-ar="خطأ لترين في التعبئة على 300 كم بيحرك النتيجة 0.7 لتر لكل 100 كم. المشاوير القصيرة أرقامها بتتلخبط، فقيس على 300 كم أو أكتر.">Two litres of fill error on a 300 km run moves the result by 0.7 L per 100 km. Short runs are noisy; measure over 300 km or more.</li>
+      <li data-en="Air conditioning, town traffic, a roof rack and low tyre pressure all push consumption up. A steady motorway run pushes it down. Compare like with like, or you are measuring the route, not the car." data-ar="التكييف وزحمة البلد والحمالة على السقف والكاوتش الناقص كله بيرفع الاستهلاك. الطريق السريع بسرعة ثابتة بينزّله. قارن نفس الظروف، وإلا انت بتقيس الطريق مش العربية.">Air conditioning, town traffic, a roof rack and low tyre pressure all push consumption up. A steady motorway run pushes it down. Compare like with like, or you are measuring the route, not the car.</li>
+      <li data-en="Fuel grade and price change the money, not the consumption. If the price went up, change the price field, not the litres." data-ar="نوع البنزين وسعره بيغيّروا الفلوس مش الاستهلاك. لو السعر زاد، غيّر خانة السعر مش اللترات.">Fuel grade and price change the money, not the consumption. If the price went up, change the price field, not the litres.</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Is L per 100 km better than mpg?" data-ar="لتر لكل 100 كم أحسن من الميل للجالون؟">Is L per 100 km better than mpg?</b><br>
+      <span data-en="For money, yes, because it is proportional to what you pay. For comparing two cars, mpg hides the fact that the last few mpg are worth almost nothing: the jump from 45 to 50 mpg saves a tenth of what 15 to 20 saves." data-ar="للفلوس، أيوه، لأنه متناسب مع اللي بتدفعه. لكن لمقارنة عربيتين، الميل للجالون بيخبي إن آخر كام ميل مالهمش قيمة: الفرق من 45 لـ50 بيوفّر عُشر اللي بيوفّره الفرق من 15 لـ20.">For money, yes, because it is proportional to what you pay. For comparing two cars, mpg hides the fact that the last few mpg are worth almost nothing: the jump from 45 to 50 mpg saves a tenth of what 15 to 20 saves.</span></p>
+    <p><b data-en="Why is my figure higher than the manufacturer's?" data-ar="ليه رقمي أعلى من رقم الشركة؟">Why is my figure higher than the manufacturer's?</b><br>
+      <span data-en="The published figure comes from a standard test cycle, not from town driving with the air conditioning on and the car loaded. Two to four litres per 100 km above it is normal for mostly urban driving." data-ar="رقم الشركة بيطلع من اختبار قياسي، مش من مشي في البلد والتكييف شغال والعربية محمّلة. زيادة 2 لتر لكل 100 كم عن الرقم ده طبيعية لو أغلب مشيك في المدينة.">The published figure comes from a standard test cycle, not from town driving with the air conditioning on and the car loaded. Two to four litres per 100 km above it is normal for mostly urban driving.</span></p>
+    <p><b data-en="Does this work for diesel or gas?" data-ar="الكلام ده ينفع للديزل أو الغاز؟">Does this work for diesel or gas?</b><br>
+      <span data-en="Yes. The maths only needs litres and kilometres, so diesel, petrol, or gas measured in litres all work. Put in the price you actually pay for that fuel." data-ar="أيوه. الحساب محتاج لترات وكيلومترات بس، فالديزل والبنزين والغاز باللتر كله بيمشي. حط السعر اللي بتدفعه فعلًا للوقود ده.">Yes. The maths only needs litres and kilometres, so diesel, petrol, or gas measured in litres all work. Put in the price you actually pay for that fuel.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out');
+  var tabsEl=document.getElementById('tabs');
+  var hintEl=document.getElementById('hint');
+  var elDist=document.getElementById('dist'), elL=document.getElementById('l100'),
+      elPrice=document.getElementById('price'), elCur=document.getElementById('cur'),
+      elLit=document.getElementById('litres'), elBud=document.getElementById('budget'),
+      elTank=document.getElementById('tank');
+  var fDist=document.getElementById('f-dist'), fL=document.getElementById('f-l100'),
+      fPrice=document.getElementById('f-price'), fCur=document.getElementById('f-cur'),
+      fLit=document.getElementById('f-litres'), fBud=document.getElementById('f-budget'),
+      fTank=document.getElementById('f-tank');
+  var mpgNote=document.getElementById('mpgNote');
+  var state={tab:'trip'};
+
+  var T={
+    en:{
+      tabTrip:'Trip cost', tabFill:'From a fill-up', tabBudget:'On a budget',
+      badgeTrip:'Trip', badgeFill:'Measured', badgeBudget:'Budget',
+      uL:'L', uKm:'km', uL100:'L/100 km',
+      hintTrip:'Example price. Put in what your pump charges today.',
+      hintFill:'Fill to the same point, note the odometer, drive, then fill again. The litres it takes are the litres you burned.',
+      hintBudget:'How far the money in your pocket goes at this consumption and price.',
+      tripV:'This trip takes {l} and costs {c}',
+      tripSub:'That is {pk} per km, or {p100} per 100 km.',
+      tripTank:'More than one tank ({t}): you will need a fuel stop on the way.',
+      tripTankOk:'That is {pct} of a {t} tank.',
+      consV:'Your car is doing {l100}',
+      consSub:'Which is {us} mpg (US), {uk} mpg (UK), or {kml} km per litre. Every 10% you cut here saves {s} per 1,000 km.',
+      budV:'{b} buys {l} — about {km} of driving',
+      budSub:'At {pk} per km, starting with a full tank.',
+      kLitres:'Fuel for the trip', kCost:'Trip cost', kPerKm:'Cost per km', kPer100:'Cost per 100 km',
+      kRange:'Range on a full tank', kL100:'Consumption', kMpgUs:'mpg (US)', kMpgUk:'mpg (UK)',
+      kKmL:'km per litre', kKm:'Distance you can drive', kBudget:'Budget', kTankNeed:'Tanks needed',
+      tableH:'The same trip at other consumption figures', colL:'L per 100 km', colLitres:'Litres', colCost:'Cost',
+      note:'Cost = distance ÷ 100 × litres per 100 km × price per litre. Rounded to two decimals.',
+      bad:'Enter a distance, a consumption above zero, and a price.',
+      mpgLead:'A 10% cut in consumption saves {a} per 1,000 km.',
+      mpgLine:'Going from 15 to 20 mpg saves {a} per 1,000 km. Going from 45 to 50 mpg saves {b}. Same 5 mpg, a tenth of the money.',
+      own:'your figure'
+    },
+    ar:{
+      tabTrip:'تكلفة مشوار', tabFill:'من التعبئة', tabBudget:'بميزانية',
+      badgeTrip:'مشوار', badgeFill:'مقيس', badgeBudget:'ميزانية',
+      uL:'لتر', uKm:'كم', uL100:'لتر/100 كم',
+      hintTrip:'سعر مثال. حط السعر اللي المحطة بتحاسبه عليك النهارده.',
+      hintFill:'املا لنفس العلامة، سجّل العدّاد، امشي، واملا تاني. اللترات اللي هتاخدها هي اللي حرقتها.',
+      hintBudget:'المشوار اللي فلوسك تكفيه بالاستهلاك والسعر دول.',
+      tripV:'المشوار ده بياخد {l} وبيكلفك {c}',
+      tripSub:'يعني {pk} لكل كيلومتر، أو {p100} لكل 100 كم.',
+      tripTank:'أكتر من تانك ({t}): هتحتاج تقف تحط بنزين في الطريق.',
+      tripTankOk:'ده {pct} من تانك {t}.',
+      consV:'عربيتك بتعمل {l100}',
+      consSub:'يعني {us} ميل لكل جالون أمريكي، أو {uk} ميل للجالون الإنجليزي، أو {kml} كم لكل لتر. كل 10% تقللها بتوفّر {s} لكل 1000 كم.',
+      budV:'{b} بيجيبوا {l} — حوالي {km} مشي',
+      budSub:'بـ{pk} لكل كيلومتر، بداية بتانك مليان.',
+      kLitres:'بنزين المشوار', kCost:'تكلفة المشوار', kPerKm:'تكلفة الكيلومتر', kPer100:'تكلفة 100 كم',
+      kRange:'المشوار بتانك مليان', kL100:'الاستهلاك', kMpgUs:'ميل/جالون أمريكي', kMpgUk:'ميل/جالون إنجليزي',
+      kKmL:'كم لكل لتر', kKm:'المسافة اللي تقدر تمشيها', kBudget:'الميزانية', kTankNeed:'عدد التانكات',
+      tableH:'نفس المشوار باستهلاكات تانية', colL:'لتر لكل 100 كم', colLitres:'لترات', colCost:'التكلفة',
+      note:'التكلفة = المسافة ÷ 100 × لتر لكل 100 كم × سعر اللتر. مقرّبة لرقمين عشريين.',
+      bad:'اكتب مسافة واستهلاك أكبر من صفر وسعر.',
+      mpgLead:'تقليل الاستهلاك 10% بيوفّر {a} لكل 1000 كم.',
+      mpgLine:'من 15 لـ20 ميل للجالون بيوفّر {a} لكل 1000 كم. من 45 لـ50 ميل بيوفّر {b}. نفس الـ5 ميل، وعُشر الفلوس.',
+      own:'رقمك'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function t(k){ return T[lang()][k]; }
+  function iso(s){ return '\u2066'+s+'\u2069'; }
+  function fill(s,map){ return s.replace(/\{(\w+)\}/g,function(m,k){ return (k in map)?map[k]:m; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function nf(x,d){ if(!isFinite(x)) return '—';
+    return new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x); }
+  function n0(x){ return nf(x,0); } function n1(x){ return nf(x,1); } function n2(x){ return nf(x,2); }
+  function num(el){ var v=parseFloat(String(el.value).replace(',','.')); return isFinite(v)?v:NaN; }
+  function code(){ return elCur.value; }
+  function money(x){ return iso(n2(x)+' '+code()); }
+
+  function buildTabs(){
+    tabsEl.innerHTML='';
+    [['trip',t('tabTrip')],['fill',t('tabFill')],['budget',t('tabBudget')]].forEach(function(p){
+      var b=document.createElement('button');
+      b.textContent=p[1];
+      b.setAttribute('aria-pressed', state.tab===p[0]);
+      b.onclick=function(){ state.tab=p[0]; buildTabs(); render(); };
+      tabsEl.appendChild(b);
+    });
+    fDist.hidden=false; fPrice.hidden=false; fCur.hidden=false;
+    fL.hidden = (state.tab==='fill');
+    fTank.hidden = (state.tab!=='trip');
+    fLit.hidden = (state.tab!=='fill');
+    fBud.hidden = (state.tab!=='budget');
+    hintEl.textContent = state.tab==='trip'?t('hintTrip'):(state.tab==='fill'?t('hintFill'):t('hintBudget'));
+  }
+
+  function verdict(cls,h,p){
+    var bd = state.tab==='trip'?t('badgeTrip'):(state.tab==='fill'?t('badgeFill'):t('badgeBudget'));
+    return '<div class="verdict v-'+cls+'"><span class="badge">'+esc(bd)+'</span>'
+      + '<div><h3>'+h+'</h3><p>'+p+'</p></div></div>';
+  }
+
+  function render(){
+    var price=num(elPrice), L=num(elL), dist=num(elDist), tank=num(elTank);
+    var html='';
+
+    if(!(price>0)){
+      out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+esc(t('bad'))+'</h3></div></div>';
+      mpgNote.innerHTML='';
+      return;
+    }
+
+    if(state.tab==='trip'){
+      if(!(dist>0) || !(L>0)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+esc(t('bad'))+'</h3></div></div>'; return; }
+      var litres=dist*L/100, cost=litres*price, perKm=price*L/100, per100=price*L;
+      var range = tank>0 ? tank*100/L : NaN;
+      var pct = (tank>0) ? litres/tank*100 : NaN;
+      var tankLine = '';
+      if(tank>0){
+        tankLine = litres>tank ? t('tripTank').replace('{t}', iso(n1(tank)+' '+t('uL')))
+                               : t('tripTankOk').replace('{t}', iso(n1(tank)+' '+t('uL'))).replace('{pct}', iso(n0(pct)+'%'));
+      }
+      html+=verdict('ok', fill(t('tripV'),{l:'<b>'+iso(n1(litres)+' '+t('uL'))+'</b>', c:'<b>'+money(cost)+'</b>'}),
+        fill(t('tripSub'),{pk:iso(n2(perKm)+' '+code()), p100:iso(n2(per100)+' '+code())}) + (tankLine?' '+tankLine:''));
+      html+='<div class="kpis">'
+        + '<div class="kpi"><span>'+esc(t('kLitres'))+'</span><strong>'+iso(n1(litres)+' '+t('uL'))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kCost'))+'</span><strong>'+money(cost)+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kPerKm'))+'</span><strong>'+money(perKm)+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kPer100'))+'</span><strong>'+money(per100)+'</strong></div>'
+        + (range>0 ? '<div class="kpi"><span>'+esc(t('kRange'))+'</span><strong>'+iso(n0(range)+' '+t('uKm'))+'</strong></div>' : '')
+        + '</div>';
+      html+='<h3 class="sec-h">'+esc(t('tableH'))+'</h3>';
+      html+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('colL'))+'</th><th>'+esc(t('colLitres'))+'</th><th>'+esc(t('colCost'))+'</th></tr></thead><tbody>';
+      var rows=[4,6,8,10,12,14,16,18,20];
+      if(L>=1 && L<=40 && rows.indexOf(L)<0){ rows.push(L); rows.sort(function(a,b){return a-b;}); }
+      for(var ri=0; ri<rows.length; ri++){
+        var v=rows[ri];
+        var l2=dist*v/100, c2=l2*price;
+        var own = Math.abs(v-L)<0.0001;
+        html+='<tr'+(own?' class="own"':'')+'><td class="n">'+iso(v%1===0?n0(v):n1(v))+'</td><td class="n">'+iso(n1(l2)+' '+t('uL'))+'</td><td class="n">'+money(c2)+'</td></tr>';
+      }
+      html+='</tbody></table></div>';
+      html+='<p class="note">'+esc(t('note'))+'</p>';
+    }
+
+    if(state.tab==='fill'){
+      var lit=num(elLit);
+      if(!(dist>0) || !(lit>0)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+esc(t('bad'))+'</h3></div></div>'; return; }
+      var L2=lit*100/dist, us=235.215/L2, uk=282.481/L2, kml=100/L2, pk2=price*L2/100;
+      var save=pk2*1000*0.10;
+      html+=verdict('ok', fill(t('consV'),{l100:'<b>'+iso(n1(L2)+' '+t('uL100'))+'</b>'}),
+        fill(t('consSub'),{us:iso(n1(us)), uk:iso(n1(uk)), kml:iso(n1(kml)), s:money(save)}));
+      html+='<div class="kpis">'
+        + '<div class="kpi"><span>'+esc(t('kL100'))+'</span><strong>'+iso(n1(L2)+' '+t('uL100'))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kMpgUs'))+'</span><strong>'+iso(n1(us))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kMpgUk'))+'</span><strong>'+iso(n1(uk))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kKmL'))+'</span><strong>'+iso(n1(kml))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kPerKm'))+'</span><strong>'+money(pk2)+'</strong></div>'
+        + '</div>';
+    }
+
+    if(state.tab==='budget'){
+      var bud=num(elBud);
+      if(!(bud>0) || !(L>0)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+esc(t('bad'))+'</h3></div></div>'; return; }
+      var litres3=bud/price, km=litres3*100/L, pk3=price*L/100;
+      html+=verdict('ok', fill(t('budV'),{b:'<b>'+money(bud)+'</b>', l:iso(n1(litres3)+' '+t('uL')), km:'<b>'+iso(n0(km)+' '+t('uKm'))+'</b>'}),
+        fill(t('budSub'),{pk:money(pk3)}));
+      html+='<div class="kpis">'
+        + '<div class="kpi"><span>'+esc(t('kLitres'))+'</span><strong>'+iso(n1(litres3)+' '+t('uL'))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kKm'))+'</span><strong>'+iso(n0(km)+' '+t('uKm'))+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kPerKm'))+'</span><strong>'+money(pk3)+'</strong></div>'
+        + '<div class="kpi"><span>'+esc(t('kPer100'))+'</span><strong>'+money(price*L)+'</strong></div>'
+        + '</div>';
+    }
+
+    out.innerHTML=html;
+
+    var a15=(price*(235.215/15-235.215/20))*10, b45=(price*(235.215/45-235.215/50))*10;
+    mpgNote.innerHTML = '<b>'+esc(fill(t('mpgLine'),{a:money(a15), b:money(b45)}))+'</b> '
+      + esc(fill(t('mpgLead'),{a:money(price*L*10*0.10)}));
+  }
+
+  [elDist,elL,elPrice,elLit,elBud,elTank].forEach(function(el){ el.addEventListener('input',render); });
+  elCur.addEventListener('change',render);
+  document.addEventListener('langchange',function(){ buildTabs(); render(); });
+
+  var q=new URLSearchParams(location.search);
+  [['dist',elDist],['l100',elL],['price',elPrice],['litres',elLit],['budget',elBud],['tank',elTank]].forEach(function(p){
+    if(q.get(p[0])){ p[1].value=q.get(p[0]); }
+  });
+  if(q.get('cur')) elCur.value=q.get('cur');
+  if(['trip','fill','budget'].indexOf(q.get('tab'))>=0) state.tab=q.get('tab');
+
+  buildTabs();
+  render();
+})();
+</script>
+</body></html>
