@@ -82,7 +82,7 @@
     var cls = dT<=0?'v-warn':'v-ok';
     var head = dT<=0
       ? T('Your room is already at or above the target, so no heater is needed.', 'أوضتك أصلاً على الحرارة المطلوبة أو أعلى، فمش محتاج سخان.')
-      : T(q(w,0)+' litres needs about '+uv(watts,'W',0)+' to hold '+q(d.tgt,1)+' °C in a '+q(d.room,1)+' °C room.',
+      : T('A tank of '+q(w,0)+' litres needs about '+uv(watts,'W',0)+' to hold '+q(d.tgt,1)+' °C in a '+q(d.room,1)+' °C room.',
           q(w,0)+' لتر محتاجة حوالي '+uv(watts,'W',0)+' عشان تثبّت '+q(d.tgt,1)+' °م في أوضة '+q(d.room,1)+' °م.');
     var sub = dT<=0
       ? T('Cooling is a different problem: a fan over the surface or a chiller, not a heater.','التبريد مشكلة تانية: مروحة على السطح أو تشيلر، مش سخان.')
