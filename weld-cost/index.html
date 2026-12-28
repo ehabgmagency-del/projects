@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weld cost · electrodes and time for a metre of fillet weld</title>
+<meta name="title-en" data-title-en="Weld cost · electrodes and time for a metre of fillet weld" data-title-ar="تكلفة اللحام · الاليكترود والوقت لمتر لحام زاوية">
+<meta name="description" content="Free welding calculator: the section and steel of a fillet weld from its leg, the electrode it takes with deposition efficiency, the arc time, and what a metre and a whole run cost.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/weld-cost/">
+<meta property="og:title" content="Weld cost a metre">
+<meta property="og:description" content="The electrode, the arc time and the money in a metre of fillet weld.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/weld-cost/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Weld cost","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The section, steel, electrode and arc time of a fillet weld from its leg, and what a metre and a run cost.","url":"https://ehabgmagency-del.github.io/projects/weld-cost/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much electrode does a metre of 6 mm fillet weld take?","acceptedAnswer":{"@type":"Answer","text":"A 6 mm fillet has a section of 18 square millimetres, which is 18 cubic centimetres of steel a metre, 141 grams. At 70 per cent deposition efficiency that is 202 grams of electrode a metre."}},
+{"@type":"Question","name":"How long does a metre of weld take?","acceptedAnswer":{"@type":"Answer","text":"Divide the electrode by the deposition rate. At 1.5 kilos an hour, 202 grams is about eight minutes of arc time a metre, before cleaning and positioning."}},
+{"@type":"Question","name":"Why does a bigger weld cost so much more?","acceptedAnswer":{"@type":"Answer","text":"Because the section is half the leg squared. Going from 6 to 10 millimetres takes the section from 18 to 50 square millimetres, nearly three times the metal and nearly three times the money."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a metre of weld costs in electrodes and in time" data-ar="متر اللحام بيتكلف كام سلك وكام وقت">What a metre of weld costs in electrodes and in time</h1>
+  <p class="sub" data-en="A fillet weld is a triangle of steel along a corner, and everything about it follows from one number: the leg. The section, the weight, the electrode, the arc time and the money all come from half the leg squared, which is why the difference between a 6 mm and a 10 mm weld is not a small one." data-ar="لحام الزاوية مثلث صلب على كورنر، وكل حاجة فيه بتطلع من رقم واحد: الضلع. المقطع والوزن والاليكترود ووقت القوس والفلوس كلهم من نص الضلع تربيع، وعشان كده الفرق بين لحام 6 مم و10 مم مش فرق صغير.">A fillet weld is a triangle of steel along a corner, and everything about it follows from one number: the leg. The section, the weight, the electrode, the arc time and the money all come from half the leg squared, which is why the difference between a 6 mm and a 10 mm weld is not a small one.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="leg" data-en="Leg (mm)" data-ar="الضلع (مم)">Leg (mm)</label><input type="number" id="leg" value="6" min="2" max="20" step="0.5"></div>
+      <div class="field"><label for="len" data-en="Length of the run (m)" data-ar="طول المشوار (م)">Length of the run (m)</label><input type="number" id="len" value="10" min="0.5" max="500" step="0.5"></div>
+      <div class="field"><label for="price" data-en="Electrode a kilo" data-ar="سعر كيلو الاليكترود">Electrode a kilo</label><input type="number" id="price" value="90" min="10" max="1000" step="5"></div>
+      <div class="field"><label for="eff" data-en="Deposition efficiency" data-ar="كفاءة الترسيب">Deposition efficiency</label><input type="number" id="eff" value="0.7" min="0.3" max="1" step="0.05"></div>
+      <div class="field"><label for="rate" data-en="Deposition rate (kg/h)" data-ar="معدل الترسيب (كجم/ساعة)">Deposition rate (kg/h)</label><input type="number" id="rate" value="1.5" min="0.3" max="6" step="0.1"></div>
+      <div class="field"><label for="labour" data-en="Labour an hour" data-ar="أجر الساعة">Labour an hour</label><input type="number" id="labour" value="60" min="0" max="1000" step="5"></div>
+      <div class="field"><label for="machine" data-en="Machine and power an hour" data-ar="الماكينة والكهربا في الساعة">Machine and power an hour</label><input type="number" id="machine" value="15" min="0" max="500" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="weld" aria-pressed="true" data-en="The weld" data-ar="اللحام">The weld</button>
+      <button data-tab="cost" aria-pressed="false" data-en="The cost" data-ar="التكلفة">The cost</button>
+      <button data-tab="table" aria-pressed="false" data-en="The sizes" data-ar="المقاسات">The sizes</button>
+    </div>
+
+    <div id="pane-weld">
+      <p class="hint" data-en="A fillet's section is half the leg squared, and its throat is the leg divided by the square root of two, which is the depth that actually carries the load. Steel is 7.85 kilos a litre, so the section in square millimetres is the weight in grams for every metre. The electrode is more than that weight, because spatter, stub ends and the coating all leave before the metal lands." data-ar="مقطع لحام الزاوية = نص الضلع تربيع، وحلقه = الضلع ÷ جذر 2، وده العمق اللي بيشيل الحمل فعلاً. والصلب 7.85 كجم للتر، فالمقطع بالمليمتر المربع هو نفسه الوزن بالجرام لكل متر. والاليكترود أكتر من الوزن ده، لأن التنطير وأعقاب السلك والغلاف بيروحوا قبل ما المعدن يترسب.">A fillet's section is half the leg squared, and its throat is the leg divided by the square root of two, which is the depth that actually carries the load. Steel is 7.85 kilos a litre, so the section in square millimetres is the weight in grams for every metre. The electrode is more than that weight, because spatter, stub ends and the coating all leave before the metal lands.</p>
+      <div class="out" id="out-weld"></div>
+      <p class="note" id="note-weld"></p>
+      <div class="tbl-wrap" id="wrap-weld"></div>
+    </div>
+
+    <div id="pane-cost" hidden>
+      <p class="hint" data-en="The money is the electrode plus the arc time times the hourly cost of the man and the machine. In most workshops the wire is the smaller half: what a weld really costs is the hours, and the hours go up with the electrode because the arc can only lay so much metal in an hour." data-ar="الفلوس هي الاليكترود زائد وقت القوس مضروب في تكلفة الساعة للصنايعي والماكينة. في أغلب الورش السلك هو النص الأصغر: اللي اللحام بيتكلفه فعلاً هو الساعات، والساعات بتزيد مع الاليكترود لأن القوس ميقدرش يحط أكتر من كمية معدن معينة في الساعة.">The money is the electrode plus the arc time times the hourly cost of the man and the machine. In most workshops the wire is the smaller half: what a weld really costs is the hours, and the hours go up with the electrode because the arc can only lay so much metal in an hour.</p>
+      <div class="out" id="out-cost"></div>
+      <p class="note" id="note-cost"></p>
+      <div class="tbl-wrap" id="wrap-cost"></div>
+    </div>
+
+    <div id="pane-table" hidden>
+      <p class="hint" data-en="The table walks the leg from 3 to 10 millimetres with your own wire price and rates held still. The section doubles when the leg goes up by the square root of two, so the steps are uneven: the money jumps at 6, at 8 and again at 10." data-ar="الجدول بيمشي على الضلع من 3 لـ 10 مم بسعر سلكك وأسعارك مثبتة. والمقطع بيتضاعف لما الضلع يزيد بجذر 2، فالنقلات مش متساوية: الفلوس بتنط عند 6 وعند 8 وعند 10.">The table walks the leg from 3 to 10 millimetres with your own wire price and rates held still. The section doubles when the leg goes up by the square root of two, so the steps are uneven: the money jumps at 6, at 8 and again at 10.</p>
+      <div class="out" id="out-table"></div>
+      <p class="note" id="note-table"></p>
+      <div class="tbl-wrap" id="wrap-table"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A 6 mm fillet is 18 square millimetres of section and 18 cubic centimetres in a metre, which at 7.85 kilos a litre is 141 grams of steel. The electrode to put it there is 202 grams, because 70 per cent of what you burn lands and the rest goes to spatter and stub ends. At 1.5 kilos an hour that is 0.135 of an hour a metre, about eight minutes of arc, and it is that time, not the wire, that decides what the weld costs." data-ar="لحام 6 مم مقطعه 18 مم² وحجمه 18 سم³ في المتر، وعلى 7.85 كجم للتر ده 141 جم صلب. والاليكترود اللي بيحطه 202 جم، لأن 70% من اللي بتحرقه بيترسب والباقي تنطير وأعقاب. وعلى 1.5 كجم في الساعة ده 0.135 ساعة في المتر، حوالي تمن دقايق قوس، والوقت ده هو اللي بيحدد تكلفة اللحام مش السلك.">A 6 mm fillet is 18 square millimetres of section and 18 cubic centimetres in a metre, which at 7.85 kilos a litre is 141 grams of steel. The electrode to put it there is 202 grams, because 70 per cent of what you burn lands and the rest goes to spatter and stub ends. At 1.5 kilos an hour that is 0.135 of an hour a metre, about eight minutes of arc, and it is that time, not the wire, that decides what the weld costs.</p>
+    <p data-en="At 90 a kilo and 75 an hour for the man and the machine, a metre comes to 28.26: 18.17 of electrode and 10.09 of time. Ten metres is 282.6. Move the leg to 10 mm and the section goes to 50 square millimetres, so the metre costs 78.5 and the same ten metres costs 785, which is the number to have in your head when a drawing asks for a 10 mm fillet where a 6 would carry the load." data-ar="على 90 جنيه الكيلو و75 في الساعة للصنايعي والماكينة، المتر بيطلع 28.26: 18.17 سلك و10.09 وقت. وعشرة متر بـ 282.6. ولو الضلع بقى 10 مم المقطع بيبقى 50 مم²، فالمتر بيتكلف 78.5 ونفس العشرة متر بـ 785، وده الرقم اللي يبقى في دماغك لما الرسم يطلب لحام 10 مم ومكان 6 كان شايل الحمل.">At 90 a kilo and 75 an hour for the man and the machine, a metre comes to 28.26: 18.17 of electrode and 10.09 of time. Ten metres is 282.6. Move the leg to 10 mm and the section goes to 50 square millimetres, so the metre costs 78.5 and the same ten metres costs 785, which is the number to have in your head when a drawing asks for a 10 mm fillet where a 6 would carry the load.</p>
+    <p data-en="What it leaves out: cleaning, tacking, positioning and the grinding after, which in a real job often cost more than the arc itself; the difference between flat, vertical and overhead work, which can halve the deposition rate; and the fact that a fillet's real size is measured after the fact, not set on the dial. The tool prices the arc and the wire, and says so." data-ar="اللي بتسيبه: التنضيف والتثبيت وتغيير الوضع والتجليخ بعده، ودي في الشغل الحقيقي بتكلف أكتر من القوس نفسه كتير؛ والفرق بين الشغل الأفقي والرأسي وفوق الراس، وده ممكن ينصّف معدل الترسيب؛ وإن مقاس اللحام الحقيقي بيتقاس بعد الشغل مش بيتظبط على الزرار. الأداة بتسعّر القوس والسلك، وبتقول كده.">What it leaves out: cleaning, tacking, positioning and the grinding after, which in a real job often cost more than the arc itself; the difference between flat, vertical and overhead work, which can halve the deposition rate; and the fact that a fillet's real size is measured after the fact, not set on the dial. The tool prices the arc and the wire, and says so.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
