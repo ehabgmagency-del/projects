@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air conditioner size · the BTU a room needs and what it costs to run</title>
+<meta name="title-en" data-title-en="Air conditioner size · the BTU a room needs and what it costs to run" data-title-ar="مقاس التكييف · كام BTU للاوضة وتكلفة تشغيله">
+<meta name="description" content="Free AC calculator: the BTU a room needs from its area, height, sun and people, the standard unit that covers it, and the electricity it burns a month.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/ac-sizing/">
+<meta property="og:title" content="Air conditioner size">
+<meta property="og:description" content="The BTU a room needs, the unit that covers it and the monthly bill.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/ac-sizing/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Air conditioner size","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The BTU a room needs from its area, height, sun and people, the standard unit that covers it, and the electricity it burns a month.","url":"https://ehabgmagency-del.github.io/projects/ac-sizing/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many BTU does a 20 square metre room need?","acceptedAnswer":{"@type":"Answer","text":"About twelve thousand, which is the one and a half horsepower unit most flats have. The rule is six hundred BTU a square metre at a normal ceiling height, adjusted for sun and for the people in the room."}},
+{"@type":"Question","name":"Does a bigger air conditioner cool better?","acceptedAnswer":{"@type":"Answer","text":"No. An oversized unit reaches the set temperature quickly and switches off, so it runs in short bursts and pulls less moisture out of the air, which leaves the room cold and clammy. The right size runs longer and drier."}},
+{"@type":"Question","name":"How much electricity does a 12,000 BTU air conditioner use?","acceptedAnswer":{"@type":"Answer","text":"About 1.2 kilowatts while the compressor is running, so eight hours a day for a month is roughly 280 kilowatt hours."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="The air conditioner a room needs, and what it costs to run" data-ar="التكييف اللي الاوضة محتاجاه، وتكلفة تشغيله">The air conditioner a room needs, and what it costs to run</h1>
+  <p class="sub" data-en="Cooling is measured in BTU, and a room's need is worked out from its floor, its ceiling, the sun on its walls and the bodies inside it. The number that comes out is then rounded up to a size shops actually sell, because nobody manufactures a unit for your room alone." data-ar="التبريد بيتقاس بالـ BTU، واحتياج الاوضة بيتحسب من أرضها وسقفها وشمس حيطانها والأجسام اللي جواها. والرقم اللي بيطلع بيتقرّب لفوق لمقاس بتتباع بيه فعلاً، لأن مفيش حد بيصنّع تكييف للاوضة بتاعتك لوحدها.">Cooling is measured in BTU, and a room's need is worked out from its floor, its ceiling, the sun on its walls and the bodies inside it. The number that comes out is then rounded up to a size shops actually sell, because nobody manufactures a unit for your room alone.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="area" data-en="Room area (m²)" data-ar="مساحة الاوضة (م²)">Room area (m²)</label><input type="number" id="area" value="20" min="4" max="200" step="1"></div>
+      <div class="field"><label for="hgt" data-en="Ceiling height (m)" data-ar="ارتفاع السقف (م)">Ceiling height (m)</label><input type="number" id="hgt" value="2.8" min="2" max="5" step="0.1"></div>
+      <div class="field"><label for="sun" data-en="Sun on the room (%)" data-ar="الشمس على الاوضة (%)">Sun on the room (%)</label><input type="number" id="sun" value="100" min="60" max="160" step="5"></div>
+      <div class="field"><label for="ppl" data-en="People in the room" data-ar="عدد الناس في الاوضة">People in the room</label><input type="number" id="ppl" value="2" min="1" max="30" step="1"></div>
+      <div class="field"><label for="hrs" data-en="Hours a day" data-ar="ساعات التشغيل في اليوم">Hours a day</label><input type="number" id="hrs" value="8" min="1" max="24" step="1"></div>
+      <div class="field"><label for="tar" data-en="Electricity a kWh" data-ar="سعر الكيلوواط ساعة">Electricity a kWh</label><input type="number" id="tar" value="1.75" min="0.1" max="20" step="0.05"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="room" aria-pressed="true" data-en="The room" data-ar="الاوضة">The room</button>
+      <button data-tab="size" aria-pressed="false" data-en="The sizes" data-ar="المقاسات">The sizes</button>
+      <button data-tab="run" aria-pressed="false" data-en="Running cost" data-ar="تكلفة التشغيل">Running cost</button>
+    </div>
+
+    <div id="pane-room">
+      <p class="hint" data-en="Six hundred BTU for every square metre at a normal ceiling, scaled for a taller one, times the sun factor, plus six hundred for every person after the first two. That total is what the room needs; the unit you buy is the smallest standard size that covers it." data-ar="600 BTU لكل متر مربع عند سقف عادي، بتتظبط لو السقف أعلى، مضروبة في معامل الشمس، زائد 600 BTU لكل واحد بعد أول اتنين. المجموع ده هو اللي الاوضة محتاجاه؛ والتكييف اللي بتشتريه هو أصغر مقاس قياسي يغطيه.">Six hundred BTU for every square metre at a normal ceiling, scaled for a taller one, times the sun factor, plus six hundred for every person after the first two. That total is what the room needs; the unit you buy is the smallest standard size that covers it.</p>
+      <div class="out" id="out-room"></div>
+      <p class="note" id="note-room"></p>
+      <div class="tbl-wrap" id="wrap-room"></div>
+    </div>
+
+    <div id="pane-size" hidden>
+      <p class="hint" data-en="Units are sold in steps, and the steps are what you actually choose between. Nine thousand BTU is the small bedroom unit, twelve the usual flat, eighteen and twenty four the living room. The ton in the table is twelve thousand BTU, the unit the trade still uses." data-ar="التكييفات بتتباع بمقاسات متدرجة، والدرجات دي هي اللي بتختار منها فعلًا. 9,000 BTU لأوضة صغيرة، و12,000 للمعيشة العادية، و18,000 و24,000 للصالة. والطن في الجدول = 12,000 BTU، وهي الوحدة اللي السوق لسه بيستخدمها.">Units are sold in steps, and the steps are what you actually choose between. Nine thousand BTU is the small bedroom unit, twelve the usual flat, eighteen and twenty four the living room. The ton in the table is twelve thousand BTU, the unit the trade still uses.</p>
+      <div class="out" id="out-size"></div>
+      <p class="note" id="note-size"></p>
+      <div class="tbl-wrap" id="wrap-size"></div>
+    </div>
+
+    <div id="pane-run" hidden>
+      <p class="hint" data-en="A unit's cooling is measured in BTU and its electricity in kilowatts, and the ratio between them is the efficiency: about three kilowatts of cooling for every kilowatt from the socket. Divide the cooling by that, multiply by the hours and the days, and the bill appears." data-ar="تبريد التكييف بيتقاس بالـ BTU وكهرباه بالكيلوواط، والنسبة بينهم هي الكفاءة: حوالي 3 كيلوواط تبريد لكل كيلوواط من الكهربا. اقسم التبريد على كده، واضرب في الساعات والأيام، وتطلع الفاتورة.">A unit's cooling is measured in BTU and its electricity in kilowatts, and the ratio between them is the efficiency: about three kilowatts of cooling for every kilowatt from the socket. Divide the cooling by that, multiply by the hours and the days, and the bill appears.</p>
+      <div class="out" id="out-run"></div>
+      <p class="note" id="note-run"></p>
+      <div class="tbl-wrap" id="wrap-run"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Six hundred BTU a square metre is a rule of thumb, and like every rule of thumb it is a starting point rather than a measurement. It assumes an ordinary ceiling, a room with one window, and a wall that is not baking in the afternoon sun. The three things it cannot know are the height, the sun and the people, which is why they are the three adjustments here: a taller room is more air to cool, a west wall in summer is a radiator, and each body in the room is a small heater of about six hundred BTU." data-ar="600 BTU للمتر المربع قاعدة تقريبية، وزي أي قاعدة تقريبية هي بداية مش قياس. هي مبنية على سقف عادي، واوضة بشباك واحد، وحيطة مش بتتقلي في شمس العصر. والتلات حاجات اللي مش عارفاها هي الارتفاع والشمس والناس، وعشان كده هما التلات تعديلات هنا: السقف الأعلى هوا أكتر بيبرد، وحيطة الغرب في الصيف دفاية، وكل جسم في الاوضة سخّان صغير بحوالي 600 BTU.">Six hundred BTU a square metre is a rule of thumb, and like every rule of thumb it is a starting point rather than a measurement. It assumes an ordinary ceiling, a room with one window, and a wall that is not baking in the afternoon sun. The three things it cannot know are the height, the sun and the people, which is why they are the three adjustments here: a taller room is more air to cool, a west wall in summer is a radiator, and each body in the room is a small heater of about six hundred BTU.</p>
+    <p data-en="Rounding up to a standard size is not the same as buying the biggest one. A unit that is too small never reaches its set temperature and runs all day, and a unit that is far too big reaches it in minutes and switches off, so it spends its life starting and stopping. Short bursts cool the air but leave the moisture in it, which is why an oversized room feels cold and damp at the same time. The size that runs steadily for long stretches is the one that pulls the water out and uses less electricity doing it." data-ar="التقريب لمقاس قياسي مش معناه إنك تشتري الأكبر. التكييف الصغير أوي مش بيوصل لدرجة الحرارة وبيشتغل اليوم كله، والكبير أوي بيوصلها في دقايق ويطفي، فبيعيش حياته بيقوم ويقعد. الشغل المتقطع بيبرد الهوا وبيسيب الرطوبة فيه، وعشان كده الاوضة اللي فيها تكييف أكبر من اللازم بتحس إنها ساقعة ورطبة في نفس الوقت. المقاس اللي بيشتغل فترات طويلة بانتظام هو اللي بيشيل المية وبيستهلك كهربا أقل وهو بيعمل كده.">Rounding up to a standard size is not the same as buying the biggest one. A unit that is too small never reaches its set temperature and runs all day, and a unit that is far too big reaches it in minutes and switches off, so it spends its life starting and stopping. Short bursts cool the air but leave the moisture in it, which is why an oversized room feels cold and damp at the same time. The size that runs steadily for long stretches is the one that pulls the water out and uses less electricity doing it.</p>
+    <p data-en="The efficiency figure is the whole argument for a newer unit. Twelve thousand BTU is 3.5 kilowatts of cooling, and at a ratio of three that costs about 1.2 kilowatts from the socket; an older machine with a ratio of two and a half needs 1.4, and the difference is a fifth of the bill for the same cold air. It also explains why the bill is not the unit's rated power multiplied by the hours: the compressor stops when the room is cold, so the real figure sits below the label and the hours here assume it runs throughout." data-ar="رقم الكفاءة هو كل الحجة في تكييف أحدث. 12,000 BTU يعني 3.5 كيلوواط تبريد، وعلى نسبة 3 بيكلف حوالي 1.2 كيلوواط من الكهربا؛ وجهاز قديم بنسبة 2.5 محتاج 1.4، والفرق خُمس الفاتورة لنفس الهوا البارد. وده كمان بيفسر إن الفاتورة مش القدرة المكتوبة على الجهاز × الساعات: الكمبروسر بيقف لما الاوضة تبرد، فالرقم الحقيقي أقل من اللافتة، والساعات هنا ماشية على إنه شغال طول الوقت.">The efficiency figure is the whole argument for a newer unit. Twelve thousand BTU is 3.5 kilowatts of cooling, and at a ratio of three that costs about 1.2 kilowatts from the socket; an older machine with a ratio of two and a half needs 1.4, and the difference is a fifth of the bill for the same cold air. It also explains why the bill is not the unit's rated power multiplied by the hours: the compressor stops when the room is cold, so the real figure sits below the label and the hours here assume it runs throughout.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
