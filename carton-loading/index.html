@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartons on a pallet and in a truck · how many fit and what a carton costs</title>
+<meta name="title-en" data-title-en="Cartons on a pallet and in a truck · how many fit and what a carton costs" data-title-ar="الكراتين على الطبليّة وفي العربية · كام كرتونة تطلع وإيه تكلفة الكرتونة">
+<meta name="description" content="Free loading calculator: the cartons a pallet takes, the layers that fit the height, the cartons and pallets in a truck or container, and the freight cost of a carton.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/carton-loading/">
+<meta property="og:title" content="Cartons on a pallet and in a truck">
+<meta property="og:description" content="How many cartons a pallet and a truck take, and what a carton costs to ship.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/carton-loading/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cartons on a pallet and in a truck","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The cartons a pallet takes, the layers that fit the height, the cartons and pallets in a truck or container, and the freight cost of a carton.","url":"https://ehabgmagency-del.github.io/projects/carton-loading/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many 40 by 30 cm cartons fit on a 120 by 100 cm pallet?","acceptedAnswer":{"@type":"Answer","text":"Nine. Three cartons of 40 cm go along the 120 cm side and three of 30 cm along the 100 cm side, which is nine; the other way round is four by two, which is eight."}},
+{"@type":"Question","name":"Why does the height stop a pallet before the weight does?","acceptedAnswer":{"@type":"Answer","text":"Because a carton is bulky rather than heavy. Forty five cartons of 12 kilograms is 540 kilograms, and the pallet would carry a thousand, but the stack is already at its height limit."}},
+{"@type":"Question","name":"Why can a truck hold more cartons than it may carry?","acceptedAnswer":{"@type":"Answer","text":"The load space is measured in cubic metres and the law in kilograms. A six metre truck takes about twelve hundred of these cartons by volume and only five hundred by payload, so the rest of the space travels empty."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="The cartons a pallet takes, and what a carton costs to ship" data-ar="كام كرتونة على الطبليّة، وتكلفة شحن الكرتونة">The cartons a pallet takes, and what a carton costs to ship</h1>
+  <p class="sub" data-en="Loading is division, not judgement: whole cartons along each edge of the pallet, whole layers under the height limit, and then the weight, which is often the smaller number. Every gap you leave is space you pay for twice, once in the truck and once in the carton that did not travel." data-ar="التحميل قسمة مش تقدير: كراتين كاملة على كل ضلع من أضلاع الطبليّة، ودورات كاملة تحت حد الارتفاع، وبعدها الوزن، وهو كتير بيكون الرقم الأصغر. كل فراغ بتسيبه مساحة بتدفع تمنها مرتين، مرة في العربية ومرة في الكرتونة اللي مسافرتش.">Loading is division, not judgement: whole cartons along each edge of the pallet, whole layers under the height limit, and then the weight, which is often the smaller number. Every gap you leave is space you pay for twice, once in the truck and once in the carton that did not travel.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="cl" data-en="Carton length (cm)" data-ar="طول الكرتونة (سم)">Carton length (cm)</label><input type="number" id="cl" value="40" min="5" max="200" step="1"></div>
+      <div class="field"><label for="cw" data-en="Carton width (cm)" data-ar="عرض الكرتونة (سم)">Carton width (cm)</label><input type="number" id="cw" value="30" min="5" max="200" step="1"></div>
+      <div class="field"><label for="ch" data-en="Carton height (cm)" data-ar="ارتفاع الكرتونة (سم)">Carton height (cm)</label><input type="number" id="ch" value="25" min="2" max="200" step="1"></div>
+      <div class="field"><label for="ckg" data-en="Carton weight (kg)" data-ar="وزن الكرتونة (كجم)">Carton weight (kg)</label><input type="number" id="ckg" value="12" min="0.1" max="500" step="0.5"></div>
+      <div class="field"><label for="stack" data-en="Stack height (cm)" data-ar="ارتفاع الرصة (سم)">Stack height (cm)</label><input type="number" id="stack" value="150" min="30" max="400" step="5"></div>
+      <div class="field"><label for="freight" data-en="Freight a truck" data-ar="نولون العربية">Freight a truck</label><input type="number" id="freight" value="6000" min="200" max="200000" step="100"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="pallet" aria-pressed="true" data-en="The pallet" data-ar="الطبليّة">The pallet</button>
+      <button data-tab="vehicle" aria-pressed="false" data-en="The truck" data-ar="العربية">The truck</button>
+      <button data-tab="cost" aria-pressed="false" data-en="Freight a carton" data-ar="شحن الكرتونة">Freight a carton</button>
+    </div>
+
+    <div id="pane-pallet">
+      <p class="hint" data-en="A standard pallet is 120 by 100 cm and 15 cm of it is the wood, so the cartons get the rest of the height. The count a layer is whole cartons along both edges, tried the two ways round, and the better one wins. Layers are whole cartons under the height left, and the weight is then checked against what the pallet may carry." data-ar="الطبليّة القياسية 120 × 100 سم، وفيها 15 سم خشب، فالكراتين بتاخد باقي الارتفاع. عدد الدور = كراتين كاملة على الضلعين، وبتتجرب الاتجاهين، واللي يكسب هو الأكبر. والدورات = كراتين كاملة تحت الارتفاع الفاضي، وبعدها الوزن بيتقارن بالحمل المسموح للطبليّة.">A standard pallet is 120 by 100 cm and 15 cm of it is the wood, so the cartons get the rest of the height. The count a layer is whole cartons along both edges, tried the two ways round, and the better one wins. Layers are whole cartons under the height left, and the weight is then checked against what the pallet may carry.</p>
+      <div class="out" id="out-pallet"></div>
+      <p class="note" id="note-pallet"></p>
+      <div class="tbl-wrap" id="wrap-pallet"></div>
+    </div>
+
+    <div id="pane-vehicle" hidden>
+      <p class="hint" data-en="The same division on a truck floor. A vehicle is a box, so its cartons are the ones that fit along each of the three edges, and the payload is the last check: whatever the space allows, the axles decide what actually leaves." data-ar="نفس القسمة على أرضية العربية. العربية صندوق، فالكراتين هي اللي تطلع على التلات أضلاع، والحمولة هي آخر شرط: اللي المساحة بتسمح بيه، المحاور هي اللي بتحدد اللي بيسافر فعلًا.">The same division on a truck floor. A vehicle is a box, so its cartons are the ones that fit along each of the three edges, and the payload is the last check: whatever the space allows, the axles decide what actually leaves.</p>
+      <div class="out" id="out-vehicle"></div>
+      <p class="note" id="note-vehicle"></p>
+      <div class="tbl-wrap" id="wrap-vehicle"></div>
+    </div>
+
+    <div id="pane-cost" hidden>
+      <p class="hint" data-en="Freight is paid for the truck, not for the carton, so the cost of a carton is the freight divided by the cartons the truck may carry. It is the number to watch when the order is small: the same truck, the same price, and a fraction of the load makes every carton expensive." data-ar="النولون بيتدفع على العربية مش على الكرتونة، فتكلفة الكرتونة = النولون ÷ الكراتين اللي العربية تشيلها. وده الرقم اللي تراقبه لما الطلبية صغيرة: نفس العربية ونفس السعر، وحمولة قليلة تخلي كل كرتونة غالية.">Freight is paid for the truck, not for the carton, so the cost of a carton is the freight divided by the cartons the truck may carry. It is the number to watch when the order is small: the same truck, the same price, and a fraction of the load makes every carton expensive.</p>
+      <div class="out" id="out-cost"></div>
+      <p class="note" id="note-cost"></p>
+      <div class="tbl-wrap" id="wrap-cost"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A pallet is filled by division on each edge, and the remainder is thrown away. A 40 cm carton on the 120 cm side gives three with nothing over; on the 100 cm side a 30 cm carton gives three with 10 cm over, and those 10 cm hold nothing. Turn the cartons a quarter and the same pallet takes four along the long side and only two along the short, which is eight instead of nine. That one rotation is a tenth of the load, and it is decided by arithmetic rather than by how the boxes look on the floor." data-ar="الطبليّة بتتملا بالقسمة على كل ضلع، والباقي بيروح. كرتونة 40 سم على ضلع 120 بتطلع تلاتة من غير فاضل؛ وعلى ضلع 100 كرتونة 30 سم بتطلع تلاتة وفاضل 10 سم، والـ 10 سم دي مش شايلة حاجة. لو لفّيت الكراتين ربع لفة، نفس الطبليّة بتاخد أربعة على الضلع الطويل واتنين بس على القصير، يعني تمانية بدل تسعة. اللفة الواحدة دي عُشر الحمل، وبتتحسم بالحساب مش بشكل الكراتين على الأرض.">A pallet is filled by division on each edge, and the remainder is thrown away. A 40 cm carton on the 120 cm side gives three with nothing over; on the 100 cm side a 30 cm carton gives three with 10 cm over, and those 10 cm hold nothing. Turn the cartons a quarter and the same pallet takes four along the long side and only two along the short, which is eight instead of nine. That one rotation is a tenth of the load, and it is decided by arithmetic rather than by how the boxes look on the floor.</p>
+    <p data-en="The height usually stops a pallet before the weight does, because cartons are bulky rather than heavy. Five layers of nine at 12 kg is 45 cartons and 540 kg, and a pallet carries a tonne, so the stack ran out of height with nearly half its weight allowance untouched. Load it heavier and you either crush the bottom layer or the pallet, which is why the height limit is the one to respect and the weight limit is the one that tells you when the goods are dense enough to matter." data-ar="الارتفاع عادةً بيوقف الطبليّة قبل الوزن، لأن الكراتين حجمها كبير ووزنها مش كده. خمس دورات في تسعة بوزن 12 كجم = 45 كرتونة و540 كجم، والطبليّة بتشيل طن، فالرصة خلص ارتفاعها وفيها تقريبًا نص وزنها فاضي. لو حمّلتها أتقل هتسحق الدور الأول أو الطبليّة، وعشان كده حد الارتفاع هو اللي تحترمه، وحد الوزن هو اللي يقولك امتى البضاعة بقت تقيلة فعلاً.">The height usually stops a pallet before the weight does, because cartons are bulky rather than heavy. Five layers of nine at 12 kg is 45 cartons and 540 kg, and a pallet carries a tonne, so the stack ran out of height with nearly half its weight allowance untouched. Load it heavier and you either crush the bottom layer or the pallet, which is why the height limit is the one to respect and the weight limit is the one that tells you when the goods are dense enough to matter.</p>
+    <p data-en="A truck is the same sum in a bigger box, and that is where the space and the law disagree. A six metre body takes about twelve hundred of these cartons by volume and only five hundred by payload, so seven hundred cartons' worth of air travels with every load. Nothing is wrong with the truck: the cartons are simply light for their size, and the honest fix is a smaller truck or denser packing, not a bigger one." data-ar="العربية نفس الحسبة في صندوق أكبر، وهنا المساحة والقانون بيختلفوا. صندوق 6 متر بياخد حوالي 1200 كرتونة بالحجم و500 بس بالحمولة، يعني حمولة 700 كرتونة هوا بتسافر مع كل رحلة. مفيش حاجة غلط في العربية: الكراتين خفيفة على حجمها، والحل الأمين عربية أصغر أو تعبئة أتقل، مش عربية أكبر.">A truck is the same sum in a bigger box, and that is where the space and the law disagree. A six metre body takes about twelve hundred of these cartons by volume and only five hundred by payload, so seven hundred cartons' worth of air travels with every load. Nothing is wrong with the truck: the cartons are simply light for their size, and the honest fix is a smaller truck or denser packing, not a bigger one.</p>
+    <p data-en="Freight is priced by the truck, which makes the cost of a carton a division by how full it is. Six thousand pounds for five hundred cartons is twelve pounds a carton; send a hundred and fifty on the same truck and it is forty, and nothing about the journey changed. That is the argument for waiting for a full load, and also the number that tells you when it is cheaper to pay for a full truck and leave the rest for the next one." data-ar="النولون بيتسعّر على العربية، وده بيخلي تكلفة الكرتونة قسمة على مدى امتلائها. ستة آلاف جنيه على 500 كرتونة = 12 جنيه للكرتونة؛ لو بعت 150 على نفس العربية تبقى 40، ومفيش حاجة في الرحلة اتغيرت. دي الحجة إنك تستنى حمولة كاملة، وكمان الرقم اللي يقولك امتى الأرخص تدفع عربية كاملة وتسيب الباقي على اللي بعدها.">Freight is priced by the truck, which makes the cost of a carton a division by how full it is. Six thousand pounds for five hundred cartons is twelve pounds a carton; send a hundred and fifty on the same truck and it is forty, and nothing about the journey changed. That is the argument for waiting for a full load, and also the number that tells you when it is cheaper to pay for a full truck and leave the rest for the next one.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
