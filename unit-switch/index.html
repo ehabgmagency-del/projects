@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit switch · miles, kilos, litres and degrees converted exactly</title>
+<meta name="title-en" data-title-en="Unit switch · miles, kilos, litres and degrees converted exactly" data-title-ar="محول الوحدات · الميل والكيلو واللتر والدرجات بالظبط">
+<meta name="description" content="Free unit converter that shows the exact factor behind every answer: length, weight, volume, area, speed and temperature, the US and UK units that share a name but not a size, and the everyday conversions worth knowing.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/unit-switch/">
+<meta property="og:title" content="Unit switch">
+<meta property="og:description" content="Convert any unit and see the exact number behind it, plus why a US gallon is not a UK gallon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/unit-switch/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Unit switch","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Unit converter for length, weight, volume, area, speed and temperature, with the exact conversion factor shown and the US and UK units that differ in size.","url":"https://ehabgmagency-del.github.io/projects/unit-switch/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is a US gallon different from a UK gallon?","acceptedAnswer":{"@type":"Answer","text":"They are two different historical gallons that kept the same name. The US gallon is the Queen Anne wine gallon of 231 cubic inches, which is 3.785411784 litres exactly. The imperial gallon is 4.54609 litres, defined as the volume of 10 pounds of water. The UK gallon is about 20 percent bigger, so a US gallon is only 0.83 of a UK one."}},
+{"@type":"Question","name":"How many kilometres is a mile?","acceptedAnswer":{"@type":"Answer","text":"1.609344 exactly. The mile is 5280 feet and the international foot was fixed at 0.3048 metres in the 1959 agreement, so 5280 times 0.3048 gives 1609.344 metres."}},
+{"@type":"Question","name":"How do I convert Celsius to Fahrenheit exactly?","acceptedAnswer":{"@type":"Answer","text":"Multiply by 9, divide by 5, then add 32. So 180 C is 356 F and 37 C is 98.6 F. Going the other way, subtract 32, multiply by 5 and divide by 9."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Miles, kilos, litres and degrees, converted exactly" data-ar="الميل والكيلو واللتر والدرجات، محوّلة بالظبط">Miles, kilos, litres and degrees, converted exactly</h1>
+  <p class="sub" data-en="Three things a converter usually hides. The first tab converts a number and shows the exact factor it used, plus the same amount in every unit of that kind. The second tab deals with the units that share a name in the US and the UK but not a size. The third is the short list of conversions worth knowing by heart." data-ar="تلات حاجات أي محوّل عادة بيخبيها. التاب الأول بيحوّل رقم وبيوريك المعامل بالظبط اللي استخدمه، وكمان نفس المقدار بكل وحدات النوع ده. التاني بيتعامل مع الوحدات اللي ليها نفس الاسم في أمريكا وبريطانيا وبس مختلفة في الحجم. التالت لستة قصيرة بالتحويلات اللي تستاهل تحفظها.">Three things a converter usually hides. The first tab converts a number and shows the exact factor it used, plus the same amount in every unit of that kind. The second tab deals with the units that share a name in the US and the UK but not a size. The third is the short list of conversions worth knowing by heart.</p>
+
+  <div class="panel">
+    <div class="grid g2" id="topGrid" style="margin-bottom:14px">
+      <div class="field"><label for="amount" data-en="Amount" data-ar="المقدار">Amount</label><input type="number" id="amount" value="1" step="any"></div>
+      <div class="field"><label for="cat" data-en="What are you measuring" data-ar="بتقيس إيه">What are you measuring</label><select id="cat"></select></div>
+      <div class="field"><label for="fromU" data-en="From" data-ar="من">From</label><select id="fromU"></select></div>
+      <div class="field"><label for="toU" data-en="To" data-ar="إلى">To</label><select id="toU"></select></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="convert" aria-pressed="true" data-en="Convert" data-ar="حوّل">Convert</button>
+      <button data-tab="uk" aria-pressed="false" data-en="US vs UK" data-ar="أمريكا وبريطانيا">US vs UK</button>
+      <button data-tab="anchors" aria-pressed="false" data-en="Worth knowing" data-ar="يستاهل تعرفه">Worth knowing</button>
+    </div>
+
+    <div id="pane-convert">
+      <p class="hint" data-en="Every answer below comes from one exact factor, printed with the working. Nothing is rounded before the last step, so the last digit is the only one that can be off." data-ar="كل نتيجة تحت جاية من معامل واحد بالظبط، ومكتوب معاها الحساب. مفيش تقريب قبل آخر خطوة، فالرقم الأخير بس هو اللي ممكن يكون فيه فرق.">Every answer below comes from one exact factor, printed with the working. Nothing is rounded before the last step, so the last digit is the only one that can be off.</p>
+      <div class="out" id="out-convert"></div>
+      <p class="note" id="note-convert"></p>
+      <div class="tbl-wrap" id="wrap-convert"></div>
+    </div>
+
+    <div id="pane-uk" hidden>
+      <p class="hint" data-en="These units have the same name on both sides of the Atlantic and a different size. Pick one and an amount, and you get both readings in metric." data-ar="الوحدات دي ليها نفس الاسم على ضفتي الأطلنطي وحجم مختلف. اختار واحدة ومقدار، وتطلعلك القراءتين بالمترى.">These units have the same name on both sides of the Atlantic and a different size. Pick one and an amount, and you get both readings in metric.</p>
+      <div class="grid g2" style="margin:14px 0 0">
+        <div class="field"><label for="ukAmt" data-en="Amount" data-ar="المقدار">Amount</label><input type="number" id="ukAmt" value="1" min="0" step="any"></div>
+        <div class="field"><label for="ukUnit" data-en="Which unit" data-ar="أنهي وحدة">Which unit</label><select id="ukUnit"></select></div>
+      </div>
+      <div class="out" id="out-uk"></div>
+      <p class="note" id="note-uk"></p>
+      <div class="tbl-wrap" id="wrap-uk"></div>
+    </div>
+
+    <div id="pane-anchors" hidden>
+      <p class="hint" data-en="The conversions that come up often enough to be worth remembering, worked out live rather than copied from a table." data-ar="التحويلات اللي بتتكرر كفاية إنها تستاهل الحفظ، محسوبة دلوقتي مش منقولة من جدول.">The conversions that come up often enough to be worth remembering, worked out live rather than copied from a table.</p>
+      <div class="out" id="out-anchors"></div>
+      <div class="tbl-wrap" id="wrap-anchors"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Most of these factors are exact by definition, not measurements. In 1959 the English speaking countries agreed that the international yard is 0.9144 metres and the pound is 0.45359237 kilograms, so the inch became exactly 25.4 millimetres and the mile 1609.344 metres, because a mile is 5280 feet and a foot is 12 inches. A litre is a cubic decimetre, a thousand cubic centimetres, which is why a millilitre of water is a gram at its densest. An acre is 4840 square yards, which is 4046.8564224 square metres, and a hectare is simply 10,000 square metres, so a hectare is 2.471 acres." data-ar="أغلب المعاملات دي دقيقة بالتعريف مش بالقياس. سنة 1959 البلاد اللي بتتكلم إنجليزي اتفقت إن الياردة الدولية 0.9144 متر والرطل 0.45359237 كجم، فالبوصة بقت 25.4 مليمتر بالظبط والميل 1609.344 متر، لأن الميل 5280 قدم والقدم 12 بوصة. اللتر ديسيمتر مكعب، يعني ألف سنتيمتر مكعب، وعشان كده مليلتر مية = جرام عند أعلى كثافة. الفدان 4840 ياردة مربعة = 4046.8564224 متر مربع، والهكتار ببساطة 10000 متر مربع، يعني الهكتار 2.471 فدان.">Most of these factors are exact by definition, not measurements. In 1959 the English speaking countries agreed that the international yard is 0.9144 metres and the pound is 0.45359237 kilograms, so the inch became exactly 25.4 millimetres and the mile 1609.344 metres, because a mile is 5280 feet and a foot is 12 inches. A litre is a cubic decimetre, a thousand cubic centimetres, which is why a millilitre of water is a gram at its densest. An acre is 4840 square yards, which is 4046.8564224 square metres, and a hectare is simply 10,000 square metres, so a hectare is 2.471 acres.</p>
+    <p data-en="The gallon is the trap. The US kept the Queen Anne wine gallon of 231 cubic inches, which works out at 3.785411784 litres, while Britain defined its imperial gallon in 1824 as the volume of ten pounds of water, 4.54609 litres. The names survived and the sizes did not, which is why the same word is 20 percent bigger in London than in New York. The same split runs through the pint, the quart and the fluid ounce, and it goes the other way for the fluid ounce: the US one is slightly larger, 29.57 millilitres against 28.41, because the two gallons were divided into a different number of parts." data-ar="الجالون هو الفخ. أمريكا حافظت على جالون النبيت بتاع الملكة آن، 231 بوصة مكعبة، واللي بيطلع 3.785411784 لتر، وبريطانيا عرّفت جالونها الإمبراطوري سنة 1824 بحجم عشرة أرطال مية، 4.54609 لتر. الأسماء فضلت والأحجام اختلفت، وعشان كده نفس الكلمة أكبر بـ20% في لندن منها في نيويورك. نفس الانقسام ماشي في الباينت والكوارت والأونصة السائلة، وبيجي بالعكس في الأونصة السائلة: الأمريكية أكبر شوية، 29.57 مليلتر مقابل 28.41، لأن الجالونين اتقسموا لعدد أجزاء مختلف.">The gallon is the trap. The US kept the Queen Anne wine gallon of 231 cubic inches, which works out at 3.785411784 litres, while Britain defined its imperial gallon in 1824 as the volume of ten pounds of water, 4.54609 litres. The names survived and the sizes did not, which is why the same word is 20 percent bigger in London than in New York. The same split runs through the pint, the quart and the fluid ounce, and it goes the other way for the fluid ounce: the US one is slightly larger, 29.57 millilitres against 28.41, because the two gallons were divided into a different number of parts.</p>
+    <p data-en="Temperature is the one scale that is not a multiplication. Celsius and Fahrenheit are the same interval cut at different points: a degree Celsius is 1.8 degrees Fahrenheit, and the scales cross at minus 40, where both read the same number. Kelvin is Celsius moved to absolute zero, so 0 K is minus 273.15 C and there is nothing colder. Speed units follow the length units behind them: a knot is one nautical mile an hour, and a nautical mile is 1852 metres by international agreement, a minute of latitude on the globe." data-ar="الحرارة هي المقياس الوحيد اللي مش ضرب. المئوي والفهرنهايت نفس المسافة بس بنقط بداية مختلفة: الدرجة المئوية = 1.8 فهرنهايت، والمقياسين بيتقابلوا عند سالب 40، حيث الاتنين بيقروا نفس الرقم. الكلفن هو المئوي متحرك للصفر المطلق، فـ0 كلفن = سالب 273.15 مئوي، ومفيش أبرد من كده. وحدات السرعة بتتبع وحدات الطول اللي وراها: العقدة ميل بحري في الساعة، والميل البحري 1852 متر بالاتفاق الدولي، دقيقة عرض على الكرة الأرضية.">Temperature is the one scale that is not a multiplication. Celsius and Fahrenheit are the same interval cut at different points: a degree Celsius is 1.8 degrees Fahrenheit, and the scales cross at minus 40, where both read the same number. Kelvin is Celsius moved to absolute zero, so 0 K is minus 273.15 C and there is nothing colder. Speed units follow the length units behind them: a knot is one nautical mile an hour, and a nautical mile is 1852 metres by international agreement, a minute of latitude on the globe.</p>
+    <p data-en="One warning about cooking. A US cup is 236.6 millilitres, a metric cup is 250, and an imperial cup is 284. A recipe written in cups is a volume instruction from a tradition where a cup was a real cup, so the difference is real but small; a recipe written in grams has no such excuse, which is why bakers weigh." data-ar="تحذير واحد عن الطبخ. الكوب الأمريكي 236.6 مليلتر، والكوب المتري 250، والإمبراطوري 284. الوصفة المكتوبة بالأكواب تعليمات حجم من تقاليد كان الكوب فيها كوب حقيقي، فالفرق حقيقي بس صغير؛ الوصفة المكتوبة بالجرامات مفيهاش العذر ده، وعشان كده اللي بيخبز بيوزن.">One warning about cooking. A US cup is 236.6 millilitres, a metric cup is 250, and an imperial cup is 284. A recipe written in cups is a volume instruction from a tradition where a cup was a real cup, so the difference is real but small; a recipe written in grams has no such excuse, which is why bakers weigh.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
