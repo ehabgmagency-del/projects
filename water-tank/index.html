@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water tank for your roof · size, fill time and pump power</title>
+<meta name="title-en" data-title-en="Water tank for your roof · size, fill time and pump power" data-title-ar="خزان المية على السطح · الحجم ووقت الملء وقدرة الطلمبة">
+<meta name="description" content="Free water tank calculator: how many litres your household needs with a reserve, the standard tank that covers it, how long a tap takes to fill it, and the pump power and electricity a roof tank needs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/water-tank/">
+<meta property="og:title" content="Water tank for your roof">
+<meta property="og:description" content="The litres your household needs, the tank that covers them, the fill time, and the pump power.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/water-tank/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Water tank for your roof","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The litres a household needs with a reserve, the standard tank that covers it, the fill time from a tap, and the pump power and electricity for a roof tank.","url":"https://ehabgmagency-del.github.io/projects/water-tank/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size water tank does a family of four need?","acceptedAnswer":{"@type":"Answer","text":"At 120 litres a person a day, four people use 480 litres, and with two days of reserve that is 960 litres, which means the standard thousand litre tank. A household that washes a car or waters a garden should go one size up."}},
+{"@type":"Question","name":"How long does a tap take to fill a thousand litre tank?","acceptedAnswer":{"@type":"Answer","text":"Divide the litres by the tap flow in litres a minute. At fifteen litres a minute a thousand litre tank takes about sixty seven minutes, and at eight litres a minute it takes over two hours, which is why a weak tap is worth measuring before you buy the tank."}},
+{"@type":"Question","name":"How much power does a roof water pump need?","acceptedAnswer":{"@type":"Answer","text":"The power is the flow in cubic metres a second times the head in metres times nine point eight one, divided by the pump efficiency. Lifting fifteen litres a minute twelve metres with a good pump needs under a hundred watts, so the half horsepower pump sold for roofs has plenty of margin."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="The tank your roof needs, how long it takes to fill, and the pump that pushes it" data-ar="الخزان اللي سطحك محتاجه، وبيتملا في قد إيه، والطلمبة اللي تدفعه">The tank your roof needs, how long it takes to fill, and the pump that pushes it</h1>
+  <p class="sub" data-en="Three numbers decide a roof tank: what your household drinks, washes and flushes in a day, how many days you want in reserve for a cut, and how fast the water actually comes out of the tap. From those: the standard tank size, the minutes to fill it, and the pump that lifts it." data-ar="تلات أرقام بيحددوا خزان السطح: اللي بيتك بيشربه ويغسله ويسحبه في اليوم، وكام يوم احتياطي عايزه لو المية قطعت، والمية بتطلع من الحنفية بسرعة قد إيه. ومنهم: مقاس الخزان القياسي، والدقايق اللي يتملا فيها، والطلمبة اللي ترفعها.">Three numbers decide a roof tank: what your household drinks, washes and flushes in a day, how many days you want in reserve for a cut, and how fast the water actually comes out of the tap. From those: the standard tank size, the minutes to fill it, and the pump that lifts it.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="people" data-en="People at home" data-ar="عدد أفراد البيت">People at home</label><input type="number" id="people" value="4" min="1" max="20" step="1"></div>
+      <div class="field"><label for="lpp" data-en="Litres a person a day" data-ar="لتر للفرد في اليوم">Litres a person a day</label><input type="number" id="lpp" value="120" min="20" max="500" step="10"></div>
+      <div class="field"><label for="days" data-en="Days of reserve" data-ar="أيام الاحتياطي">Days of reserve</label><input type="number" id="days" value="2" min="0.5" max="7" step="0.5"></div>
+      <div class="field"><label for="flow" data-en="Tap flow (litres a minute)" data-ar="تدفق الحنفية (لتر في الدقيقة)">Tap flow (litres a minute)</label><input type="number" id="flow" value="15" min="2" max="60" step="1"></div>
+      <div class="field"><label for="lift" data-en="Lift height (m)" data-ar="ارتفاع الرفع (م)">Lift height (m)</label><input type="number" id="lift" value="12" min="2" max="40" step="1"></div>
+      <div class="field"><label for="eff" data-en="Pump efficiency (%)" data-ar="كفاءة الطلمبة (%)">Pump efficiency (%)</label><input type="number" id="eff" value="45" min="20" max="80" step="1"></div>
+      <div class="field"><label for="tariff" data-en="Electricity per kWh" data-ar="سعر الكيلوواط ساعة">Electricity per kWh</label><input type="number" id="tariff" value="2.5" min="0.1" max="50" step="0.1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="size" aria-pressed="true" data-en="Tank size" data-ar="حجم الخزان">Tank size</button>
+      <button data-tab="fill" aria-pressed="false" data-en="Fill time" data-ar="وقت الملء">Fill time</button>
+      <button data-tab="pump" aria-pressed="false" data-en="The pump" data-ar="الطلمبة">The pump</button>
+    </div>
+
+    <div id="pane-size">
+      <p class="hint" data-en="Daily use is the people times the litres each one uses. Add the reserve, then take the smallest standard tank that covers the total: tanks are sold in fixed sizes, and a tank filled to the brim is a tank that spills." data-ar="الاستهلاك اليومي = عدد الأفراد × اللترات لكل واحد. زوّد الاحتياطي، وبعدها خد أصغر خزان قياسي يغطي الإجمالي: الخزانات بتتباع بمقاسات ثابتة، والخزان المليان لآخره بيقلب برّه.">Daily use is the people times the litres each one uses. Add the reserve, then take the smallest standard tank that covers the total: tanks are sold in fixed sizes, and a tank filled to the brim is a tank that spills.</p>
+      <div class="out" id="out-size"></div>
+      <p class="note" id="note-size"></p>
+      <div class="tbl-wrap" id="wrap-size"></div>
+    </div>
+
+    <div id="pane-fill" hidden>
+      <p class="hint" data-en="Fill time is the tank divided by the tap flow. This is the number that decides your day: if the water comes for two hours in the morning, a tank that takes three hours to fill is a tank that stays half empty." data-ar="وقت الملء = حجم الخزان ÷ تدفق الحنفية. الرقم ده هو اللي بيحدد يومك: لو المية بتيجي ساعتين الصبح، خزان بياخد تلات ساعات يتملا يفضل نصه فاضي.">Fill time is the tank divided by the tap flow. This is the number that decides your day: if the water comes for two hours in the morning, a tank that takes three hours to fill is a tank that stays half empty.</p>
+      <div class="out" id="out-fill"></div>
+      <p class="note" id="note-fill"></p>
+      <div class="tbl-wrap" id="wrap-fill"></div>
+    </div>
+
+    <div id="pane-pump" hidden>
+      <p class="hint" data-en="The pump lifts water against gravity, so the power follows the flow and the height. A pump is chosen from the standard sizes above what the sum asks for, never from the sum itself, and the electricity is the motor watts times the hours it runs." data-ar="الطلمبة بترفع المية ضد الجاذبية، فالقدرة بتتبع التدفق والارتفاع. الطلمبة بتتختار من المقاسات القياسية اللي فوق الناتج، مش الناتج نفسه، والكهربا هي وات الموتور × الساعات اللي بيلف فيها.">The pump lifts water against gravity, so the power follows the flow and the height. A pump is chosen from the standard sizes above what the sum asks for, never from the sum itself, and the electricity is the motor watts times the hours it runs.</p>
+      <div class="out" id="out-pump"></div>
+      <p class="note" id="note-pump"></p>
+      <div class="tbl-wrap" id="wrap-pump"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A person in a city uses between 80 and 200 litres a day, and the spread is not about drinking: a shower takes 40 to 80, a flush 6 to 9, a washing machine 40 to 60 a load, and a leaking cistern can waste 200 without anyone noticing. The 120 used here is a middle figure for a household with a shower and a washing machine; a house that waters a garden or washes a car twice a week is closer to 200. Counting the people who are actually home, not the people on the lease, is what keeps the tank honest." data-ar="الشخص في المدينة بيستهلك بين 80 و200 لتر في اليوم، والفرق مش في الشرب: الدش بياخد 40 لـ80، والسيفون 6 لـ9، والغسالة 40 لـ60 في الغسلة، وصندوق سيفون بيرشح ممكن يضيع 200 من غير ما حد يحس. الـ120 هنا رقم متوسط لبيت فيه دش وغسالة؛ وبيت بيروي جنينة أو بيغسل عربية مرتين في الأسبوع أقرب لـ200. إنك تعد الناس اللي فعلًا موجودين، مش اللي في العقد، هو اللي بيخلي الخزان مظبوط.">A person in a city uses between 80 and 200 litres a day, and the spread is not about drinking: a shower takes 40 to 80, a flush 6 to 9, a washing machine 40 to 60 a load, and a leaking cistern can waste 200 without anyone noticing. The 120 used here is a middle figure for a household with a shower and a washing machine; a house that waters a garden or washes a car twice a week is closer to 200. Counting the people who are actually home, not the people on the lease, is what keeps the tank honest.</p>
+    <p data-en="The reserve days are the answer to one question: how long does the water stay off where you live? Two days covers a broken main; a building with a weak incoming line and a pump that runs dry wants three. More reserve than that is not safety, it is a heavier tank on a roof that was not designed for it, and water that sits long enough to taste of the plastic and grow things in the heat." data-ar="أيام الاحتياطي هي إجابة سؤال واحد: المية بتقعد مقطوعة قد إيه في منطقتك؟ يومين بيغطوا كسر في الخط الرئيسي؛ عمارة بخط ضعيف وطلمبة بتقف على الناشف عايزة تلاتة. أكتر من كده مش أمان، ده خزان أتقل على سطح مش متصمم ليه، ومية قاعدة وقت كفاية عشان طعمها يبقى بلاستيك وتطلع فيها حاجة من الحرارة.">The reserve days are the answer to one question: how long does the water stay off where you live? Two days covers a broken main; a building with a weak incoming line and a pump that runs dry wants three. More reserve than that is not safety, it is a heavier tank on a roof that was not designed for it, and water that sits long enough to taste of the plastic and grow things in the heat.</p>
+    <p data-en="Pump power comes from one formula that every plumber uses in his head without naming it: flow times head times 9.81, over the efficiency. A litre a minute is 0.0000167 cubic metres a second, so fifteen litres a minute lifted twelve metres with a 45 percent efficient pump asks for about 79 watts of shaft power. The half horsepower pump on the market is 370 watts, five times that, which is why a roof pump works comfortably and why the pressure at the tap comes from the height of the tank, not from the pump." data-ar="قدرة الطلمبة جاية من معادلة واحدة كل سباك بيستخدمها في دماغه من غير ما يسميها: التدفق × الارتفاع × 9.81، على الكفاءة. اللتر في الدقيقة = 0.0000167 متر مكعب في الثانية، فـ15 لتر في الدقيقة مرفوعين 12 متر بطلمبة كفاءتها 45% بيطلبوا حوالي 79 وات قدرة على العمود. طلمبة نص حصان اللي في السوق 370 وات، خمسة أضعاف كده، وعشان كده طلمبة السطح بتشتغل مرتاحة، وعشان كده الضغط عند الحنفية جاي من ارتفاع الخزان مش من الطلمبة.">Pump power comes from one formula that every plumber uses in his head without naming it: flow times head times 9.81, over the efficiency. A litre a minute is 0.0000167 cubic metres a second, so fifteen litres a minute lifted twelve metres with a 45 percent efficient pump asks for about 79 watts of shaft power. The half horsepower pump on the market is 370 watts, five times that, which is why a roof pump works comfortably and why the pressure at the tap comes from the height of the tank, not from the pump.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
