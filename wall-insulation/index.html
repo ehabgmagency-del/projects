@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall insulation · the heat a wall lets through and what stopping it costs</title>
+<meta name="title-en" data-title-en="Wall insulation · the heat a wall lets through and what stopping it costs" data-title-ar="عزل الحيطة · الحرارة اللي بتعدي واللي بيوقفها بيتكلف كام">
+<meta name="description" content="Free insulation calculator: the U-value of a brick wall from its layers, the heat and the electricity bill it costs a month, and what insulation saves against what it costs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/wall-insulation/">
+<meta property="og:title" content="Wall insulation and the bill">
+<meta property="og:description" content="The U-value of a wall, the heat it leaks, and what insulation saves against what it costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/wall-insulation/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wall insulation","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The U-value of a brick wall from its layers, the heat and electricity it costs, and the saving and payback of adding insulation.","url":"https://ehabgmagency-del.github.io/projects/wall-insulation/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much heat does a brick wall let through?","acceptedAnswer":{"@type":"Answer","text":"A 25 cm brick wall with plaster has a U-value of about 1.6 watts per square metre per degree, so forty square metres at fourteen degrees carries nearly 900 watts, which is about 640 kilowatt hours of heat a month and 214 of electricity once a unit with a coefficient of three is doing the cooling."}},
+{"@type":"Question","name":"How much does wall insulation save?","acceptedAnswer":{"@type":"Answer","text":"Five centimetres of a 0.04 material takes the U-value from 1.6 to 0.53 and the bill from 375 pounds a month to 125, a saving of 250. The insulation costs 4,800, so it pays back in about 19 months."}},
+{"@type":"Question","name":"Is thicker insulation always better value?","acceptedAnswer":{"@type":"Answer","text":"No. Each centimetre adds a quarter to the resistance, so the first ones cut the most heat and the last ones cut very little, while every centimetre costs the same per square metre. At 120 a square metre for five centimetres the fastest payback is at two centimetres, not ten."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How much heat a wall lets through, and what it costs to stop it" data-ar="الحيطة بتعدّي قد إيه حرارة، وبيتكلف كام توقفها">How much heat a wall lets through, and what it costs to stop it</h1>
+  <p class="sub" data-en="A wall is a stack of layers and heat walks through them in single file, so their resistances add up and the wall's whole performance is one number: the U-value. From there it is arithmetic you can check against a bill, which is what makes insulation one of the few home upgrades you can price before you buy it." data-ar="الحيطة كومة طبقات والحرارة بتمشي فيها ورا بعض، فمقاوماتهم بتتجمع والأداء كله بيبقى رقم واحد: قيمة U. ومن هناك الحساب حاجة تقدر تراجعها على الفاتورة، وده اللي بيخلي العزل من الحاجات القليلة في البيت اللي تقدر تسعّرها قبل ما تشتريها.">A wall is a stack of layers and heat walks through them in single file, so their resistances add up and the wall's whole performance is one number: the U-value. From there it is arithmetic you can check against a bill, which is what makes insulation one of the few home upgrades you can price before you buy it.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="area" data-en="Wall area (m²)" data-ar="مساحة الحيطة (م²)">Wall area (m²)</label><input type="number" id="area" value="40" min="5" max="1000" step="1"></div>
+      <div class="field"><label for="dt" data-en="Inside minus outside (°C)" data-ar="الداخل ناقص الخارج (°C)">Inside minus outside (°C)</label><input type="number" id="dt" value="14" min="1" max="30" step="1"></div>
+      <div class="field"><label for="brick" data-en="Brick thickness (cm)" data-ar="سماكة الطوب (سم)">Brick thickness (cm)</label><input type="number" id="brick" value="25" min="10" max="50" step="1"></div>
+      <div class="field"><label for="ins" data-en="Insulation thickness (cm)" data-ar="سماكة العزل (سم)">Insulation thickness (cm)</label><input type="number" id="ins" value="5" min="0" max="15" step="1"></div>
+      <div class="field"><label for="hours" data-en="Hours a day the difference holds" data-ar="ساعات الفرق في اليوم">Hours a day the difference holds</label><input type="number" id="hours" value="24" min="1" max="24" step="1"></div>
+      <div class="field"><label for="cop" data-en="The unit's efficiency (COP)" data-ar="كفاءة الجهاز (COP)">The unit's efficiency (COP)</label><input type="number" id="cop" value="3" min="1" max="6" step="0.1"></div>
+      <div class="field"><label for="price" data-en="Electricity a kWh" data-ar="سعر الكيلوواط ساعة">Electricity a kWh</label><input type="number" id="price" value="1.75" min="0.2" max="20" step="0.05"></div>
+      <div class="field"><label for="insprice" data-en="Insulation a m² (per 5 cm)" data-ar="سعر متر العزل (لكل 5 سم)">Insulation a m² (per 5 cm)</label><input type="number" id="insprice" value="120" min="10" max="2000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="wall" aria-pressed="true" data-en="The wall" data-ar="الحيطة">The wall</button>
+      <button data-tab="ins" aria-pressed="false" data-en="Adding it" data-ar="لو زوّدت عزل">Adding it</button>
+      <button data-tab="table" aria-pressed="false" data-en="The thickness" data-ar="السماكة">The thickness</button>
+    </div>
+
+    <div id="pane-wall">
+      <p class="hint" data-en="Each layer has a resistance: its thickness divided by its conductivity, plus a thin film of still air on each face. Resistances in a stack add, and the U-value is one over the total. Brick conducts at about 0.6 watts a metre per degree, a mineral wool or foam board at about 0.04, so a centimetre of insulation is worth fifteen centimetres of brick." data-ar="كل طبقة ليها مقاومة: سماكتها ÷ توصيلها الحراري، زائد غشاء رقيق من الهوا الساكن على كل وش. والمقاومات في الكومة بتتجمع، وقيمة U = 1 ÷ الإجمالي. الطوب توصيله حوالي 0.6 واط لكل متر لكل درجة، والصوف المعدني أو الفوم حوالي 0.04، فسنتيمتر عزل بيساوي خمستاشر سنتيمتر طوب.">Each layer has a resistance: its thickness divided by its conductivity, plus a thin film of still air on each face. Resistances in a stack add, and the U-value is one over the total. Brick conducts at about 0.6 watts a metre per degree, a mineral wool or foam board at about 0.04, so a centimetre of insulation is worth fifteen centimetres of brick.</p>
+      <div class="out" id="out-wall"></div>
+      <p class="note" id="note-wall"></p>
+      <div class="tbl-wrap" id="wrap-wall"></div>
+    </div>
+
+    <div id="pane-ins" hidden>
+      <p class="hint" data-en="The saving is the difference between two bills on the same wall, and the payback is the price of the insulation divided by that saving. Both are monthly numbers, so the payback comes out in months and you can compare it with a year of the same bill, which is the number that actually decides these things." data-ar="التوفير هو الفرق بين فاتورتين على نفس الحيطة، والاسترداد هو سعر العزل ÷ التوفير. الاتنين أرقام شهرية، فالاسترداد بيطلع بالشهور وتقدر تقارنه بسنة من نفس الفاتورة، وده الرقم اللي بيحسم الحاجات دي فعلاً.">The saving is the difference between two bills on the same wall, and the payback is the price of the insulation divided by that saving. Both are monthly numbers, so the payback comes out in months and you can compare it with a year of the same bill, which is the number that actually decides these things.</p>
+      <div class="out" id="out-ins"></div>
+      <p class="note" id="note-ins"></p>
+      <div class="tbl-wrap" id="wrap-ins"></div>
+    </div>
+
+    <div id="pane-table" hidden>
+      <p class="hint" data-en="Resistance grows in a straight line with thickness and the heat falls away like one over it, so the first centimetres buy most of the saving and the last ones buy almost none, at the same price a square metre. That is why the best payback is usually not the thickest board in the shop." data-ar="المقاومة بتزيد في خط مستقيم مع السماكة والحرارة بتقل زي 1 ÷ عليها، فأول سنتيمترات بتشتري أغلب التوفير والأخيرة بتشتري حاجة قليلة، بنفس سعر المتر. وعشان كده أحسن استرداد عادةً مش أتخن لوح في المحل.">Resistance grows in a straight line with thickness and the heat falls away like one over it, so the first centimetres buy most of the saving and the last ones buy almost none, at the same price a square metre. That is why the best payback is usually not the thickest board in the shop.</p>
+      <div class="out" id="out-table"></div>
+      <p class="note" id="note-table"></p>
+      <div class="tbl-wrap" id="wrap-table"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="The brick is 0.42 of the wall's resistance and the two air films are another 0.17, so a bare 25 cm wall totals 0.63 and its U-value is 1.6 watts for every square metre for every degree. Forty square metres at fourteen degrees is 894 watts, running day and night that is 643 kilowatt hours of heat a month, and a unit with a coefficient of three turns that into 214 kilowatt hours of electricity, 375 pounds at 1.75. Every one of those steps is one multiplication, and the whole chain is on the page under the table so it can be checked rather than trusted." data-ar="الطوب 0.42 من مقاومة الحيطة، وغشاوتين الهوا 0.17 كمان، فحيطة 25 سم من غير عزل إجماليها 0.63 وقيمة U بتاعتها 1.6 واط لكل متر مربع لكل درجة. أربعين متر مربع على 14 درجة = 894 واط، وطول اليوم والليلة ده 643 كيلوواط ساعة حرارة في الشهر، وجهاز معامله 3 بيحولهم لـ 214 كيلوواط ساعة كهربا، 375 جنيه على 1.75. كل خطوة فيهم ضربة واحدة، والسلسلة كلها مكتوبة تحت الجدول عشان تتراجع مش تتقبل.">The brick is 0.42 of the wall's resistance and the two air films are another 0.17, so a bare 25 cm wall totals 0.63 and its U-value is 1.6 watts for every square metre for every degree. Forty square metres at fourteen degrees is 894 watts, running day and night that is 643 kilowatt hours of heat a month, and a unit with a coefficient of three turns that into 214 kilowatt hours of electricity, 375 pounds at 1.75. Every one of those steps is one multiplication, and the whole chain is on the page under the table so it can be checked rather than trusted.</p>
+    <p data-en="Five centimetres of a 0.04 board adds 1.25 to the resistance, which takes the wall from 0.63 to 1.88 and the U-value from 1.6 down to 0.53: the heat falls by two thirds and the bill with it, from 375 to 125. The board costs 4,800 for the forty square metres, so it pays back in nineteen months, and every month after that is 250 pounds that stays. Two centimetres is cheaper at 1,920 and still takes the bill to 209, a saving of 167, so it pays back in eleven months and a half, which is the better trade if the money is tight." data-ar="خمسة سنتيمتر من لوح 0.04 بيزوّدوا 1.25 على المقاومة، وده بينقل الحيطة من 0.63 لـ 1.88 وقيمة U من 1.6 لـ 0.53: الحرارة بتقل بالتلتين والفاتورة معاها، من 375 لـ 125. واللوح بيتكلف 4,800 للأربعين متر، فبيرجّع تمنه في تسعتاشر شهر، وكل شهر بعد كده 250 جنيه بتفضل معاك. وسنتيمترين أرخص بـ 1,920 وبرضه بينزّلوا الفاتورة لـ 209، يعني توفير 167، فبيرجّعوا تمنهم في حداشر شهر ونص، وده أحسن لو الفلوس مضمومة.">Five centimetres of a 0.04 board adds 1.25 to the resistance, which takes the wall from 0.63 to 1.88 and the U-value from 1.6 down to 0.53: the heat falls by two thirds and the bill with it, from 375 to 125. The board costs 4,800 for the forty square metres, so it pays back in nineteen months, and every month after that is 250 pounds that stays. Two centimetres is cheaper at 1,920 and still takes the bill to 209, a saving of 167, so it pays back in eleven months and a half, which is the better trade if the money is tight.</p>
+    <p data-en="What this is not: a whole-house answer. It prices one wall and assumes the difference holds all day, no sun on the wall, no windows or doors in it, and no thermal bridges where the slab meets the brick. In a flat with a big window the glass is usually the bigger leak, and a wall that is already shaded and thick may not be worth touching. Use it to size the job and to check a quote, then fix the window." data-ar="اللي الأداة دي مش بتحسبه: البيت كله. هي بتسعّر حيطة واحدة وبتفترض إن الفرق ثابت طول اليوم، ومفيش شمس على الحيطة، ومفيش شبابيك أو أبواب فيها، ومفيش كباري حرارية عند التقاء البلاطة بالطوب. في شقة بشباك كبير الزجاج عادةً هو التسريب الأكبر، وحيطة تخينة ومظللة أصلاً ممكن متستاهلش. استخدمها إنك تقدّر الشغل وتراجع عرض سعر، وبعدين صلّح الشباك.">What this is not: a whole-house answer. It prices one wall and assumes the difference holds all day, no sun on the wall, no windows or doors in it, and no thermal bridges where the slab meets the brick. In a flat with a big window the glass is usually the bigger leak, and a wall that is already shaded and thick may not be worth touching. Use it to size the job and to check a quote, then fix the window.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
