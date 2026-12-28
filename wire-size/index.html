@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wire and breaker for a circuit · amps, cable size and voltage drop</title>
+<meta name="title-en" data-title-en="Wire and breaker for a circuit · amps, cable size and voltage drop" data-title-ar="السلك والقطاعة للدايرة · الأمبير ومقاس السلك وهبوط الجهد">
+<meta name="description" content="Free wiring calculator: the current a load draws, the breaker that protects it, the copper cable size that carries it, and the voltage drop over the run.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/wire-size/">
+<meta property="og:title" content="Wire and breaker for a circuit">
+<meta property="og:description" content="The amps, the breaker, the copper size and the volts lost over the run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/wire-size/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wire and breaker for a circuit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The current a load draws, the breaker that protects it, the copper cable size for it, and the voltage drop over the run.","url":"https://ehabgmagency-del.github.io/projects/wire-size/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size wire do I need for a 2000 watt load?","acceptedAnswer":{"@type":"Answer","text":"At 220 volts and a power factor of one, 2000 watts is 9.1 amps. The breaker is the next standard size above 1.25 times that, which is 16 amps, and the copper cable that carries 16 amps in conduit is 2.5 square millimetres."}},
+{"@type":"Question","name":"Why does a long cable need a thicker wire?","acceptedAnswer":{"@type":"Answer","text":"Because copper has resistance, and the longer the run the more volts are lost along it. The drop is two times the length times the current times the resistivity of copper divided by the area, so a twenty metre run on 2.5 square millimetres loses about 2.5 volts, and the same run on 1.5 loses over 4."}},
+{"@type":"Question","name":"How much voltage drop is acceptable?","acceptedAnswer":{"@type":"Answer","text":"Three percent on a final circuit and five percent from the meter to the last socket is the usual limit. More than that and motors run hot, lamps dim when the fridge starts, and the appliance uses more current to do the same work, which is the opposite of what people expect from a bigger cable."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="The wire and the breaker a circuit needs, and the volts it loses on the way" data-ar="السلك والقطاعة اللي الدايرة محتاجاها، والفولت اللي بتضيعه في السكة">The wire and the breaker a circuit needs, and the volts it loses on the way</h1>
+  <p class="sub" data-en="Two rules decide a circuit: the breaker protects the cable, so the cable must carry what the breaker passes, and the cable must not drop so many volts over the run that the appliance at the end runs on less than the mains. Both come out of the load, the length and the copper." data-ar="قاعدتين بيحددوا أي دايرة: القطاعة بتحمي السلك، فالسلك لازم يشيل اللي القطاعة بتعديه، والسلك ماينفعش يهبط فولت على الطول كده إن الجهاز في الآخر يشتغل على أقل من الكهربا. الاتنين بيطلعوا من الحمل والمسافة والنحاس.">Two rules decide a circuit: the breaker protects the cable, so the cable must carry what the breaker passes, and the cable must not drop so many volts over the run that the appliance at the end runs on less than the mains. Both come out of the load, the length and the copper.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="load" data-en="Load (W)" data-ar="الحمل (وات)">Load (W)</label><input type="number" id="load" value="2000" min="50" max="30000" step="50"></div>
+      <div class="field"><label for="volt" data-en="Mains voltage (V)" data-ar="جهد الكهربا (فولت)">Mains voltage (V)</label><input type="number" id="volt" value="220" min="100" max="250" step="1"></div>
+      <div class="field"><label for="pf" data-en="Power factor" data-ar="معامل القدرة">Power factor</label><input type="number" id="pf" value="1" min="0.5" max="1" step="0.05"></div>
+      <div class="field"><label for="run" data-en="Run length (m)" data-ar="طول المسافة (م)">Run length (m)</label><input type="number" id="run" value="20" min="1" max="150" step="1"></div>
+      <div class="field"><label for="drop" data-en="Allowed drop (%)" data-ar="الهبوط المسموح (%)">Allowed drop (%)</label><input type="number" id="drop" value="3" min="1" max="10" step="0.5"></div>
+      <div class="field"><label for="house" data-en="House connected load (W)" data-ar="الحمل الموصّل في البيت (وات)">House connected load (W)</label><input type="number" id="house" value="8000" min="500" max="40000" step="250"></div>
+      <div class="field"><label for="div" data-en="Diversity for the house (%)" data-ar="معامل التزامن للبيت (%)">Diversity for the house (%)</label><input type="number" id="div" value="60" min="20" max="100" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="cable" aria-pressed="true" data-en="Cable size" data-ar="مقاس السلك">Cable size</button>
+      <button data-tab="drop" aria-pressed="false" data-en="Voltage drop" data-ar="هبوط الجهد">Voltage drop</button>
+      <button data-tab="main" aria-pressed="false" data-en="Main breaker" data-ar="القطاعة الرئيسية">Main breaker</button>
+    </div>
+
+    <div id="pane-cable">
+      <p class="hint" data-en="Current is the load divided by the volts and the power factor. The breaker is the next standard size above 1.25 times that current, and the cable is the smallest one whose rating covers the breaker, because the breaker protects the cable and not the appliance." data-ar="الأمبير = الحمل ÷ (الفولت × معامل القدرة). القطاعة هي أول مقاس قياسي فوق الأمبير × 1.25، والسلك هو أصغر مقاس تصنيفه يغطي القطاعة، لأن القطاعة بتحمي السلك مش الجهاز.">Current is the load divided by the volts and the power factor. The breaker is the next standard size above 1.25 times that current, and the cable is the smallest one whose rating covers the breaker, because the breaker protects the cable and not the appliance.</p>
+      <div class="out" id="out-cable"></div>
+      <p class="note" id="note-cable"></p>
+      <div class="tbl-wrap" id="wrap-cable"></div>
+    </div>
+
+    <div id="pane-drop" hidden>
+      <p class="hint" data-en="Copper resists, so the further the current travels the more volts it leaves behind, and it travels there and back, which is why the formula counts the run twice. The cable has to satisfy the drop as well as the amps, and on a long run the drop is what decides the size." data-ar="النحاس بيقاوم، فكل ما التيار يمشي مسافة أطول يسيب فولت أكتر، والتيار بيمشي رايح جاي، وعشان كده المعادلة بتحسب المسافة مرتين. السلك لازم يعدّي الهبوط زي ما عدّى الأمبير، وعلى المسافات الطويلة الهبوط هو اللي بيحدد المقاس.">Copper resists, so the further the current travels the more volts it leaves behind, and it travels there and back, which is why the formula counts the run twice. The cable has to satisfy the drop as well as the amps, and on a long run the drop is what decides the size.</p>
+      <div class="out" id="out-drop"></div>
+      <p class="note" id="note-drop"></p>
+      <div class="tbl-wrap" id="wrap-drop"></div>
+    </div>
+
+    <div id="pane-main" hidden>
+      <p class="hint" data-en="A house never draws everything at once, so the main breaker is sized on the connected load after diversity: the kettle, the heater and the air conditioner do not run together, and the diversity factor is the guess at how much of the total is on at the same moment. The main breaker protects the incoming cable, so it follows the same 1.25 rule." data-ar="البيت عمره ما بيسحب كل حاجة مرة واحدة، فالقطاعة الرئيسية بتتحسب على الحمل الموصّل بعد معامل التزامن: الكاتيل والسخان والتكييف مش شغالين مع بعض، ومعامل التزامن هو تقدير قد إيه من الإجمالي شغال في نفس اللحظة. القطاعة الرئيسية بتحمي سلك الداخل، فبتتبع نفس قاعدة الـ1.25.">A house never draws everything at once, so the main breaker is sized on the connected load after diversity: the kettle, the heater and the air conditioner do not run together, and the diversity factor is the guess at how much of the total is on at the same moment. The main breaker protects the incoming cable, so it follows the same 1.25 rule.</p>
+      <div class="out" id="out-main"></div>
+      <p class="note" id="note-main"></p>
+      <div class="tbl-wrap" id="wrap-main"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A copper cable heats up when current passes, and the current it can carry forever without the insulation cooking is its rating: 1.5 square millimetres takes 14 amps in conduit, 2.5 takes 19, 4 takes 25, 6 takes 32, 10 takes 43. Those are the numbers on the reel and in the code, and they assume copper. Aluminium of the same size carries about two thirds, which is why a cable sold as cheap is often a cable that has to be a size bigger." data-ar="سلك النحاس بيسخن لما التيار يعدي فيه، والتيار اللي يشيله على طول من غير ما العزل يتحرق هو تصنيفه: 1.5 مم² بيشيل 14 أمبير في المواسير، و2.5 بيشيل 19، و4 بيشيل 25، و6 بيشيل 32، و10 بيشيل 43. دي الأرقام اللي على البكرة وفي الكود، وهي بتحسب نحاس. الألومنيوم بنفس المقاس بيشيل حوالي التلتين، وعشان كده سلك بيتقال عليه رخيص كتير بيكون سلك محتاج مقاس أكبر.">A copper cable heats up when current passes, and the current it can carry forever without the insulation cooking is its rating: 1.5 square millimetres takes 14 amps in conduit, 2.5 takes 19, 4 takes 25, 6 takes 32, 10 takes 43. Those are the numbers on the reel and in the code, and they assume copper. Aluminium of the same size carries about two thirds, which is why a cable sold as cheap is often a cable that has to be a size bigger.</p>
+    <p data-en="The 1.25 factor on the breaker is there because a load that runs for hours draws a little more than its nameplate says, and a breaker that sits at exactly its rating gets warm and trips for no reason anyone can find. A breaker also protects the cable behind it, not the appliance in front of it: a 32 amp breaker on a 2.5 cable is a breaker that lets the cable burn before it trips, and that is the mistake worth checking on any old installation." data-ar="معامل 1.25 على القطاعة موجود لأن الحمل اللي بيشتغل ساعات بيسحب أكتر شوية من اللي مكتوب عليه، والقطاعة اللي قافلة على تصنيفها بالظبط بتسخن وتفصل من غير سبب حد يلاقيه. القطاعة كمان بتحمي السلك اللي وراها، مش الجهاز اللي قدامها: قطاعة 32 أمبير على سلك 2.5 هي قطاعة بتسيب السلك يحترق قبل ما تفصل، وده الغلط اللي يستاهل تتأكد منه في أي تركيب قديم.">The 1.25 factor on the breaker is there because a load that runs for hours draws a little more than its nameplate says, and a breaker that sits at exactly its rating gets warm and trips for no reason anyone can find. A breaker also protects the cable behind it, not the appliance in front of it: a 32 amp breaker on a 2.5 cable is a breaker that lets the cable burn before it trips, and that is the mistake worth checking on any old installation.</p>
+    <p data-en="Voltage drop uses 0.0175 for copper: the resistance of a metre of one square millimetre. Double the length, double the drop; double the area, halve it. At 3 percent of 220 volts you may lose 6.6 volts, which sounds harmless until you notice that a motor losing 6.6 volts draws more current to make the same power, and more current means more heat and a shorter life. A run of fifty metres to a pump is where a cable one size bigger pays for itself." data-ar="هبوط الجهد بيستخدم 0.0175 للنحاس: مقاومة متر من مساحة ملليمتر مربع. ضاعف الطول يتضاعف الهبوط؛ ضاعف المساحة ينقص للنص. على 3% من 220 فولت مسموح تخسر 6.6 فولت، والرقم يبان بسيط لحد ما تلاحظ إن الموتور اللي خسر 6.6 فولت بيسحب تيار أكبر عشان يعمل نفس القدرة، وتيار أكبر يعني حرارة أكتر وعمر أقصر. مسافة خمسين متر لطلمبة هي المكان اللي مقاس أكبر بيدفع تمنه.">Voltage drop uses 0.0175 for copper: the resistance of a metre of one square millimetre. Double the length, double the drop; double the area, halve it. At 3 percent of 220 volts you may lose 6.6 volts, which sounds harmless until you notice that a motor losing 6.6 volts draws more current to make the same power, and more current means more heat and a shorter life. A run of fifty metres to a pump is where a cable one size bigger pays for itself.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
