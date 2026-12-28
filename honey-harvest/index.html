@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honey harvest · how many jars a set of frames gives, and what they leave you</title>
+<meta name="title-en" data-title-en="Honey harvest · how many jars a set of frames gives, and what they leave you" data-title-ar="حصاد العسل · البراويز بتدّي كام برطمان وبيسيبوا لك كام">
+<meta name="description" content="Free beekeeping calculator: honey off a set of frames after extraction loss, how many jars it fills, what the batch sells for after jars and your time, the break-even price a kilo, and the frames and hives an order needs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/honey-harvest/">
+<meta property="og:title" content="Honey harvest and jar cost">
+<meta property="og:description" content="Frames to kilos to jars to money, and what an order really needs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/honey-harvest/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Honey harvest","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Honey from a set of frames after extraction loss, the jars it fills, what the batch earns after jars and time, and the frames and hives an order needs.","url":"https://ehabgmagency-del.github.io/projects/honey-harvest/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much honey does a frame of honeycomb hold?","acceptedAnswer":{"@type":"Answer","text":"A full, capped frame of a standard brood or super box holds about 1.8 kilos of honey. Small or partly capped frames hold less, so weigh a few of yours rather than trusting the average."}},
+{"@type":"Question","name":"Why is there less honey than the frames held?","acceptedAnswer":{"@type":"Answer","text":"Because some honey stays in the cappings and in the extractor. Three per cent is a fair working figure for careful extraction, and it is the difference between what the frames carried and what reaches the jars."}},
+{"@type":"Question","name":"How many jars does 10 kilos of honey fill?","acceptedAnswer":{"@type":"Answer","text":"At 450 grams a jar, 10 kilos fills 22 jars with 100 grams over. Divide the kilos by the jar size in kilos and round down, because a part-filled jar is not a jar you can sell."}},
+{"@type":"Question","name":"How many frames do I need to fill 50 jars?","acceptedAnswer":{"@type":"Answer","text":"50 jars of 450 grams is 22.5 kilos in the jars, which is about 23.2 kilos off the frames once the extraction loss is added back, which at 1.8 kilos a frame is 13 full frames."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a harvest of frames turns into: kilos, jars and money" data-ar="الحصاد بيتحول لإيه: كيلو وبرطمان وفلوس">What a harvest of frames turns into: kilos, jars and money</h1>
+  <p class="sub" data-en="A harvest is a chain of three numbers, and each one eats a little of the one before it. The frames carry honey, the extractor leaves some behind, and the jars hold only what fits. Follow the chain and you know before you open a single jar whether the season paid, and how many frames an order actually needs." data-ar="الحصاد سلسلة من تلات أرقام، كل واحد بياكل شوية من اللي قبله. البراويز فيها عسل، والفرّازة بتسيب حاجة، والبرطمانات بتشيل اللي يدخل فيها بس. امشي على السلسلة وتعرف قبل ما تفتح برطمان واحد إذا كان الموسم كسب، والطلب محتاج كام برواز بالظبط.">A harvest is a chain of three numbers, and each one eats a little of the one before it. The frames carry honey, the extractor leaves some behind, and the jars hold only what fits. Follow the chain and you know before you open a single jar whether the season paid, and how many frames an order actually needs.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="frames" data-en="Full frames harvested" data-ar="براويز مليانة محصودة">Full frames harvested</label><input type="number" id="frames" value="8" min="1" max="200" step="1"></div>
+      <div class="field"><label for="per" data-en="Honey a frame (kg)" data-ar="العسل في البرواز (كجم)">Honey a frame (kg)</label><input type="number" id="per" value="1.8" min="0.5" max="4" step="0.1"></div>
+      <div class="field"><label for="loss" data-en="Lost in extraction (%)" data-ar="اللي يضيع في الفرّازة (%)">Lost in extraction (%)</label><input type="number" id="loss" value="3" min="0" max="20" step="0.5"></div>
+      <div class="field"><label for="jar" data-en="Jar size (g)" data-ar="حجم البرطمان (جم)">Jar size (g)</label><input type="number" id="jar" value="450" min="100" max="2000" step="50"></div>
+      <div class="field"><label for="price" data-en="Honey a kilo" data-ar="سعر كيلو العسل">Honey a kilo</label><input type="number" id="price" value="350" min="50" max="3000" step="10"></div>
+      <div class="field"><label for="jarcost" data-en="Jar, lid and label each" data-ar="البرطمان والغطا والاستيكر للواحد">Jar, lid and label each</label><input type="number" id="jarcost" value="18" min="0" max="200" step="1"></div>
+      <div class="field"><label for="hours" data-en="Hours of work" data-ar="ساعات الشغل">Hours of work</label><input type="number" id="hours" value="3" min="0" max="200" step="0.5"></div>
+      <div class="field"><label for="rate" data-en="Your hour" data-ar="سعر ساعتك">Your hour</label><input type="number" id="rate" value="40" min="0" max="1000" step="5"></div>
+      <div class="field"><label for="perhive" data-en="Full frames a hive" data-ar="براويز مليانة للخلية">Full frames a hive</label><input type="number" id="perhive" value="8" min="1" max="40" step="1"></div>
+      <div class="field"><label for="target" data-en="Jars in the order" data-ar="برطمانات في الطلب">Jars in the order</label><input type="number" id="target" value="50" min="1" max="2000" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="harvest" aria-pressed="true" data-en="The harvest" data-ar="الحصاد">The harvest</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الفلوس">The money</button>
+      <button data-tab="order" aria-pressed="false" data-en="The order" data-ar="الطلب">The order</button>
+    </div>
+
+    <div id="pane-harvest">
+      <p class="hint" data-en="A full, capped frame holds about 1.8 kilos of honey. Multiply by the frames, take off the few per cent that stays in the cappings and the extractor, and divide by the jar size. Round down, because a part-filled jar is not a jar you can sell, and what is left over is a taste for the kitchen rather than stock." data-ar="البرواز المليان المختوم فيه حوالي 1.8 كجم عسل. اضرب في عدد البراويز، واشيل النسبة الصغيرة اللي بتفضل في الشمع والفرّازة، واقسم على حجم البرطمان. وقرّب لتحت، لأن البرطمان الناقص مش برطمان تبيعه، واللي يفضل يبقى دوقة في البيت مش بضاعة.">A full, capped frame holds about 1.8 kilos of honey. Multiply by the frames, take off the few per cent that stays in the cappings and the extractor, and divide by the jar size. Round down, because a part-filled jar is not a jar you can sell, and what is left over is a taste for the kitchen rather than stock.</p>
+      <div class="out" id="out-harvest"></div>
+      <p class="note" id="note-harvest"></p>
+      <div class="tbl-wrap" id="wrap-harvest"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="The batch sells for the kilos in the jars times the price a kilo. Take off the jar, lid and label for every jar, and your own hours at what your hour is worth, and what is left is the money the bees actually made. The break-even price a kilo is the one number to keep: it is what you would have to charge for the batch just to come out even." data-ar="الدفعة بتتباع بالكيلوات اللي في البرطمانات × سعر الكيلو. اشيل البرطمان والغطا والاستيكر لكل برطمان، وساعاتك على قيمة ساعتك، واللي يفضل هو اللي النحل عمله فعلاً. وسعر التعادل للكيلو هو الرقم اللي تحفظه: ده اللي لازم تبيعه بيه عشان تطلع من غير خسارة.">The batch sells for the kilos in the jars times the price a kilo. Take off the jar, lid and label for every jar, and your own hours at what your hour is worth, and what is left is the money the bees actually made. The break-even price a kilo is the one number to keep: it is what you would have to charge for the batch just to come out even.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+
+    <div id="pane-order" hidden>
+      <p class="hint" data-en="Work the chain backwards: the jars you promised fix the kilos in the jars, which fix the kilos the frames have to carry once the loss is added back, which fixes the frames, which fixes the hives. Round the frames up and the hives up, because you cannot harvest two thirds of a frame or keep two thirds of a hive." data-ar="امشي على السلسلة بالعكس: البرطمانات اللي وعدت بيها بتحدد الكيلوات اللي في البرطمانات، وهي بتحدد الكيلوات اللي البراويز لازم تشيلها بعد ما تحسب الفقد، وهي بتحدد البراويز، وهي بتحدد الخلايا. وقرّب البراويز لفوق والخلايا لفوق، لأنك مش بتحصد تلت برواز ولا بتربي تلت خلية.">Work the chain backwards: the jars you promised fix the kilos in the jars, which fix the kilos the frames have to carry once the loss is added back, which fixes the frames, which fixes the hives. Round the frames up and the hives up, because you cannot harvest two thirds of a frame or keep two thirds of a hive.</p>
+      <div class="out" id="out-order"></div>
+      <p class="note" id="note-order"></p>
+      <div class="tbl-wrap" id="wrap-order"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Eight full frames at 1.8 kilos are 14.4 kilos of honey. Three per cent stays in the cappings and in the extractor, so 13.97 kilos reach the jars. At 450 grams a jar that is 31 jars, holding 13.95 kilos, and 18 grams over that will not fill a 32nd. The rounding matters: the batch is not 31 jars and a bit, it is 31 jars." data-ar="تمانية براويز مليانة على 1.8 كجم يعني 14.4 كجم عسل. و3% بيفضلوا في الشمع وفي الفرّازة، فيوصل للبرطمانات 13.97 كجم. وعلى 450 جم للبرطمان ده 31 برطمان فيهم 13.95 كجم، و18 جم زيادة مش هيملوا برطمان 32. والتقريب هنا هو الفرق: الدفعة مش 31 برطمان وشوية، هي 31 برطمان.">Eight full frames at 1.8 kilos are 14.4 kilos of honey. Three per cent stays in the cappings and in the extractor, so 13.97 kilos reach the jars. At 450 grams a jar that is 31 jars, holding 13.95 kilos, and 18 grams over that will not fill a 32nd. The rounding matters: the batch is not 31 jars and a bit, it is 31 jars.</p>
+    <p data-en="At 350 a kilo those 31 jars sell for 4,882.50. The jars, lids and labels come to 558, and three hours at 40 is 120, so the batch leaves 4,204.50. That is 135.63 a jar, or 86 per cent of what it sold for, which is the shape of a honey harvest: the bees do the expensive part and the packaging is small next to the price of the honey. The break-even is 48.54 a kilo, and knowing it is the difference between haggling and guessing." data-ar="على 350 جنيه الكيلو، الـ31 برطمان بيتباعوا بـ4,882.50. والبرطمانات والأغطية والاستيكرات بـ558، وتلات ساعات على 40 يعني 120، فالدفعة بتسيب 4,204.50. يعني 135.63 للبرطمان، أو 86% من اللي اتباع، وده شكل حصاد العسل: النحل بيعمل الجزء الغالي والتغليف صغير جنب سعر العسل. ونقطة التعادل 48.54 للكيلو، ومعرفتها هي الفرق بين ما تفاصل وما تخمّن.">At 350 a kilo those 31 jars sell for 4,882.50. The jars, lids and labels come to 558, and three hours at 40 is 120, so the batch leaves 4,204.50. That is 135.63 a jar, or 86 per cent of what it sold for, which is the shape of a honey harvest: the bees do the expensive part and the packaging is small next to the price of the honey. The break-even is 48.54 a kilo, and knowing it is the difference between haggling and guessing.</p>
+    <p data-en="An order of 50 jars is 22.5 kilos in the jars, which is 23.2 kilos off the frames once the 3 per cent is added back. At 1.8 kilos a frame that is 12.9, so 13 frames, and at 8 full frames a hive that is 1.6 hives, so 2. What it leaves out: moisture, which decides whether the honey ferments rather than how much of it there is; sugar you may have fed the colony; the value of the wax; and that a hive usually gives more than one harvest in a season, so the frames here are one pull, not a year." data-ar="طلب 50 برطمان يعني 22.5 كجم في البرطمانات، واللي يبقى 23.2 كجم من البراويز بعد ما ترجّع الـ3%. وعلى 1.8 كجم للبرواز ده 12.9، يعني 13 برواز، وعلى 8 براويز مليانة للخلية ده 1.6 خلية، يعني 2. واللي بتسيبه: الرطوبة، وهي اللي بتحدد العسل يخمر ولا لأ مش كميته؛ والسكر اللي ممكن تكون غذيته بيه؛ وقيمة الشمع؛ وإن الخلية عادة بتدي أكتر من حصدة في الموسم، فالبراويز هنا سحبة واحدة مش سنة.">An order of 50 jars is 22.5 kilos in the jars, which is 23.2 kilos off the frames once the 3 per cent is added back. At 1.8 kilos a frame that is 12.9, so 13 frames, and at 8 full frames a hive that is 1.6 hives, so 2. What it leaves out: moisture, which decides whether the honey ferments rather than how much of it there is; sugar you may have fed the colony; the value of the wax; and that a hive usually gives more than one harvest in a season, so the frames here are one pull, not a year.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
