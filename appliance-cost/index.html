@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity cost calculator · what an appliance costs to run</title>
+<meta name="title-en" data-title-en="Electricity cost calculator · what an appliance costs to run" data-title-ar="حاسبة تكلفة الكهرباء · الجهاز بيكلف كام في الشهر">
+<meta name="description" content="Free calculator: what an appliance costs per day, month and year from its watts, its hours and your tariff, whether a new appliance pays for itself, and what each device in the house draws.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/appliance-cost/">
+<meta property="og:title" content="Electricity cost calculator">
+<meta property="og:description" content="Watts, hours and your tariff: what an appliance costs to run, and whether the efficient one is worth buying.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/appliance-cost/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Electricity cost calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"What an appliance costs per day, month and year from its wattage, hours of use and electricity tariff, and whether a more efficient appliance pays for itself.","url":"https://ehabgmagency-del.github.io/projects/appliance-cost/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I turn watts into kilowatt hours?","acceptedAnswer":{"@type":"Answer","text":"Multiply the watts by the hours it runs and divide by a thousand. A 2000 W air conditioner running eight hours a day uses 16 kWh a day, which is 480 kWh in a 30 day month."}},
+{"@type":"Question","name":"Why does a fridge say 150 W when the label says more?","acceptedAnswer":{"@type":"Answer","text":"Because the compressor switches on and off. The label gives the draw while the compressor runs; the average over a day is usually a third to a half of that, so use the average figure or the yearly kWh on the energy label."}},
+{"@type":"Question","name":"Is a new efficient appliance always worth it?","acceptedAnswer":{"@type":"Answer","text":"Not always. The saving is the watt difference times the hours times the tariff, and the payback is the price divided by that saving. Run the numbers for your own hours and tariff before buying; for a device used a few hours a week the payback can be longer than the appliance lasts."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What does that appliance cost you every month?" data-ar="الجهاز ده بيكلفك كام في الشهر؟">What does that appliance cost you every month?</h1>
+  <p class="sub" data-en="Watts on the label, hours of use and the price of a kilowatt hour: that is the whole calculation. This turns them into a daily, monthly and yearly bill, works out whether a new appliance pays for itself, and prices every device in the house at your own tariff." data-ar="الواتس على اللزقة، وساعات التشغيل، وسعر الكيلووات ساعة: ده الحساب كله. الأداة بتحوله لفواتير يوم وشهر وسنة، وبتقولك الجهاز الجديد بيدفع تمنه ولا لأ، وبتسعّر كل جهاز في البيت على تعريفتك إنت.">Watts on the label, hours of use and the price of a kilowatt hour: that is the whole calculation. This turns them into a daily, monthly and yearly bill, works out whether a new appliance pays for itself, and prices every device in the house at your own tariff.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-w">
+        <label for="w" data-en="Power (watts)" data-ar="القدرة (وات)">Power (watts)</label>
+        <input type="number" id="w" min="1" step="50" value="2000" inputmode="numeric">
+      </div>
+      <div class="field" id="f-h">
+        <label for="h" data-en="Hours a day" data-ar="ساعات في اليوم">Hours a day</label>
+        <input type="number" id="h" min="0" max="24" step="0.5" value="8" inputmode="decimal">
+      </div>
+      <div class="field" id="f-d">
+        <label for="d" data-en="Days a month" data-ar="أيام في الشهر">Days a month</label>
+        <input type="number" id="d" min="1" max="31" step="1" value="30" inputmode="numeric">
+      </div>
+      <div class="field" id="f-t">
+        <label for="t" data-en="Tariff per kWh" data-ar="سعر الكيلووات ساعة">Tariff per kWh</label>
+        <input type="number" id="t" min="0.01" step="0.05" value="2.20" inputmode="decimal">
+      </div>
+      <div class="field" id="f-cur">
+        <label for="cur" data-en="Currency" data-ar="العملة">Currency</label>
+        <select id="cur">
+          <option value="EGP" selected>EGP</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="SAR">SAR</option>
+          <option value="AED">AED</option>
+        </select>
+      </div>
+      <div class="field" id="f-wn" hidden>
+        <label for="wn" data-en="New appliance power (watts)" data-ar="قدرة الجهاز الجديد (وات)">New appliance power (watts)</label>
+        <input type="number" id="wn" min="1" step="50" value="1200" inputmode="numeric">
+      </div>
+      <div class="field" id="f-price" hidden>
+        <label for="price" data-en="Price of the new appliance" data-ar="سعر الجهاز الجديد">Price of the new appliance</label>
+        <input type="number" id="price" min="1" step="500" value="25000" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="Watts times hours, divided by a thousand" data-ar="الواتس × الساعات ÷ ألف">Watts times hours, divided by a thousand</h2>
+    <p data-en="A watt is a rate, not an amount: it says how fast the device uses energy while it is on. The bill is in kilowatt hours, which is a thousand watts for one hour. So the arithmetic is watts times hours divided by a thousand, and then times the price of a unit. A 2000 W air conditioner for eight hours is 16 kWh a day, 480 kWh in a 30 day month, and at 2.20 a unit that is 1,056 a month. Nothing about the appliance matters except those three numbers." data-ar="الوات معدل مش كمية: بيقول الجهاز بيستهلك الطاقة بسرعة قد إيه وهو شغال. الفاتورة بالكيلووات ساعة، يعني ألف وات لمدة ساعة. فالحساب: الواتس × الساعات ÷ 1000، وبعدين × سعر الوحدة. تكييف 2000 وات لثمان ساعات = 16 كيلووات ساعة في اليوم، و480 في شهر 30 يوم، وبـ2.20 للوحدة تبقى 1,056 في الشهر. مفيش حاجة في الجهاز بتفرق غير التلات أرقام دول.">A watt is a rate, not an amount: it says how fast the device uses energy while it is on. The bill is in kilowatt hours, which is a thousand watts for one hour. So the arithmetic is watts times hours divided by a thousand, and then times the price of a unit. A 2000 W air conditioner for eight hours is 16 kWh a day, 480 kWh in a 30 day month, and at 2.20 a unit that is 1,056 a month. Nothing about the appliance matters except those three numbers.</p>
+    <p id="oneNote"></p>
+
+    <h2 style="margin-top:26px" data-en="When the efficient one pays for itself" data-ar="إمتى الجهاز المقتصد بيدفع تمنه">When the efficient one pays for itself</h2>
+    <p data-en="The saving is the difference in watts times the hours times the tariff; the payback is the price divided by that monthly saving. That is why the answer is uncomfortable for appliances used a couple of hours a week and obvious for the ones that run all summer. It also assumes the hours stay the same, which is the part people get wrong: a newer air conditioner is often used more, not less, and that eats the saving." data-ar="التوفير = فرق الواتس × الساعات × التعريفة؛ وفترة الاسترداد = السعر ÷ التوفير الشهري. عشان كده الإجابة مش مريحة في الأجهزة اللي بتشتغل كام ساعة في الأسبوع، وواضحة جدًا في اللي بتشتغل الصيف كله. وكمان الحساب بيفترض إن الساعات هتفضل زي ما هي، وده اللي الناس بتغلط فيه: التكييف الجديد بيتشغل أكتر مش أقل، وده بياكل التوفير.">The saving is the difference in watts times the hours times the tariff; the payback is the price divided by that monthly saving. That is why the answer is uncomfortable for appliances used a couple of hours a week and obvious for the ones that run all summer. It also assumes the hours stay the same, which is the part people get wrong: a newer air conditioner is often used more, not less, and that eats the saving.</p>
+    <p id="swapNote"></p>
+
+    <h2 style="margin-top:26px" data-en="The fridge and the router are not the problem" data-ar="التلاجة والراوتر مش المشكلة">The fridge and the router are not the problem</h2>
+    <p data-en="A fridge draws about 150 W on average because the compressor cycles, and a router draws about 10 W, but both run twenty four hours. That is 3.6 and 0.24 kWh a day: small numbers that never stop. Heaters and air conditioners draw ten times more and only run part of the day, which is why the table ranks by cost rather than by watts. The device with the biggest number on the label is not always the one costing you the most." data-ar="التلاجة بتسحب حوالي 150 وات في المتوسط لأن الكمبروسر بيفصل ويشتغل، والراوتر حوالي 10 وات، بس الاتنين شغالين 24 ساعة. ده 3.6 و0.24 كيلووات ساعة في اليوم: أرقام صغيرة بس مبتقفش. السخانات والتكييفات بتسحب عشرة أضعاف وبتشتغل جزء من اليوم، عشان كده الجدول مرتب بالتكلفة مش بالواتس. الجهاز اللي على لزقته أكبر رقم مش دايمًا هو اللي بيكلفك أكتر.">A fridge draws about 150 W on average because the compressor cycles, and a router draws about 10 W, but both run twenty four hours. That is 3.6 and 0.24 kWh a day: small numbers that never stop. Heaters and air conditioners draw ten times more and only run part of the day, which is why the table ranks by cost rather than by watts. The device with the biggest number on the label is not always the one costing you the most.</p>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Where do I find the watts?" data-ar="ألاقي الواتس فين؟">Where do I find the watts?</b><br>
+      <span data-en="On the label on the back or under the appliance, as W or watts, sometimes as kW. If it only gives amps and volts, multiply them together. An air conditioner is often described in BTU or horsepower instead: one horsepower is about 750 W of cooling, and the electrical draw is roughly a third of that for a modern split unit." data-ar="على اللزقة اللي ورا أو تحت الجهاز، مكتوبة W أو وات، وساعات kW. لو مكتوب أمبير وفولت بس، اضربهم في بعض. التكييف بيتكتب بالـBTU أو الحصان: الحصان حوالي 750 وات تبريد، والسحب الكهربائي حوالي ثلثه في السبليت الحديث.">On the label on the back or under the appliance, as W or watts, sometimes as kW. If it only gives amps and volts, multiply them together. An air conditioner is often described in BTU or horsepower instead: one horsepower is about 750 W of cooling, and the electrical draw is roughly a third of that for a modern split unit.</span></p>
+    <p><b data-en="Does the tariff really work like that?" data-ar="التعريفة فعلًا كده؟">Does the tariff really work like that?</b><br>
+      <span data-en="Most household tariffs are in bands: a low price for the first block of units, more for the next. So the real cost of one more appliance is the price of the top band you reach, not the first band. Use the band your bill already lands in if you want the honest number." data-ar="أغلب تعريفة البيوت شرائح: سعر قليل لأول شريحة، وأكتر لللي بعدها. فالتكلفة الحقيقية لأي جهاز زيادة هي سعر أعلى شريحة بتوصلها، مش أول شريحة. استخدم الشريحة اللي فاتورتك فيها أصلًا لو عايز الرقم الحقيقي.">Most household tariffs are in bands: a low price for the first block of units, more for the next. So the real cost of one more appliance is the price of the top band you reach, not the first band. Use the band your bill already lands in if you want the honest number.</span></p>
+    <p><b data-en="Is a heater cheaper than an air conditioner?" data-ar="السخان أرخص من التكييف؟">Is a heater cheaper than an air conditioner?</b><br>
+      <span data-en="For the same heat, a reverse-cycle air conditioner moves about three units of heat per unit of electricity, while a resistive heater gives one. So heating with the air conditioner costs roughly a third of heating with a coil heater, which is why the table shows the heater so far down even at four hours a day." data-ar="لنفس الحرارة، التكييف الحراري بينقل حوالي 3 وحدات حرارة لكل وحدة كهرباء، والسخان الكهربائي بيدي وحدة واحدة. فالتدفئة بالتكييف تكلف حوالي ثلث التدفئة بالسخان، وعشان كده السخان في الجدول غالي حتى على أربع ساعات في اليوم.">For the same heat, a reverse-cycle air conditioner moves about three units of heat per unit of electricity, while a resistive heater gives one. So heating with the air conditioner costs roughly a third of heating with a coil heater, which is why the table shows the heater so far down even at four hours a day.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), tabsEl=document.getElementById('tabs'), hintEl=document.getElementById('hint');
+  var elW=document.getElementById('w'), elH=document.getElementById('h'), elD=document.getElementById('d'),
+      elT=document.getElementById('t'), elCur=document.getElementById('cur'), elWn=document.getElementById('wn'), elPrice=document.getElementById('price');
+  var F={w:'f-w',h:'f-h',d:'f-d',t:'f-t',cur:'f-cur',wn:'f-wn',price:'f-price'};
+  var oneNote=document.getElementById('oneNote'), swapNote=document.getElementById('swapNote');
+  var state={tab:'one'};
+
+  function L(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function iso(s){ return L()==='ar' ? '\u2066'+s+'\u2069' : s; }
+  function num(x,d){
+    if(!isFinite(x)) return '—';
+    var n = d===0 ? Math.round(x) : Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var parts = String(n).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function q(x,d){ return iso(num(x,d===undefined?1:d)); }
+  function money(x,d){
+    var v=num(x, d===undefined?0:d);
+    return iso(L()==='ar' ? v+' '+elCur.value : elCur.value+' '+v);
+  }
+  function kwh(x){ return iso(num(x,x<10?1:0))+(L()==='ar'?' ك.و.س':' kWh'); }
+  function watt(x){ return iso(num(x,0))+(L()==='ar'?' وات':' W'); }
+
+  var T={
+    en:{
+      tabOne:'One appliance', tabSwap:'Old against new', tabTable:'Every device',
+      badgeOne:'Running cost', badgeSwap:'Payback', badgeTable:'At your tariff',
+      hintOne:'Watts from the label, hours it actually runs. A fridge runs 24 hours but its compressor cycles, so use its average draw.',
+      hintSwap:'Both appliances on the same hours and the same tariff. The price is what the new one costs you today.',
+      hintTable:'The table uses your tariff and your month length. Change the hours column to match how you really use each one.',
+      vOne:'That is {m} a month',
+      subOne:'{w} for {h} a day is {kd} a day, {km} in {d} days, and {ky} a year at {tariff}.',
+      kMonth:'A month', kDay:'A day', kYear:'A year', kKwhDay:'Units a day', kKwhMonth:'Units a month', kRate:'Cost of one unit',
+      badOne:'Enter watts above zero, hours between 0 and 24, days between 1 and 31, and a tariff above zero.',
+      vSwap:'You save {m} a month',
+      subSwap:'Going from {ow} to {nw} for {h} a day at {tariff} saves {kwh} a month, so the {price} appliance pays for itself in {pb}.',
+      subSwapNone:'The new appliance uses the same power or more, so there is nothing to save at these numbers.',
+      kSaveMonth:'Saved a month', kSaveYear:'Saved a year', kPayback:'Pays for itself in', kUnitsSaved:'Units saved a month',
+      yearsMonths:'{y} years and {m} months', months:'{m} months',
+      badSwap:'Enter both wattages, the hours, the tariff and the price of the new appliance.',
+      tableH:'What each device costs at your tariff',
+      colDevice:'Device', colW:'Watts', colHours:'Hours a day', colKwh:'Units a month', colMonth:'A month', colYear:'A year',
+      dAC:'Split air conditioner', dWindow:'Window air conditioner', dHeater:'Electric heater', dFridge:'Fridge (average)', dWater:'Water heater', dWasher:'Washing machine', dIron:'Iron', dTV:'Television', dLamp:'LED lamp', dRouter:'Router'
+    },
+    ar:{
+      tabOne:'جهاز واحد', tabSwap:'القديم والجديد', tabTable:'كل الأجهزة',
+      badgeOne:'تكلفة التشغيل', badgeSwap:'الاسترداد', badgeTable:'بتعريفتك',
+      hintOne:'الواتس من اللزقة، والساعات اللي بيشتغل فيها فعلًا. التلاجة شغالة 24 ساعة بس الكمبروسر بيفصل، فخد متوسط السحب.',
+      hintSwap:'الجهازين على نفس الساعات ونفس التعريفة. السعر هو اللي هتدفعه في الجديد النهاردة.',
+      hintTable:'الجدول بيستخدم تعريفتك وعدد أيام شهرك. غيّر عمود الساعات على حسب استخدامك الحقيقي.',
+      vOne:'ده {m} في الشهر',
+      subOne:'{w} لمدة {h} في اليوم يعني {kd} في اليوم، و{km} في {d} يوم، و{ky} في السنة على {tariff}.',
+      kMonth:'الشهر', kDay:'اليوم', kYear:'السنة', kKwhDay:'كيلووات ساعة في اليوم', kKwhMonth:'كيلووات ساعة في الشهر', kRate:'سعر الوحدة',
+      badOne:'اكتب واتس أكبر من صفر، وساعات بين 0 و24، وأيام بين 1 و31، وتعريفة أكبر من صفر.',
+      vSwap:'بتوفر {m} في الشهر',
+      subSwap:'الانتقال من {ow} لـ{nw} على {h} في اليوم و{tariff} بيوفر {kwh} في الشهر، فالجهاز اللي بـ{price} بيدفع تمنه في {pb}.',
+      subSwapNone:'الجهاز الجديد بيسحب نفس القدرة أو أكتر، فمفيش توفير بالأرقام دي.',
+      kSaveMonth:'التوفير في الشهر', kSaveYear:'التوفير في السنة', kPayback:'بيدفع تمنه في', kUnitsSaved:'وحدات موفرة في الشهر',
+      yearsMonths:'{y} سنة و{m} شهر', months:'{m} شهر',
+      badSwap:'اكتب القدرتين والساعات والتعريفة وسعر الجهاز الجديد.',
+      tableH:'كل جهاز بيكلفك كام بتعريفتك',
+      colDevice:'الجهاز', colW:'وات', colHours:'ساعات في اليوم', colKwh:'كيلووات ساعة في الشهر', colMonth:'في الشهر', colYear:'في السنة',
+      dAC:'تكييف سبليت', dWindow:'تكييف شباك', dHeater:'سخان كهربائي', dFridge:'تلاجة (متوسط)', dWater:'سخان مياه', dWasher:'غسالة', dIron:'مكواة', dTV:'تليفزيون', dLamp:'لمبة ليد', dRouter:'راوتر'
+    }
+  };
+  function t(k,v){
+    var s=(T[L()]&&T[L()][k])||T.en[k]||k;
+    if(v) for(var key in v){ s=s.split('{'+key+'}').join(v[key]); }
+    return s;
+  }
+  function hoursWord(h){
+    if(L()==='ar') return q(h,h%1?1:0)+(h===1?' ساعة':h===2?' ساعتين':' ساعات');
+    return q(h,h%1?1:0)+(h===1?' hour':' hours');
+  }
+  function daysWord(d){
+    if(L()==='ar') return q(d,0)+(d===1?' يوم':d===2?' يومين':' يوم');
+    return q(d,0)+(d===1?' day':' days');
+  }
+  function tariffWord(v){ return money(v,2)+(L()==='ar'?' للكيلووات ساعة':' a unit'); }
+
+  function renderOne(){
+    var w=parseFloat(elW.value), h=parseFloat(elH.value), d=parseFloat(elD.value), tariff=parseFloat(elT.value);
+    if(!(w>0)||!(h>=0)||h>24||!(d>=1)||d>31||!(tariff>0)){
+      out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badOne')+'</h3></div></div>'; oneNote.textContent=''; return;
+    }
+    var kd=w*h/1000, km=kd*d, ky=km*12;
+    var kp=[
+      [t('kMonth'), money(km*tariff)],
+      [t('kDay'), money(kd*tariff,2)],
+      [t('kYear'), money(ky*tariff)],
+      [t('kKwhMonth'), kwh(km)],
+      [t('kKwhDay'), kwh(kd)],
+      [t('kRate'), money(tariff,2)]
+    ];
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeOne')+'</span><div><h3>'+
+      t('vOne',{m:money(km*tariff)})+'</h3><p>'+
+      t('subOne',{w:watt(w),h:hoursWord(h),kd:kwh(kd),km:kwh(km),d:daysWord(d),ky:kwh(ky),tariff:tariffWord(tariff)})+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+    oneNote.innerHTML='<b>'+(L()==='ar'?'بأرقامك: ':'With your numbers: ')+'</b>'+
+      (L()==='ar'
+        ? q(w,0)+' × '+num(h,1)+' ÷ 1000 = '+num(kd,2)+' كيلووات ساعة في اليوم، × '+num(d,0)+' = '+num(km,1)+' في الشهر، × '+num(tariff,2)+' = '+num(km*tariff,0)+' في الشهر.'
+        : q(w,0)+' times '+num(h,1)+' divided by a thousand is '+num(kd,2)+' kWh a day, times '+num(d,0)+' is '+num(km,1)+' a month, times '+num(tariff,2)+' is '+num(km*tariff,0)+' a month.');
+  }
+
+  function renderSwap(){
+    var ow=parseFloat(elW.value), nw=parseFloat(elWn.value), h=parseFloat(elH.value), d=parseFloat(elD.value), tariff=parseFloat(elT.value), price=parseFloat(elPrice.value);
+    if(!(ow>0)||!(nw>0)||!(h>=0)||h>24||!(d>=1)||d>31||!(tariff>0)||!(price>0)){
+      out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badSwap')+'</h3></div></div>'; swapNote.textContent=''; return;
+    }
+    var savedW=ow-nw;
+    var savedKwh=savedW*h*d/1000;
+    var savedMoney=savedKwh*tariff;
+    if(savedW<=0){
+      out.innerHTML='<div class="verdict v-warn"><span class="badge">'+t('badgeSwap')+'</span><div><h3>'+
+        t('subSwapNone')+'</h3><p>'+watt(ow)+' → '+watt(nw)+'</p></div></div>'; swapNote.textContent=''; return;
+    }
+    var months=price/savedMoney;
+    var years=Math.floor(months/12), rem=Math.round(months-years*12);
+    if(rem===12){ years++; rem=0; }
+    var yw = years===1?'سنة':(years===2?'سنتين':(years<=10?'سنوات':'سنة'));
+    var pb = months>=12 ? (L()==='ar'
+        ? (years===2 && rem===0 ? 'سنتين' : q(years,0)+' '+yw+(rem?(' و'+q(rem,0)+' شهر'):''))
+        : t('yearsMonths',{y:q(years,0),m:q(rem,0)}))
+      : t('months',{m:q(Math.round(months),0)});
+    var kp=[
+      [t('kSaveMonth'), money(savedMoney)],
+      [t('kSaveYear'), money(savedMoney*12)],
+      [t('kPayback'), pb],
+      [t('kUnitsSaved'), kwh(savedKwh)]
+    ];
+    out.innerHTML='<div class="verdict '+(months>36?'v-warn':'v-ok')+'"><span class="badge">'+t('badgeSwap')+'</span><div><h3>'+
+      t('vSwap',{m:money(savedMoney)})+'</h3><p>'+
+      t('subSwap',{ow:watt(ow),nw:watt(nw),h:hoursWord(h),tariff:tariffWord(tariff),kwh:kwh(savedKwh),price:money(price),pb:pb})+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+    swapNote.innerHTML='<b>'+(L()==='ar'?'بأرقامك: ':'With your numbers: ')+'</b>'+
+      (L()==='ar'
+        ? 'الفرق '+q(savedW,0)+' وات × '+num(h,1)+' ساعة × '+num(d,0)+' يوم ÷ 1000 = '+num(savedKwh,1)+' كيلووات ساعة في الشهر، × '+num(tariff,2)+' = '+num(savedMoney,0)+'. السعر '+num(price,0)+' ÷ '+num(savedMoney,0)+' = '+num(months,1)+' شهر.'
+        : 'The '+q(savedW,0)+' W difference times '+num(h,1)+' hours times '+num(d,0)+' days divided by a thousand is '+num(savedKwh,1)+' kWh a month, times '+num(tariff,2)+' is '+num(savedMoney,0)+'. The price '+num(price,0)+' divided by that is '+num(months,1)+' months.');
+  }
+
+  var DEVICES=[
+    {k:'dAC', w:1200, h:8},
+    {k:'dWindow', w:2000, h:6},
+    {k:'dHeater', w:2000, h:4},
+    {k:'dWater', w:2000, h:1},
+    {k:'dFridge', w:150, h:24},
+    {k:'dWasher', w:500, h:1},
+    {k:'dIron', w:1000, h:0.5},
+    {k:'dTV', w:100, h:5},
+    {k:'dRouter', w:10, h:24},
+    {k:'dLamp', w:10, h:6}
+  ];
+  function renderTable(){
+    var d=parseFloat(elD.value), tariff=parseFloat(elT.value);
+    if(!(d>=1)||d>31||!(tariff>0)){
+      out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badOne')+'</h3></div></div>'; return;
+    }
+    var rows=DEVICES.map(function(x){
+      var kd=x.w*x.h/1000, km=kd*d;
+      return {name:t(x.k),w:x.w,h:x.h,km:km,month:km*tariff,year:km*tariff*12};
+    }).sort(function(a,b){ return b.month-a.month; });
+    var body=rows.map(function(r){
+      return '<tr><td>'+r.name+'</td><td class="n">'+q(r.w,0)+'</td><td class="n">'+q(r.h,r.h%1?1:0)+'</td><td class="n">'+kwh(r.km)+'</td><td class="n">'+money(r.month)+'</td><td class="n">'+money(r.year)+'</td></tr>';
+    }).join('');
+    var top=rows[0];
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeTable')+'</span><div><h3>'+
+      (L()==='ar' ? top.name+' هو أغلى جهاز في القايمة: '+money(top.month)+' في الشهر'
+                  : top.name+' is the most expensive on the list: '+money(top.month)+' a month')+
+      '</h3><p>'+(L()==='ar'
+        ? 'الجدول كله على '+tariffWord(tariff)+' و'+daysWord(d)+' في الشهر، مرتب من الأغلى للأرخص.'
+        : 'The whole table at '+tariffWord(tariff)+' over '+daysWord(d)+', sorted from the most expensive down.')+'</p></div></div>'+
+      '<h3 style="font-size:17px;margin:22px 0 4px">'+t('tableH')+'</h3>'+
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+t('colDevice')+'</th><th>'+t('colW')+'</th><th>'+t('colHours')+'</th><th>'+t('colKwh')+'</th><th>'+t('colMonth')+'</th><th>'+t('colYear')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+  }
+
+  function showFields(){
+    var map={one:['w','h','d','t','cur'], swap:['w','wn','h','d','t','cur','price'], table:['d','t','cur']};
+    for(var k in F){
+      var el=document.getElementById(F[k]);
+      if(map[state.tab].indexOf(k)>=0) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
+    }
+  }
+  function renderTabs(){
+    var tabs=[['one','tabOne'],['swap','tabSwap'],['table','tabTable']];
+    tabsEl.innerHTML=tabs.map(function(x){
+      return '<button type="button" data-tab="'+x[0]+'" aria-pressed="'+(state.tab===x[0])+'">'+t(x[1])+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){ setTab(b.getAttribute('data-tab')); });
+    });
+  }
+  function setTab(tab){ state.tab=tab; showFields(); renderTabs(); render(); }
+
+  function render(){
+    if(state.tab==='one'){ renderOne(); hintEl.textContent=t('hintOne'); }
+    else if(state.tab==='swap'){ renderSwap(); hintEl.textContent=t('hintSwap'); }
+    else { renderTable(); hintEl.textContent=t('hintTable'); }
+  }
+
+  ['w','wn','h','d','t','cur','price'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ renderTabs(); render(); });
+
+  var qp=new URLSearchParams(location.search).get('tab');
+  if(qp==='swap'||qp==='table'||qp==='one') state.tab=qp;
+  showFields(); renderTabs(); render();
+})();
+</script>
+</body>
+</html>
