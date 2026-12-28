@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download time &amp; storage calculator · how long, how many files fit</title>
+<meta name="title-en" data-title-en="Download time &amp; storage calculator · how long, how many files fit" data-title-ar="حاسبة وقت التحميل والمساحة · كام دقيقة، وكام ملف يدخل">
+<meta name="description" content="Free calculator: how long a download really takes at your speed in bits or bytes, how many photos or videos fit on a drive, and why a 1 TB drive shows 931 GB.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/download-time/">
+<meta property="og:title" content="Download time &amp; storage calculator">
+<meta property="og:description" content="How long a download takes, how many files fit on a drive, and why the number on the box is not the number in your computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/download-time/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .clock{font-family:var(--mono);font-size:20px;letter-spacing:-.2px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Download time & storage calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How long a download takes at a given speed, how many files fit on a drive, and why a 1 TB drive shows 931 GB.","url":"https://ehabgmagency-del.github.io/projects/download-time/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is my download slower than the speed I pay for?","acceptedAnswer":{"@type":"Answer","text":"The speed on the plan is in megabits per second and files are counted in megabytes, so divide by eight first: 100 Mbps is 12.5 MB/s at best. On top of that, protocol overhead, the server on the other end and Wi-Fi all take a share, which is why the browser usually shows about 90% of the theoretical number."}},
+{"@type":"Question","name":"Why does a 1 TB drive show 931 GB?","acceptedAnswer":{"@type":"Answer","text":"Drive makers sell decimal terabytes of 1,000,000,000,000 bytes. Windows counts binary gigabytes of 1,073,741,824 bytes, so the same drive reads as 931 GiB. Nothing is missing; the two sides use different units with the same name."}},
+{"@type":"Question","name":"How many photos fit on a 1 TB drive?","acceptedAnswer":{"@type":"Answer","text":"At 8 MB a photo that is 125,000 photos in decimal terms, or about 100,000 if you keep 20% of the drive free for updates and cache. Videos change the answer completely: a 4 GB video takes the space of 500 photos."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How long is that download, and how many files fit?" data-ar="التحميل ده هياخد قد إيه، وكام ملف يدخل في المساحة؟">How long is that download, and how many files fit?</h1>
+  <p class="sub" data-en="The two questions behind every slow download and every full drive: how long the file takes at your speed, how many files fit in the space you have, and why the capacity on the box is not the number your computer shows." data-ar="السؤالين اللي ورا كل تحميل بطيء وكل مساحة بتتملي: الملف هياخد قد إيه بسرعة النت عندك، وكام ملف يدخل في المساحة اللي معاك، وليه السعة المكتوبة على العلبة مش الرقم اللي الكمبيوتر بيوريه.">The two questions behind every slow download and every full drive: how long the file takes at your speed, how many files fit in the space you have, and why the capacity on the box is not the number your computer shows.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-size">
+        <label for="size" data-en="File size" data-ar="حجم الملف">File size</label>
+        <input type="number" id="size" min="0.001" step="0.1" value="4.7" inputmode="decimal">
+      </div>
+      <div class="field" id="f-su">
+        <label for="su" data-en="File size unit" data-ar="وحدة حجم الملف">File size unit</label>
+        <select id="su">
+          <option value="mb">MB</option>
+          <option value="gb" selected>GB</option>
+          <option value="tb">TB</option>
+        </select>
+      </div>
+      <div class="field" id="f-speed">
+        <label for="speed" data-en="Connection speed" data-ar="سرعة النت">Connection speed</label>
+        <input type="number" id="speed" min="0.1" step="1" value="100" inputmode="decimal">
+      </div>
+      <div class="field" id="f-pu">
+        <label for="pu" data-en="Speed unit" data-ar="وحدة السرعة">Speed unit</label>
+        <select id="pu">
+          <option value="mbps" selected data-en="Mbps (megabits per second)" data-ar="ميجابت في الثانية (Mbps)">Mbps (megabits per second)</option>
+          <option value="mbs" data-en="MB/s (megabytes per second)" data-ar="ميجابايت في الثانية (MB/s)">MB/s (megabytes per second)</option>
+        </select>
+      </div>
+      <div class="field" id="f-cap" hidden>
+        <label for="cap" data-en="Drive capacity" data-ar="سعة القرص">Drive capacity</label>
+        <input type="number" id="cap" min="1" step="1" value="1" inputmode="decimal">
+      </div>
+      <div class="field" id="f-cu" hidden>
+        <label for="cu" data-en="Capacity unit" data-ar="وحدة السعة">Capacity unit</label>
+        <select id="cu">
+          <option value="gb">GB</option>
+          <option value="tb" selected>TB</option>
+        </select>
+      </div>
+      <div class="field" id="f-fs" hidden>
+        <label for="fs" data-en="Average file size" data-ar="متوسط حجم الملف">Average file size</label>
+        <input type="number" id="fs" min="0.001" step="1" value="8" inputmode="decimal">
+      </div>
+      <div class="field" id="f-fu" hidden>
+        <label for="fu" data-en="File unit" data-ar="وحدة الملف">File unit</label>
+        <select id="fu">
+          <option value="mb" selected>MB</option>
+          <option value="gb">GB</option>
+        </select>
+      </div>
+      <div class="field" id="f-res" hidden>
+        <label for="res" data-en="Space kept free (%)" data-ar="مساحة تتساب فاضية (٪)">Space kept free (%)</label>
+        <input type="number" id="res" min="0" max="90" step="5" value="20" inputmode="numeric">
+      </div>
+      <div class="field" id="f-dcap" hidden>
+        <label for="dcap" data-en="Drive sold as" data-ar="القرص المكتوب عليه">Drive sold as</label>
+        <input type="number" id="dcap" min="1" step="1" value="1" inputmode="decimal">
+      </div>
+      <div class="field" id="f-dcu" hidden>
+        <label for="dcu" data-en="Sold in" data-ar="مكتوب بوحدة">Sold in</label>
+        <select id="dcu">
+          <option value="gb">GB</option>
+          <option value="tb" selected>TB</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="Bits, bytes, and the factor of eight" data-ar="بت وبايت، والفرق في التمانية">Bits, bytes, and the factor of eight</h2>
+    <p data-en="Every slow-download complaint starts with the same confusion. Your connection is sold in megabits per second; files are counted in megabytes; one byte is eight bits. So a 100 Mbps line moves at most 12.5 MB per second, and a 4.7 GB file needs 4.7 billion bytes times eight bits, divided by a hundred million bits per second, which is 376 seconds, or 6 minutes 16. The page does that arithmetic for you in both units, and shows what the same file takes if the line only delivers 90% of its rating, which is what a real browser usually gets." data-ar="كل شكوى من تحميل بطيء بتبدأ من نفس اللبس. النت بيتكتب بالميجابت في الثانية، والملفات بتتحسب بالميجابايت، والبايت = 8 بت. يعني خط 100 ميجابت بيمشي 12.5 ميجابايت في الثانية على أحسن حال، وملف 4.7 جيجابايت محتاج 4.7 مليار بايت × 8 بت ÷ 100 مليون بت في الثانية = 376 ثانية، يعني 6 دقايق و16 ثانية. الأداة بتعمل الحساب ده بالوحدتين، وبتوري الملف نفسه بياخد قد إيه لو الخط بيدّي 90٪ من سرعته، وهو اللي بيحصل فعلًا في المتصفح.">Every slow-download complaint starts with the same confusion. Your connection is sold in megabits per second; files are counted in megabytes; one byte is eight bits. So a 100 Mbps line moves at most 12.5 MB per second, and a 4.7 GB file needs 4.7 billion bytes times eight bits, divided by a hundred million bits per second, which is 376 seconds, or 6 minutes 16. The page does that arithmetic for you in both units, and shows what the same file takes if the line only delivers 90% of its rating, which is what a real browser usually gets.</p>
+    <p id="timeNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why a 1 TB drive shows 931 GB" data-ar="ليه قرص 1 تيرا بيوري 931 جيجا">Why a 1 TB drive shows 931 GB</h2>
+    <p data-en="Nothing was stolen. A drive sold as 1 TB holds 1,000,000,000,000 bytes, because the maker uses the decimal prefixes you learned in school: kilo is a thousand, tera is a trillion. Windows counts in binary, where a kilobyte is 1024 bytes, so 1,000,000,000,000 divided by 1,073,741,824 is 931.3. The gap is about 7% and it grows with the size of the drive: a 128 GB phone shows 119 GB, a 4 TB drive shows 3,725 GB. The honest name for the binary unit is GiB, and macOS and Linux have used it for years." data-ar="مفيش حاجة اتسرقت. القرص المكتوب عليه 1 تيرا فيه 1,000,000,000,000 بايت، لأن الشركة بتستخدم البادئات العشرية اللي اتعلمتها في المدرسة: كيلو = ألف، تيرا = تريليون. ويندوز بيعدّ بالنظام الثنائي، والكيلوبايت عنده 1024 بايت، فـ1,000,000,000,000 ÷ 1,073,741,824 = 931.3. الفرق حوالي 7٪ وبيكبر مع حجم القرص: موبايل 128 جيجا بيوري 119 جيجا، وقرص 4 تيرا بيوري 3,725 جيجا. الاسم الصح للوحدة الثنائية هو GiB، وماك ولينكس بيستخدموه من سنين.">Nothing was stolen. A drive sold as 1 TB holds 1,000,000,000,000 bytes, because the maker uses the decimal prefixes you learned in school: kilo is a thousand, tera is a trillion. Windows counts in binary, where a kilobyte is 1024 bytes, so 1,000,000,000,000 divided by 1,073,741,824 is 931.3. The gap is about 7% and it grows with the size of the drive: a 128 GB phone shows 119 GB, a 4 TB drive shows 3,725 GB. The honest name for the binary unit is GiB, and macOS and Linux have used it for years.</p>
+    <p id="capNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why keeping space free changes the count" data-ar="ليه تسييب مساحة فاضية بيغيّر العدد">Why keeping space free changes the count</h2>
+    <p data-en="A drive filled to the last byte is slower and riskier: the file system has nowhere to put its own bookkeeping, updates need room to unpack, and a full phone starts deleting cache it needs. Twenty percent free is the usual advice, and this tool counts your files twice so you can see what that costs. It is the difference between a drive that works for years and one that starts misbehaving at 99%." data-ar="قرص مليان لآخر بايت بيبقى أبطأ وأخطر: نظام الملفات مابيلاقيش مكان لدواوينه، والتحديثات محتاجة مساحة تفك فيها، والموبايل المليان بيبدأ يمسح كاش محتاجه. عشرين في المية فاضية هي النصيحة المعتادة، والأداة بتعدّ ملفاتك مرتين عشان تشوف الفرق بيكلفك كام. ده الفرق بين قرص بيشتغل سنين وقرص بيبدأ يتعب عند 99٪.">A drive filled to the last byte is slower and riskier: the file system has nowhere to put its own bookkeeping, updates need room to unpack, and a full phone starts deleting cache it needs. Twenty percent free is the usual advice, and this tool counts your files twice so you can see what that costs. It is the difference between a drive that works for years and one that starts misbehaving at 99%.</p>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Why does the browser show a different speed than the plan?" data-ar="ليه المتصفح بيوري سرعة غير اللي في الباقة؟">Why does the browser show a different speed than the plan?</b><br>
+      <span data-en="Because it shows megabytes per second and the plan is megabits, so divide by eight first. A 200 Mbps plan shows about 25 MB/s in a browser, and a bit less once overhead is counted." data-ar="لأنه بيوري ميجابايت في الثانية والباقة بالميجابت، فاقسم على 8 الأول. باقة 200 ميجابت بتوري حوالي 25 ميجابايت في الثانية في المتصفح، وأقل شوية بعد حساب الهدر.">Because it shows megabytes per second and the plan is megabits, so divide by eight first. A 200 Mbps plan shows about 25 MB/s in a browser, and a bit less once overhead is counted.</span></p>
+    <p><b data-en="Is the download time exact?" data-ar="وقت التحميل مظبوط بالظبط؟">Is the download time exact?</b><br>
+      <span data-en="No. It assumes the file comes from a fast server and your line runs at its rated speed the whole time. Real downloads slow down when the other end is busy, so treat the number as a floor, not a promise." data-ar="لأ. الحساب بيفترض إن الملف جاي من سيرفر سريع وإن خطك شغال بسرعته الكاملة طول الوقت. التحميل الحقيقي بيبطأ لما الطرف التاني يبقى مشغول، فخد الرقم كأقل وقت مش كوعد.">No. It assumes the file comes from a fast server and your line runs at its rated speed the whole time. Real downloads slow down when the other end is busy, so treat the number as a floor, not a promise.</span></p>
+    <p><b data-en="Should I count photos in MB or GB?" data-ar="أعدّ الصور بالميجا ولا الجيجا؟">Should I count photos in MB or GB?</b><br>
+      <span data-en="Photos in MB, videos in GB. A phone photo is 3 to 8 MB; a minute of 4K video is about 350 MB, so one minute of video takes the space of fifty photos. Mixing the two is how people end up with a drive that is full a year earlier than they planned." data-ar="الصور بالميجا والفيديو بالجيجا. صورة الموبايل من 3 لـ8 ميجا؛ دقيقة فيديو 4K حوالي 350 ميجا، يعني دقيقة فيديو بتاخد مساحة خمسين صورة. خلط الاتنين هو اللي بيخلي الناس يلاقوا القرص اتملى قبل ما كانوا مخططين بسنة.">Photos in MB, videos in GB. A phone photo is 3 to 8 MB; a minute of 4K video is about 350 MB, so one minute of video takes the space of fifty photos. Mixing the two is how people end up with a drive that is full a year earlier than they planned.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), tabsEl=document.getElementById('tabs'), hintEl=document.getElementById('hint');
+  var elSize=document.getElementById('size'), elSu=document.getElementById('su'), elSpeed=document.getElementById('speed'), elPu=document.getElementById('pu');
+  var elCap=document.getElementById('cap'), elCu=document.getElementById('cu'), elFs=document.getElementById('fs'), elFu=document.getElementById('fu'), elRes=document.getElementById('res');
+  var elDcap=document.getElementById('dcap'), elDcu=document.getElementById('dcu');
+  var F={size:'f-size',su:'f-su',speed:'f-speed',pu:'f-pu',cap:'f-cap',cu:'f-cu',fs:'f-fs',fu:'f-fu',res:'f-res',dcap:'f-dcap',dcu:'f-dcu'};
+  var timeNote=document.getElementById('timeNote'), capNote=document.getElementById('capNote');
+  var state={tab:'time'};
+
+  var DEC={mb:1e6, gb:1e9, tb:1e12};
+  var GIB=Math.pow(2,30);
+
+  function L(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function iso(s){ return L()==='ar' ? '\u2066'+s+'\u2069' : s; }
+  function num(x,d){
+    if(!isFinite(x)) return '—';
+    var n = d===0 ? Math.round(x) : Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var parts = String(n).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function q(x,d){ return iso(num(x,d===undefined?1:d)); }
+  function pct(x,d){ var dd=(d===undefined?0:d); return L()==='ar' ? q(x,dd)+'٪' : q(x,dd)+'%'; }
+  function unitMB(){ return L()==='ar'?'ميجابايت':'MB'; }
+  function unitGB(){ return L()==='ar'?'جيجابايت':'GB'; }
+  function unitTB(){ return L()==='ar'?'تيرا':'TB'; }
+  function unitGiB(){ return 'GiB'; }
+
+  function durWords(sec){
+    if(!isFinite(sec)||sec<0) return '—';
+    var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=Math.round(sec%60);
+    if(s===60){s=0;m++;} if(m===60){m=0;h++;}
+    var parts=[];
+    if(L()==='ar'){
+      if(h) parts.push(q(h,0)+(h===1?' ساعة':' ساعات'));
+      if(m) parts.push(q(m,0)+(m===1?' دقيقة':' دقايق'));
+      if(s||(!h&&!m)) parts.push(q(s,0)+(s===1?' ثانية':' ثواني'));
+      return parts.join(' و');
+    }
+    if(h) parts.push(q(h,0)+' h');
+    if(m) parts.push(q(m,0)+' min');
+    if(s||(!h&&!m)) parts.push(q(s,0)+' s');
+    return parts.join(' ');
+  }
+  function clock(sec){
+    if(!isFinite(sec)||sec<0) return '—';
+    var s=Math.round(sec), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), r=s%60;
+    function p(x){ return (x<10?'0':'')+x; }
+    return p(h)+':'+p(m)+':'+p(r);
+  }
+
+  var T={
+    en:{
+      tabTime:'Download time', tabFit:'What fits', tabCap:'GB vs GiB',
+      badgeTime:'Time', badgeFit:'Storage', badgeCap:'Units',
+      hintTime:'Speed is what your plan says, in megabits per second, or the megabytes per second your browser shows. Files are MB, GB or TB.',
+      hintFit:'Photos are MB, videos are GB. The free-space figure is what you keep empty so the drive stays healthy.',
+      hintCap:'This is the whole reason a 1 TB drive shows 931 GB: decimal on the box, binary in Windows.',
+      vTime:'That takes {d}',
+      subTime:'{size} at {speed} is {mbs} of data per second, so {sec} seconds at the rated speed, and {slow} at 90% of it.',
+      kClock:'As a clock', kData:'Data to move', kRate:'Effective speed', kSlow:'At 90% of the rated speed',
+      kSecs:'Seconds at the rated speed',
+      badTime:'Enter a file size and a speed above zero.',
+      vFit:'That drive holds {n} files',
+      subFit:'{cap} of space with {free} kept free leaves {usable}, which is {n} files of {fs} each. With the whole drive filled it would be {all}.',
+      kFiles:'Files with free space kept', kAll:'Files with no space kept', kUsable:'Usable space', kEach:'Each file',
+      vFitOne:'That drive holds one file that size',
+      badFit:'Enter a capacity and a file size above zero.',
+      vCap:'{n} sold as {u} is {g} in your computer',
+      subCap:'{bytes} bytes, which Windows divides by {gib} instead of {gb}, and that is where the missing {gap} goes.',
+      kSold:'Bytes on the box', kShown:'What Windows shows', kMissing:'Difference', kReserved:'Space kept free',
+      tableH:'Common sizes, both ways', colSold:'Sold as', colShown:'Shows in Windows', colBytes:'Bytes',
+      badCap:'Enter a capacity above zero.',
+      yourDrive:'Your drive'
+    },
+    ar:{
+      tabTime:'وقت التحميل', tabFit:'المساحة', tabCap:'جيجا وGiB',
+      badgeTime:'الوقت', badgeFit:'المساحة', badgeCap:'الوحدات',
+      hintTime:'السرعة هي المكتوبة في باقتك بالميجابت في الثانية، أو الميجابايت في الثانية اللي المتصفح بيوريها. الملفات ميجا أو جيجا أو تيرا.',
+      hintFit:'الصور بالميجا والفيديو بالجيجا. المساحة الفاضية هي اللي بتسيبها عشان القرص يفضل سليم.',
+      hintCap:'دي كل حكاية قرص 1 تيرا اللي بيوري 931 جيجا: عشري على العلبة، وثنائي في ويندوز.',
+      vTime:'هياخد {d}',
+      subTime:'{size} بسرعة {speed} يعني {mbs} بيانات في الثانية، فـ{sec} ثانية بالسرعة الكاملة، و{slow} على 90٪ منها.',
+      kClock:'بالساعة', kData:'البيانات اللي هتتنقل', kRate:'السرعة الفعلية', kSlow:'على 90٪ من السرعة',
+      kSecs:'ثانية بالسرعة الكاملة',
+      badTime:'اكتب حجم ملف وسرعة أكبر من صفر.',
+      vFit:'القرص ده بياخد {n} ملف',
+      subFit:'{cap} مساحة، ولو سيبت {free} فاضية يفضل {usable}، يعني {n} ملف حجم كل واحد {fs}. لو ملى القرص كله يبقى {all}.',
+      kFiles:'ملفات مع سيب مساحة', kAll:'ملفات من غير سيب مساحة', kUsable:'المساحة المتاحة', kEach:'حجم الملف',
+      vFitOne:'القرص ده بياخد ملف واحد بالحجم ده',
+      badFit:'اكتب سعة وحجم ملف أكبر من صفر.',
+      vCap:'{n} مكتوب عليها {u} بتطلع {g} في الكمبيوتر',
+      subCap:'{bytes} بايت، وويندوز بيقسمها على {gib} بدل {gb}، وهنا بيروح الفرق {gap}.',
+      kSold:'بايت على العلبة', kShown:'اللي ويندوز بيوريه', kMissing:'الفرق', kReserved:'مساحة فاضية',
+      tableH:'مقاسات شائعة بالطريقتين', colSold:'مكتوب عليها', colShown:'بتوري في ويندوز', colBytes:'بايت',
+      badCap:'اكتب سعة أكبر من صفر.',
+      yourDrive:'قرصك'
+    }
+  };
+
+  function t(k,v){
+    var s=(T[L()]&&T[L()][k])||T.en[k]||k;
+    if(v) for(var key in v){ s=s.split('{'+key+'}').join(v[key]); }
+    return s;
+  }
+
+  function renderTime(){
+    var size=parseFloat(elSize.value), speed=parseFloat(elSpeed.value);
+    if(!(size>0)||!(speed>0)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badTime')+'</h3></div></div>'; return; }
+    var bytes=size*DEC[elSu.value];
+    var mbps = elPu.value==='mbs' ? speed*8 : speed;
+    var mbs = mbps/8;
+    var sec = bytes*8/(mbps*1e6);
+    var slow = sec/0.9;
+    var sizeLabel = q(size,2)+' '+(elSu.value==='mb'?unitMB():elSu.value==='gb'?unitGB():unitTB());
+    var speedLabel = elPu.value==='mbs' ? q(speed,1)+' '+(L()==='ar'?'ميجابايت في الثانية':'MB/s') : q(speed,0)+' '+(L()==='ar'?'ميجابت في الثانية':'Mbps');
+    var kp=[
+      [t('kClock'), '<span class="clock">'+clock(sec)+'</span>'],
+      [t('kData'), q(bytes/DEC.mb,0)+' '+unitMB()],
+      [t('kRate'), q(mbs,2)+' '+(L()==='ar'?'ميجابايت في الثانية':'MB/s')],
+      [t('kSecs'), q(sec,0)],
+      [t('kSlow'), durWords(slow)]
+    ];
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeTime')+'</span><div><h3>'+t('vTime',{d:durWords(sec)})+'</h3><p>'+
+      t('subTime',{size:sizeLabel,speed:speedLabel,mbs:q(mbs,2)+(L()==='ar'?' ميجابايت في الثانية':' MB/s'),sec:q(sec,0),slow:durWords(slow)})+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+  }
+
+  function renderFit(){
+    var cap=parseFloat(elCap.value), fs=parseFloat(elFs.value), res=parseFloat(elRes.value);
+    if(!(cap>0)||!(fs>0)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badFit')+'</h3></div></div>'; return; }
+    if(!(res>=0)) res=0;
+    var capBytes=cap*DEC[elCu.value];
+    var fileBytes=fs*DEC[elFu.value];
+    var usable=capBytes*(1-res/100);
+    var n=Math.floor(usable/fileBytes);
+    var all=Math.floor(capBytes/fileBytes);
+    var capLabel=q(cap,0)+' '+(elCu.value==='tb'?unitTB():unitGB());
+    var fsLabel=q(fs,fs<1?2:0)+' '+(elFu.value==='mb'?unitMB():unitGB());
+    var v = n===1 ? t('vFitOne') : t('vFit',{n:q(n,0)});
+    var kp=[
+      [t('kFiles'), q(n,0)],
+      [t('kAll'), q(all,0)],
+      [t('kUsable'), q(usable/DEC.gb,0)+' '+unitGB()],
+      [t('kEach'), fsLabel],
+      [t('kReserved'), pct(res)]
+    ];
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeFit')+'</span><div><h3>'+v+'</h3><p>'+
+      t('subFit',{cap:capLabel,free:pct(res),usable:q(usable/DEC.gb,0)+' '+unitGB(),n:q(n,0),fs:fsLabel,all:q(all,0)})+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+  }
+
+  function renderCap(){
+    var cap=parseFloat(elDcap.value);
+    if(!(cap>0)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badCap')+'</h3></div></div>'; capNote.textContent=''; return; }
+    var bytes=cap*DEC[elDcu.value];
+    var gib=bytes/GIB;
+    var soldUnit = elDcu.value==='tb'?unitTB():unitGB();
+    var kp=[
+      [t('kSold'), q(bytes/DEC.gb,0)+' '+unitGB()],
+      [t('kShown'), q(gib,1)+' '+unitGiB()],
+      [t('kMissing'), pct((1-DEC.gb/GIB)*100,1)]
+    ];
+    var rows=[[128,0],[256,0],[512,0],[1,1],[2,1],[4,1]].map(function(r){
+      var b=r[0]*(r[1]?DEC.tb:DEC.gb);
+      var isOwn = (r[1]? 'tb':'gb')===elDcu.value && r[0]===cap;
+      return '<tr'+(isOwn?' class="own"':'')+'><td class="n">'+q(r[0],0)+' '+(r[1]?unitTB():unitGB())+'</td><td class="n">'+q(b/GIB,1)+' '+unitGiB()+'</td><td class="n">'+q(b,0)+'</td></tr>';
+    }).join('');
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeCap')+'</span><div><h3>'+
+      t('vCap',{n:q(cap,0),u:soldUnit,g:q(gib,1)+' '+unitGiB()})+'</h3><p>'+
+      t('subCap',{bytes:q(bytes,0),gib:q(GIB,0),gb:q(DEC.gb,0),gap:q(bytes/DEC.gb-gib,1)+' '+unitGB()})+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>'+
+      '<h3 class="sec-h">'+t('tableH')+'</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+t('colSold')+'</th><th>'+t('colShown')+'</th><th>'+t('colBytes')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  function showFields(){
+    var map={time:['size','su','speed','pu'], fit:['cap','cu','fs','fu','res'], cap:['dcap','dcu']};
+    for(var k in F){
+      var el=document.getElementById(F[k]);
+      if(map[state.tab].indexOf(k)>=0) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
+    }
+  }
+  function renderTabs(){
+    var tabs=[['time','tabTime'],['fit','tabFit'],['cap','tabCap']];
+    tabsEl.innerHTML=tabs.map(function(x){
+      return '<button type="button" data-tab="'+x[0]+'" aria-pressed="'+(state.tab===x[0])+'">'+t(x[1])+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){ setTab(b.getAttribute('data-tab')); });
+    });
+  }
+  function setTab(tab){ state.tab=tab; showFields(); renderTabs(); render(); }
+
+  function noteTime(){
+    var size=parseFloat(elSize.value), speed=parseFloat(elSpeed.value);
+    if(!(size>0)||!(speed>0)){ timeNote.textContent=''; return; }
+    var bytes=size*DEC[elSu.value];
+    var mbps = elPu.value==='mbs' ? speed*8 : speed;
+    var sec=bytes*8/(mbps*1e6);
+    timeNote.innerHTML = L()==='ar'
+      ? '<b>بأرقامك: </b>'+q(bytes/DEC.mb,0)+' ميجابايت × 8 = '+q(bytes*8/1e6,0)+' ميجابت، ÷ '+q(mbps,0)+' ميجابت في الثانية = '+q(sec,0)+' ثانية، يعني '+durWords(sec)+'.'
+      : '<b>With your numbers: </b>'+q(bytes/DEC.mb,0)+' MB times eight is '+q(bytes*8/1e6,0)+' megabits, divided by '+q(mbps,0)+' Mbps is '+q(sec,0)+' seconds, which is '+durWords(sec)+'.';
+  }
+  function noteCap(){
+    var cap=parseFloat(elDcap.value);
+    if(!(cap>0)){ capNote.textContent=''; return; }
+    var bytes=cap*DEC[elDcu.value];
+    capNote.innerHTML = L()==='ar'
+      ? '<b>بأرقامك: </b>'+q(bytes,0)+' بايت ÷ '+q(GIB,0)+' = '+q(bytes/GIB,1)+' GiB، ولو حسبتها بالجيجا العشري تطلع '+q(bytes/DEC.gb,0)+' جيجابايت. الفرق '+q(bytes/DEC.gb-bytes/GIB,1)+' جيجابايت هو بس فرق وحدة، مش مساحة ضايعة.'
+      : '<b>With your numbers: </b>'+q(bytes,0)+' bytes divided by '+q(GIB,0)+' is '+q(bytes/GIB,1)+' GiB, while the same drive is '+q(bytes/DEC.gb,0)+' GB in decimal. The '+q(bytes/DEC.gb-bytes/GIB,1)+' GB gap is a unit difference, not missing space.';
+  }
+
+  function render(){
+    noteTime(); noteCap();
+    if(state.tab==='time'){ renderTime(); hintEl.textContent=t('hintTime'); }
+    else if(state.tab==='fit'){ renderFit(); hintEl.textContent=t('hintFit'); }
+    else { renderCap(); hintEl.textContent=t('hintCap'); }
+  }
+
+  ['size','su','speed','pu','cap','cu','fs','fu','res','dcap','dcu'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ renderTabs(); render(); });
+
+  var qp=new URLSearchParams(location.search).get('tab');
+  if(qp==='fit'||qp==='cap'||qp==='time') state.tab=qp;
+  showFields(); renderTabs(); render();
+})();
+</script>
+</body>
+</html>
