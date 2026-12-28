@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pottery planner · what to throw, how much clay, what a pot costs</title>
+<meta name="title-en" data-title-en="Pottery planner · what to throw, how much clay, what a pot costs" data-title-ar="حاسبة الفخار · تعملها بأي مقاس، وكام طينة، والقطعة بتتكلف كام">
+<meta name="description" content="Free pottery calculator: the size to throw so a pot shrinks to the size you want, the weight of clay for the wall and the base, and what a pot costs once the kiln is split across the firing.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/pottery-planner/">
+<meta property="og:title" content="Pottery: shrink, clay and the firing">
+<meta property="og:description" content="Throw size, clay weight and the cost of a pot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/pottery-planner/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pottery planner","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The size to throw for a finished size, the clay a pot takes, and the cost of a pot once the firing is split across the kiln.","url":"https://ehabgmagency-del.github.io/projects/pottery-planner/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much bigger should I throw a pot than the size I want?","acceptedAnswer":{"@type":"Answer","text":"Divide the finished size by what survives drying and firing. Six per cent drying and seven per cent firing leave 87.4 per cent, so a pot that must finish 20 cm across is thrown at 22.9 cm."}},
+{"@type":"Question","name":"Do drying and firing shrinkage add up?","acceptedAnswer":{"@type":"Answer","text":"No. Each one takes its share of what is left, so 6 and 7 per cent give 12.58 per cent, not 13. Multiply the two survivors: 0.94 times 0.93 is 0.874."}},
+{"@type":"Question","name":"How much clay does a pot take?","acceptedAnswer":{"@type":"Answer","text":"The wall and the base only. A pot 22.9 cm across and 11.4 cm tall with a 6 mm wall is about 702 cubic centimetres of clay, which at 2 kilos a litre is 1.4 kilos, and about 1.55 kilos with a tenth more wedged in for waste."}},
+{"@type":"Question","name":"Does a fuller kiln make each pot cheaper?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it is the biggest saving you control. A firing that costs 64 split over 12 pots is 5.33 each, and the same firing over 48 pots is 1.33 each, while the clay and glaze cost the same either way."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="A pot shrinks twice before it is a pot" data-ar="القطعة بتنكمش مرتين قبل ما تطلع من الفرن">A pot shrinks twice before it is a pot</h1>
+  <p class="sub" data-en="Clay comes out of the bag bigger than the pot you want, because drying and firing both take their share. Throw the size you want and you get a pot noticeably smaller than you planned, every time. This works the chain the other way: the finished size you want, the size to throw, the clay that takes, and what the pot costs once the firing is split across everything in the kiln." data-ar="الطينة بتطلع من الشكارة أكبر من القطعة اللي عايزها، لأن التجفيف والحرق كل واحد بياخد نصيبه. لو عملتها بالمقاس اللي عايزه هتطلع أصغر من اللي خططت له كل مرة. والحاسبة بتمشي السلسلة بالعكس: المقاس النهائي اللي عايزه، والمقاس اللي تعمله، والطينة اللي بياكلها، وتكلفة القطعة بعد ما تتقسم الحرقة على اللي في الفرن.">Clay comes out of the bag bigger than the pot you want, because drying and firing both take their share. Throw the size you want and you get a pot noticeably smaller than you planned, every time. This works the chain the other way: the finished size you want, the size to throw, the clay that takes, and what the pot costs once the firing is split across everything in the kiln.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="dia" data-en="Finished diameter (cm)" data-ar="القطر بعد الحرق (سم)">Finished diameter (cm)</label><input type="number" id="dia" value="20" min="3" max="80" step="0.5"></div>
+      <div class="field"><label for="hgt" data-en="Finished height (cm)" data-ar="الطول بعد الحرق (سم)">Finished height (cm)</label><input type="number" id="hgt" value="10" min="2" max="60" step="0.5"></div>
+      <div class="field"><label for="dry" data-en="Drying shrink (%)" data-ar="انكماش التجفيف (%)">Drying shrink (%)</label><input type="number" id="dry" value="6" min="0" max="20" step="0.5"></div>
+      <div class="field"><label for="fire" data-en="Firing shrink (%)" data-ar="انكماش الحرق (%)">Firing shrink (%)</label><input type="number" id="fire" value="7" min="0" max="20" step="0.5"></div>
+      <div class="field"><label for="wall" data-en="Wall thickness (mm)" data-ar="تخانة الحيطة (مم)">Wall thickness (mm)</label><input type="number" id="wall" value="6" min="2" max="20" step="0.5"></div>
+      <div class="field"><label for="dens" data-en="Clay weight a litre (kg)" data-ar="وزن لتر الطينة (كجم)">Clay weight a litre (kg)</label><input type="number" id="dens" value="2" min="1.2" max="3" step="0.05"></div>
+      <div class="field"><label for="waste" data-en="Extra clay for waste (%)" data-ar="طينة زيادة للهدر (%)">Extra clay for waste (%)</label><input type="number" id="waste" value="10" min="0" max="50" step="1"></div>
+      <div class="field"><label for="clayprice" data-en="Clay a kilo" data-ar="سعر كيلو الطينة">Clay a kilo</label><input type="number" id="clayprice" value="25" min="1" max="500" step="1"></div>
+      <div class="field"><label for="glaze" data-en="Glaze a pot (g)" data-ar="الجليز للقطعة (جم)">Glaze a pot (g)</label><input type="number" id="glaze" value="45" min="1" max="500" step="1"></div>
+      <div class="field"><label for="glazeprice" data-en="Glaze a kilo" data-ar="سعر كيلو الجليز">Glaze a kilo</label><input type="number" id="glazeprice" value="200" min="10" max="3000" step="10"></div>
+      <div class="field"><label for="pots" data-en="Pots in the kiln" data-ar="قطع في الحرقة">Pots in the kiln</label><input type="number" id="pots" value="12" min="1" max="200" step="1"></div>
+      <div class="field"><label for="kw" data-en="Kiln (kW)" data-ar="قدرة الفرن (كيلوواط)">Kiln (kW)</label><input type="number" id="kw" value="3.2" min="0.5" max="20" step="0.1"></div>
+      <div class="field"><label for="hours" data-en="Firing hours" data-ar="ساعات الحرق">Firing hours</label><input type="number" id="hours" value="8" min="0.5" max="48" step="0.5"></div>
+      <div class="field"><label for="power" data-en="Electricity a unit" data-ar="سعر الكيلوواط ساعة">Electricity a unit</label><input type="number" id="power" value="2.5" min="0.2" max="20" step="0.1"></div>
+      <div class="field"><label for="sell" data-en="Price a pot" data-ar="سعر القطعة">Price a pot</label><input type="number" id="sell" value="150" min="1" max="5000" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="shrink" aria-pressed="true" data-en="The shrink" data-ar="الانكماش">The shrink</button>
+      <button data-tab="clay" aria-pressed="false" data-en="The clay" data-ar="الطينة">The clay</button>
+      <button data-tab="firing" aria-pressed="false" data-en="The firing" data-ar="الحرق">The firing</button>
+    </div>
+
+    <div id="pane-shrink">
+      <p class="hint" data-en="Two shrinkages happen one after the other, and the second one works on what the first left. Divide the finished size by both survivors multiplied together, not by the two percentages added: 6 per cent drying and 7 per cent firing leave 0.94 times 0.93, which is 87.4 per cent of the clay, and 12.58 per cent is gone rather than 13." data-ar="فيه انكماشين ورا بعض، والتاني بيشتغل على اللي الأول سيبه. اقسم المقاس النهائي على النسبتين مضروبين في بعض، مش مجموعين: 6% تجفيف و7% حرق بيسيبوا 0.94 × 0.93 يعني 87.4% من الطينة، واللي بيروح 12.58% مش 13%.">Two shrinkages happen one after the other, and the second one works on what the first left. Divide the finished size by both survivors multiplied together, not by the two percentages added: 6 per cent drying and 7 per cent firing leave 0.94 times 0.93, which is 87.4 per cent of the clay, and 12.58 per cent is gone rather than 13.</p>
+      <div class="out" id="out-shrink"></div>
+      <p class="note" id="note-shrink"></p>
+      <div class="tbl-wrap" id="wrap-shrink"></div>
+    </div>
+
+    <div id="pane-clay">
+      <p class="hint" data-en="A pot is a wall and a base with air in the middle, so the clay is the volume of the wall plus the volume of the base. Both are measured at the size you throw, before anything shrinks. Clay is about 2 kilos a litre, and you wedge a little more than you need because some stays on the wheel head and the bat." data-ar="القطعة حيطة وقاعدة واللي بينهم هوا، فالطينة هي حجم الحيطة زائد حجم القاعدة. والاتنين بيتقاسوا على المقاس اللي بتعمله قبل أي انكماش. والطينة حوالي 2 كجم للتر، وبتعجن أكتر من اللي محتاجه شوية لأن فيه جزء بيفضل على راس الماكينة والبليّة.">A pot is a wall and a base with air in the middle, so the clay is the volume of the wall plus the volume of the base. Both are measured at the size you throw, before anything shrinks. Clay is about 2 kilos a litre, and you wedge a little more than you need because some stays on the wheel head and the bat.</p>
+      <div class="out" id="out-clay"></div>
+      <p class="note" id="note-clay"></p>
+      <div class="tbl-wrap" id="wrap-clay"></div>
+    </div>
+
+    <div id="pane-firing" hidden>
+      <p class="hint" data-en="The kiln costs the same whether it holds six pots or forty-eight, so the firing a pot carries is the whole firing divided by how many are in it. Clay and glaze are per pot and do not move. That makes the load, not the recipe, the thing worth fixing first." data-ar="الفرن بيكلف نفس الحاجة سواء فيه ست قطع أو تمنية وأربعين، فالحرق اللي بتشيله القطعة هو الحرقة كلها ÷ عدد القطع. والطينة والجليز للقطعة الواحدة ومش بيتغيروا. وده بيخلي الحمولة، مش الخلطة، هي أول حاجة تستاهل تظبطها.">The kiln costs the same whether it holds six pots or forty-eight, so the firing a pot carries is the whole firing divided by how many are in it. Clay and glaze are per pot and do not move. That makes the load, not the recipe, the thing worth fixing first.</p>
+      <div class="out" id="out-firing"></div>
+      <p class="note" id="note-firing"></p>
+      <div class="tbl-wrap" id="wrap-firing"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Six per cent in drying and seven in the kiln do not make 13. The kiln takes its seven per cent of the pot that is left after drying, so the survivors multiply: 0.94 times 0.93 is 0.8742, and 12.58 per cent is gone. A pot that must finish 20 cm across and 10 cm tall is therefore thrown at 22.88 by 11.44. Throw it at the finished size instead and it lands at 17.48 across, which is the mistake that wastes a day of work." data-ar="6% تجفيف و7% حرق مش 13%. الفرن بياخد 7% من القطعة اللي فضلت بعد التجفيف، فالنسب الباقية بتتضرب في بعض: 0.94 × 0.93 = 0.8742، واللي بيروح 12.58%. فالقطعة اللي لازم تطلع 20 سم عرض و10 سم طول بتتعمل على 22.88 في 11.44. ولو عملتها على المقاس النهائي هتطلع 17.48 عرض، وده الغلط اللي بيضيع يوم شغل.">Six per cent in drying and seven in the kiln do not make 13. The kiln takes its seven per cent of the pot that is left after drying, so the survivors multiply: 0.94 times 0.93 is 0.8742, and 12.58 per cent is gone. A pot that must finish 20 cm across and 10 cm tall is therefore thrown at 22.88 by 11.44. Throw it at the finished size instead and it lands at 17.48 across, which is the mistake that wastes a day of work.</p>
+    <p data-en="Only the wall and the base are clay. At 22.88 across, 11.44 tall and a 6 mm wall, the wall is 480 cubic centimetres and the base 221, so 702 in all, which at 2 kilos a litre is 1,404 grams. Wedge 10 per cent more and it is 1,544 grams, 38.6 of clay. The wall is where that money is: 4 mm takes 952 grams and 10 mm takes 2,257, so a pot thrown too thick costs more than twice the clay of one thrown thin, before anyone notices it is heavy." data-ar="الحيطة والقاعدة بس هما الطينة. على 22.88 عرض و11.44 طول وحيطة 6 مم، الحيطة 480 سم³ والقاعدة 221، يعني 702 في الإجمالي، وعلى 2 كجم للتر ده 1,404 جم. وعجن 10% زيادة يبقى 1,544 جم، يعني 38.60 طينة. والحيطة هي مكان الفلوس دي: 4 مم بتاخد 952 جم و10 مم بتاخد 2,257، فالقطعة التخينة بتكلف أكتر من ضعف طينة الرفيعة، قبل ما حد يلاحظ إنها تقيلة.">Only the wall and the base are clay. At 22.88 across, 11.44 tall and a 6 mm wall, the wall is 480 cubic centimetres and the base 221, so 702 in all, which at 2 kilos a litre is 1,404 grams. Wedge 10 per cent more and it is 1,544 grams, 38.6 of clay. The wall is where that money is: 4 mm takes 952 grams and 10 mm takes 2,257, so a pot thrown too thick costs more than twice the clay of one thrown thin, before anyone notices it is heavy.</p>
+    <p data-en="A 3.2 kW kiln for eight hours is 25.6 units, and at 2.5 a unit the firing costs 64. Across 12 pots that is 5.33 each; across 48 it is 1.33, which is why the table on that tab is worth reading before you buy a bigger kiln. Clay 38.6 plus glaze 9 for 45 grams at 200 a kilo plus firing 5.33 is 52.93 a pot, leaving 97.07 on a 150 pot, 64.7 per cent of the price. What it leaves out: the bisque firing if you fire twice, elements and shelves wearing out, breakage and second-quality pots, wax resist and kiln wash, and the fact that glaze thickness matters as much as area, so a pot can drink twice what the area says." data-ar="فرن 3.2 كيلوواط لتمنية ساعات يعني 25.6 كيلوواط ساعة، وعلى 2.5 للوحدة الحرقة بتتكلف 64. على 12 قطعة يعني 5.33 للقطعة، وعلى 48 يعني 1.33، وعشان كده الجدول في التاب ده يستاهل تقراه قبل ما تشتري فرن أكبر. الطينة 38.60 + الجليز 9 لـ45 جم على 200 الكيلو + الحرق 5.33 = 52.93 للقطعة، ويفضل 97.07 على قطعة بـ150، يعني 64.7% من السعر. واللي بتسيبه: حرق البيسك لو بتحرق مرتين، والسخانات والأرفف اللي بتستهلك، والكسر والقطع من الدرجة التانية، والشمع العازل وطلاء الفرن، وإن تخانة الجليز مهمة زي المساحة، فالقطعة ممكن تشرب ضعف اللي المساحة بتقوله.">A 3.2 kW kiln for eight hours is 25.6 units, and at 2.5 a unit the firing costs 64. Across 12 pots that is 5.33 each; across 48 it is 1.33, which is why the table on that tab is worth reading before you buy a bigger kiln. Clay 38.6 plus glaze 9 for 45 grams at 200 a kilo plus firing 5.33 is 52.93 a pot, leaving 97.07 on a 150 pot, 64.7 per cent of the price. What it leaves out: the bisque firing if you fire twice, elements and shelves wearing out, breakage and second-quality pots, wax resist and kiln wash, and the fact that glaze thickness matters as much as area, so a pot can drink twice what the area says.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
