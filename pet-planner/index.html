@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet planner · age in human years, food portion and water</title>
+<meta name="title-en" data-title-en="Pet planner · age in human years, food portion and water" data-title-ar="حاسبة الحيوانات الأليفة · العمر بالنسبة للإنسان والأكل والمية">
+<meta name="description" content="Free dog and cat calculator: age in human years year by year, the daily calories and grams of food for your pet's weight and activity, and how much water and exercise they need.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/pet-planner/">
+<meta property="og:title" content="Pet planner">
+<meta property="og:description" content="Age in human years, the grams of food a day, and the water and exercise a dog or cat needs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/pet-planner/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pet planner","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Dog and cat age in human years, the daily calories and grams of food for a weight and activity level, and the water and exercise a pet needs.","url":"https://ehabgmagency-del.github.io/projects/pet-planner/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How old is my dog in human years?","acceptedAnswer":{"@type":"Answer","text":"The usual rule gives the first year 15 human years, the second another 9, and then 4 to 6 for each year after, more for a large dog than a small one. So a medium dog of 3 is about 29. The old seven times table is wrong at both ends: it makes puppies old and old dogs young."}},
+{"@type":"Question","name":"How much food does my pet need a day?","acceptedAnswer":{"@type":"Answer","text":"Daily energy starts from resting energy, 70 times the body weight in kilograms to the power 0.75, multiplied by an activity factor: about 1.6 for a neutered adult dog, 1.2 for a neutered cat, 1.0 for weight loss, and higher for puppies and kittens. A 15 kg dog needs about 854 kcal a day, which is 237 g of a 360 kcal per 100 g food."}},
+{"@type":"Question","name":"How much water does a dog or cat need?","acceptedAnswer":{"@type":"Answer","text":"Roughly 50 to 60 millilitres per kilogram of body weight a day, so a 15 kg dog needs 750 to 900 ml. Cats drink less than dogs and often get water from wet food, so a cat that eats only dry food needs a bowl within reach all day."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How old is your pet really, and how much does it eat?" data-ar="عمر حيوانك الحقيقي كام، وبياخد أكل قد إيه؟">How old is your pet really, and how much does it eat?</h1>
+  <p class="sub" data-en="Three questions with real numbers behind them. The first converts your pet's age into human years year by year, with the size correction dogs need. The second turns body weight and activity into daily calories and grams of food. The third gives the water and the exercise the day should hold." data-ar="تلات أسئلة ورا كل واحد منها أرقام حقيقية. الأول بيحوّل عمر حيوانك لسنين بشرية سنة بسنة، مع تصحيح الحجم اللي الكلاب محتاجاه. التاني بيحوّل الوزن والنشاط لسعرات وجرامات أكل في اليوم. التالت بيدّي المية والحركة اللي اليوم لازم يشيلهم.">Three questions with real numbers behind them. The first converts your pet's age into human years year by year, with the size correction dogs need. The second turns body weight and activity into daily calories and grams of food. The third gives the water and the exercise the day should hold.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="field"><label for="species" data-en="Dog or cat" data-ar="كلب ولا قط">Dog or cat</label>
+        <select id="species"><option value="dog" selected data-en="Dog" data-ar="كلب">Dog</option><option value="cat" data-en="Cat" data-ar="قط">Cat</option></select></div>
+      <div class="field"><label for="age" data-en="Age (years)" data-ar="العمر (سنة)">Age (years)</label><input type="number" id="age" value="3" min="0.1" max="25" step="0.5"></div>
+      <div class="field"><label for="wt" data-en="Weight (kg)" data-ar="الوزن (كجم)">Weight (kg)</label><input type="number" id="wt" value="15" min="0.5" max="90" step="0.5"></div>
+      <div class="field"><label for="act" data-en="Activity level" data-ar="مستوى النشاط">Activity level</label>
+        <select id="act">
+          <option value="1.0" data-en="Needs to lose weight" data-ar="محتاج يخفّ">Needs to lose weight</option>
+          <option value="1.2" data-en="Quiet, mostly indoors" data-ar="هادي، جوه البيت غالبًا">Quiet, mostly indoors</option>
+          <option value="1.6" selected data-en="Normal, neutered" data-ar="عادي، مخصي">Normal, neutered</option>
+          <option value="1.8" data-en="Normal, not neutered" data-ar="عادي، غير مخصي">Normal, not neutered</option>
+          <option value="2.5" data-en="Very active or working" data-ar="نشيط جدًا أو شغّال">Very active or working</option>
+          <option value="3.0" data-en="Still growing (under a year)" data-ar="لسه بيكبر (أقل من سنة)">Still growing (under a year)</option>
+        </select></div>
+      <div class="field"><label for="kcal" data-en="Food energy (kcal per 100 g)" data-ar="طاقة الأكل (سعر لكل 100 جم)">Food energy (kcal per 100 g)</label><input type="number" id="kcal" value="360" min="80" max="600" step="10"></div>
+      <div class="field"><label for="meals" data-en="Meals a day" data-ar="وجبات في اليوم">Meals a day</label><input type="number" id="meals" value="2" min="1" max="6" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="age" aria-pressed="true" data-en="Age in human years" data-ar="العمر بالسنين البشرية">Age in human years</button>
+      <button data-tab="food" aria-pressed="false" data-en="Food a day" data-ar="الأكل في اليوم">Food a day</button>
+      <button data-tab="care" aria-pressed="false" data-en="Water and exercise" data-ar="المية والحركة">Water and exercise</button>
+    </div>
+
+    <div id="pane-age">
+      <p class="hint" data-en="The first year counts for about 15 human years and the second for another 9, because a pet grows up far faster than a person. After that the years add up more slowly, and a big dog ages faster than a small one." data-ar="السنة الأولى بتساوي حوالي 15 سنة بشرية والتانية 9 كمان، لأن الحيوان بيكبر أسرع بكتير من الإنسان. بعد كده السنين بتزيد أبطأ، والكلب الكبير بيكبر في السن أسرع من الصغير.">The first year counts for about 15 human years and the second for another 9, because a pet grows up far faster than a person. After that the years add up more slowly, and a big dog ages faster than a small one.</p>
+      <div class="out" id="out-age"></div>
+      <p class="note" id="ageNote"></p>
+      <div class="tbl-wrap" id="ageWrap"></div>
+    </div>
+
+    <div id="pane-food" hidden>
+      <p class="hint" data-en="Daily energy is resting energy times an activity factor. Resting energy is 70 times the weight in kilograms to the power 0.75, which is why a dog twice as heavy needs less than twice the food." data-ar="طاقة اليوم = طاقة الراحة × معامل النشاط. طاقة الراحة = 70 × الوزن بالكيلو أُس 0.75، وعشان كده كلب وزنه الضعف مش محتاج ضعف الأكل.">Daily energy is resting energy times an activity factor. Resting energy is 70 times the weight in kilograms to the power 0.75, which is why a dog twice as heavy needs less than twice the food.</p>
+      <div class="out" id="out-food"></div>
+      <p class="note" id="foodNote"></p>
+      <div class="tbl-wrap" id="foodWrap"></div>
+    </div>
+
+    <div id="pane-care" hidden>
+      <p class="hint" data-en="Water is about 50 to 60 millilitres per kilogram a day, and exercise depends on size and breed. Both are starting points: a pet that empties the bowl or never does is telling you something." data-ar="المية حوالي 50 لـ60 ملي لكل كيلو في اليوم، والحركة بتعتمد على الحجم والنوع. الاتنين نقطة بداية: حيوان بيفضّي الطبق أو مش بيشرب خالص بيقولك حاجة.">Water is about 50 to 60 millilitres per kilogram a day, and exercise depends on size and breed. Both are starting points: a pet that empties the bowl or never does is telling you something.</p>
+      <div class="out" id="out-care"></div>
+      <p class="note" id="careNote"></p>
+      <div class="tbl-wrap" id="careWrap"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="The old rule of seven human years for every pet year fails at both ends: it makes a one year old puppy middle aged and an old dog younger than it is. The correction everyone uses now gives the first year 15, the second 9, and then a few years for each one after, with big dogs adding faster than small ones. A medium dog of 3 works out at 29 human years, a cat of 3 at 28, and the table shows the whole life beside it." data-ar="قاعدة السبعة سنين لكل سنة حيوان بتفشل في الطرفين: بتخلّي جرو عنده سنة في نص العمر، وكلب كبير أصغر من عمره الحقيقي. التصحيح المستخدم دلوقتي بيدّي السنة الأولى 15، والتانية 9، وبعدها كام سنة لكل سنة، والكلاب الكبيرة بتزيد أسرع من الصغيرة. كلب متوسط عنده 3 سنين = 29 سنة بشرية، وقط عنده 3 = 28، والجدول بيوريك العمر كله جانبهم.">The old rule of seven human years for every pet year fails at both ends: it makes a one year old puppy middle aged and an old dog younger than it is. The correction everyone uses now gives the first year 15, the second 9, and then a few years for each one after, with big dogs adding faster than small ones. A medium dog of 3 works out at 29 human years, a cat of 3 at 28, and the table shows the whole life beside it.</p>
+    <p data-en="Food is body weight to the power 0.75, not body weight. Energy use grows with surface area and mass, and the three quarters power is the compromise between the two, so a 30 kg dog needs about 1.7 times the calories of a 15 kg dog rather than twice. The activity factor then moves that number by half again: a neutered adult sits at 1.6, a pet on a diet at 1.0, a puppy at 3. Divide the calories by the food's energy per 100 g and you have grams." data-ar="الأكل بيتحسب على الوزن أُس 0.75، مش الوزن نفسه. استهلاك الطاقة بيكبر مع المساحة والكتلة، والأُس تلاتة أرباع هو الوسط بينهم، فكلب 30 كجم محتاج حوالي 1.7 ضعف سعرات كلب 15 كجم مش الضعف. بعدها معامل النشاط بيحرك الرقم للنص التاني: مخصي بالغ على 1.6، وحيوان في دايت على 1.0، وجرو على 3. اقسم السعرات على طاقة الأكل لكل 100 جم تطلع الجرامات.">Food is body weight to the power 0.75, not body weight. Energy use grows with surface area and mass, and the three quarters power is the compromise between the two, so a 30 kg dog needs about 1.7 times the calories of a 15 kg dog rather than twice. The activity factor then moves that number by half again: a neutered adult sits at 1.6, a pet on a diet at 1.0, a puppy at 3. Divide the calories by the food's energy per 100 g and you have grams.</p>
+    <p data-en="Water follows the same weight. Half a millilitre per gram of body weight a day is 50 ml per kilogram, and the top of the range is 60. A cat evolved as a desert hunter and drinks less on purpose, which is why wet food counts towards the total and why a cat on dry food only needs water it can find without effort. Exercise is the loosest of the three numbers: 30 minutes a day for a small dog, 45 to 75 for a medium one, an hour or two for a large one, split into more than one walk." data-ar="المية بتتبع نفس الوزن. نص ملي لكل جرام من الوزن في اليوم يعني 50 ملي لكل كيلو، وآخر المدى 60. القط أصله صيّاد صحراوي وبيشرب أقل بالقصد، وعشان كده الأكل المعلّب بيتحسب من الإجمالي، والقط اللي على ناشف بس محتاج مية يلاقيها من غير مجهود. الحركة أرخى رقم في التلاتة: 30 دقيقة في اليوم لكلب صغير، و45 لـ75 للمتوسط، وساعة أو اتنين للكبير، مقسومة على أكتر من خروجة.">Water follows the same weight. Half a millilitre per gram of body weight a day is 50 ml per kilogram, and the top of the range is 60. A cat evolved as a desert hunter and drinks less on purpose, which is why wet food counts towards the total and why a cat on dry food only needs water it can find without effort. Exercise is the loosest of the three numbers: 30 minutes a day for a small dog, 45 to 75 for a medium one, an hour or two for a large one, split into more than one walk.</p>
+    <p data-en="None of this replaces a vet. Feeding amounts on a bag are a starting point for an average animal, and a pet's own body condition is the real measure: ribs you can feel but not see, and a waist from above." data-ar="مفيش حاجة من دي بتغني عن الدكتور. الكميات المكتوبة على الشنطة نقطة بداية لحيوان متوسط، والمقياس الحقيقي هو شكل جسم حيوانك: ضلوع تتحس وما تبانش، ووسط يبان من فوق.">None of this replaces a vet. Feeding amounts on a bag are a starting point for an average animal, and a pet's own body condition is the real measure: ribs you can feel but not see, and a waist from above.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
