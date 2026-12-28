@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room echo · the reverb time of a room and what it takes to fix it</title>
+<meta name="title-en" data-title-en="Room echo · the reverb time of a room and what it takes to fix it" data-title-ar="صدى الأوضة · زمن الرنين وكام حاجة طرية عشان تصلحه">
+<meta name="description" content="Free room acoustics calculator: the reverb time of a room from its size and surfaces, how much absorption it takes to reach a target echo, and the room modes that make it boom.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/room-reverb/">
+<meta property="og:title" content="Room echo and reverb time">
+<meta property="og:description" content="Reverb time from the room's size and surfaces, the absorption a target needs, and the modes that boom.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/room-reverb/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Room echo","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The reverb time of a room from its dimensions and surfaces, the absorption needed for a target echo, and the room modes that boom.","url":"https://ehabgmagency-del.github.io/projects/room-reverb/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How do I calculate the reverb time of a room?","acceptedAnswer":{"@type":"Answer","text":"Multiply 0.161 by the volume in cubic metres and divide by the total absorption in sabins, which is every surface's area times its absorption coefficient plus the furniture. A four by three and a half by two point eight metre room is 39.2 cubic metres with 8.16 sabins, which is 0.77 seconds."}},
+{"@type":"Question","name":"How much acoustic panel does a room need?","acceptedAnswer":{"@type":"Answer","text":"Work out the absorption the target needs, subtract what the room already has, and divide the rest by the panel's absorption coefficient. To take the same room from 0.77 to 0.4 seconds takes 7.6 more sabins, which is 8.5 square metres of a panel rated 0.9."}},
+{"@type":"Question","name":"Why does a room boom at one note?","acceptedAnswer":{"@type":"Answer","text":"Because sound bounces between two parallel walls and only the wavelengths that fit add up. The lowest note is 343 divided by twice the longest side, so a 4 metre room booms from about 43 hertz, and a cube puts all three of its lowest modes on the same note."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How long a room rings, and what it takes to make it stop" data-ar="الأوضة بتفضل ترن قد إيه، ومحتاجة إيه عشان تبطل">How long a room rings, and what it takes to make it stop</h1>
+  <p class="sub" data-en="A room is a box of air with surfaces around it, and every surface keeps a share of the sound that hits it. Add up what each one keeps and the volume decides how long the sound stays: that is the reverb time, the number a studio, a classroom and a mosque are all built around." data-ar="الأوضة صندوق هوا حواليها سطوح، وكل سطح بيحتفظ بنصيب من الصوت اللي بيخبطه. اجمع اللي كل سطح بيحتفظه، والحجم هو اللي بيحدد الصوت بيقعد قد إيه: ده زمن الرنين، الرقم اللي الاستوديو والفصل والجامع كلهم مبنيين عليه.">A room is a box of air with surfaces around it, and every surface keeps a share of the sound that hits it. Add up what each one keeps and the volume decides how long the sound stays: that is the reverb time, the number a studio, a classroom and a mosque are all built around.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="len" data-en="Length (m)" data-ar="الطول (م)">Length (m)</label><input type="number" id="len" value="4" min="1" max="30" step="0.1"></div>
+      <div class="field"><label for="wid" data-en="Width (m)" data-ar="العرض (م)">Width (m)</label><input type="number" id="wid" value="3.5" min="1" max="30" step="0.1"></div>
+      <div class="field"><label for="hgt" data-en="Height (m)" data-ar="الارتفاع (م)">Height (m)</label><input type="number" id="hgt" value="2.8" min="2" max="8" step="0.1"></div>
+      <div class="field"><label for="af" data-en="Floor absorption" data-ar="امتصاص الأرضية">Floor absorption</label><input type="number" id="af" value="0.3" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="aw" data-en="Walls absorption" data-ar="امتصاص الحيطة">Walls absorption</label><input type="number" id="aw" value="0.03" min="0" max="1" step="0.01"></div>
+      <div class="field"><label for="ac" data-en="Ceiling absorption" data-ar="امتصاص السقف">Ceiling absorption</label><input type="number" id="ac" value="0.05" min="0" max="1" step="0.01"></div>
+      <div class="field"><label for="furn" data-en="Furniture and people (sabins)" data-ar="الفرش والناس (سابين)">Furniture and people (sabins)</label><input type="number" id="furn" value="2" min="0" max="200" step="0.5"></div>
+      <div class="field"><label for="target" data-en="Target echo time (s)" data-ar="زمن الصدى المستهدف (ث)">Target echo time (s)</label><input type="number" id="target" value="0.4" min="0.15" max="2" step="0.05"></div>
+      <div class="field"><label for="panel" data-en="Panel absorption" data-ar="امتصاص البانل">Panel absorption</label><input type="number" id="panel" value="0.9" min="0.05" max="1" step="0.05"></div>
+      <div class="field"><label for="price" data-en="Panel price a m²" data-ar="سعر متر البانل">Panel price a m²</label><input type="number" id="price" value="350" min="10" max="5000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="echo" aria-pressed="true" data-en="The echo" data-ar="الصدى">The echo</button>
+      <button data-tab="add" aria-pressed="false" data-en="What it takes" data-ar="المطلوب">What it takes</button>
+      <button data-tab="modes" aria-pressed="false" data-en="The modes" data-ar="الرنّات">The modes</button>
+    </div>
+
+    <div id="pane-echo">
+      <p class="hint" data-en="A surface's absorption is the share of the sound it swallows, from 0 for a mirror-smooth wall to 1 for an open window. Area times that share is a sabin, and the room's sabins are what the volume is divided by. Mid-frequency figures to start from: carpet 0.3, wood floor 0.1, painted plaster 0.03, plasterboard ceiling 0.05, heavy curtains 0.5, a fabric-wrapped panel 0.9. Manufacturer data beats all of them." data-ar="امتصاص السطح هو نصيب الصوت اللي بيبلعه، من 0 لحيطة ملساء زي المراية لـ 1 لشباك مفتوح. المساحة × النصيب = سابين، وسابينات الأوضة هي اللي الحجم بيتقسم عليها. أرقام للبداية عند الترددات الوسطى: موكيت 0.3، باركيه 0.1، محارة مدهونة 0.03، سقف جبس 0.05، ستاير تقيلة 0.5، بانل قماش 0.9. وبيانات المصنع أهم من كلهم.">A surface's absorption is the share of the sound it swallows, from 0 for a mirror-smooth wall to 1 for an open window. Area times that share is a sabin, and the room's sabins are what the volume is divided by. Mid-frequency figures to start from: carpet 0.3, wood floor 0.1, painted plaster 0.03, plasterboard ceiling 0.05, heavy curtains 0.5, a fabric-wrapped panel 0.9. Manufacturer data beats all of them.</p>
+      <div class="out" id="out-echo"></div>
+      <p class="note" id="note-echo"></p>
+      <div class="tbl-wrap" id="wrap-echo"></div>
+    </div>
+
+    <div id="pane-add" hidden>
+      <p class="hint" data-en="Work backwards from the echo you want: the absorption a target needs is 0.161 times the volume divided by that target, and whatever the room is short by has to come from something with an absorption coefficient. Divide that shortfall by the coefficient and you have square metres, not sabins, which is the number you can actually buy." data-ar="امشي بالعكس من الصدى اللي عايزه: الامتصاص اللي المستهدف محتاجه = 0.161 × الحجم ÷ المستهدف، والناقص في الأوضة لازم يجي من حاجة لها معامل امتصاص. اقسم الناقص على المعامل تطلع أمتار مربعة، مش سابين، وده الرقم اللي تقدر تشتريه فعلاً.">Work backwards from the echo you want: the absorption a target needs is 0.161 times the volume divided by that target, and whatever the room is short by has to come from something with an absorption coefficient. Divide that shortfall by the coefficient and you have square metres, not sabins, which is the number you can actually buy.</p>
+      <div class="out" id="out-add"></div>
+      <p class="note" id="note-add"></p>
+      <div class="tbl-wrap" id="wrap-add"></div>
+    </div>
+
+    <div id="pane-modes" hidden>
+      <p class="hint" data-en="Below a few hundred hertz a room stops behaving like a hall and starts behaving like a pipe: sound bounces between two parallel surfaces and only the wavelengths that fit add up. Those are the modes, and the lowest one is 343 divided by twice the longest side. When two modes land on the same note, that note rings louder than everything around it." data-ar="تحت كام مية هرتز الأوضة بتبطل تتصرف كصالة وتبدأ تتصرف كأنبوبة: الصوت بيترد بين سطحين متوازيين والموجات اللي بتتوافق بس هي اللي بتتجمع. دي الرنّات، وأوطاها = 343 ÷ (2 × أطول ضلع). ولما رنتين يقعوا على نفس النغمة، النغمة دي بترن أعلى من كل اللي حواليها.">Below a few hundred hertz a room stops behaving like a hall and starts behaving like a pipe: sound bounces between two parallel surfaces and only the wavelengths that fit add up. Those are the modes, and the lowest one is 343 divided by twice the longest side. When two modes land on the same note, that note rings louder than everything around it.</p>
+      <div class="out" id="out-modes"></div>
+      <p class="note" id="note-modes"></p>
+      <div class="tbl-wrap" id="wrap-modes"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A four by three and a half by two point eight metre room holds 39.2 cubic metres of air and about 8.2 sabins of absorption, and 0.161 times the first divided by the second is 0.77 seconds. The 0.161 is not a magic number: it is the speed of sound, the density of air and a conversion that falls out of Sabine's experiment, and it is why every acoustics sheet in the world starts with the same constant. The floor is 4.2 of those 8.2 sabins, half the absorption in the room, which is the whole reason a carpet changes a room more than a picture on the wall." data-ar="أوضة 4 × 3.5 × 2.8 متر فيها 39.2 متر مكعب هوا وحوالي 8.2 سابين امتصاص، و0.161 × الأول ÷ التاني = 0.77 ثانية. والـ 0.161 مش رقم سحري: هو سرعة الصوت وكثافة الهوا وتحويل طالع من تجربة سابين، وعشان كده كل ورقة أكوستيك في الدنيا بتبدأ بنفس الثابت. والأرضية لوحدها 4.2 من الـ 8.2 سابين، نص امتصاص الأوضة، وده السبب إن الموكيت بيغيّر الأوضة أكتر من لوحة على الحيطة.">A four by three and a half by two point eight metre room holds 39.2 cubic metres of air and about 8.2 sabins of absorption, and 0.161 times the first divided by the second is 0.77 seconds. The 0.161 is not a magic number: it is the speed of sound, the density of air and a conversion that falls out of Sabine's experiment, and it is why every acoustics sheet in the world starts with the same constant. The floor is 4.2 of those 8.2 sabins, half the absorption in the room, which is the whole reason a carpet changes a room more than a picture on the wall.</p>
+    <p data-en="Getting to 0.4 seconds means 15.8 sabins, so 7.6 more than the room has, and at an absorption of 0.9 that is 8.5 square metres of panel, about a fifth of the wall area and roughly 2,960 EGP at 350 a square metre. The honest caveat is that Sabine assumes the sound is spread evenly through the room, which is close enough in a room this size and stops being true in a booth, where the absorption is so high that the formula overstates the echo. It also uses one number per surface when real materials absorb treble far better than bass, which is why a room can sound dead and still boom." data-ar="عشان توصل 0.4 ثانية محتاج 15.8 سابين، يعني 7.6 أكتر من اللي في الأوضة، وعلى امتصاص 0.9 ده 8.5 متر مربع بانل، حوالي خُمس مساحة الحيطة وتقريبًا 2,960 جنيه على 350 للمتر. والتحفظ الأمين إن سابين بتفترض إن الصوت متوزع بالتساوي في الأوضة، وده قريب من الحقيقة في أوضة بالحجم ده وبيبقى غلط في كابينة، لأن الامتصاص فيها عالي لدرجة إن المعادلة بتكبّر الصدى. وكمان بتاخد رقم واحد لكل سطح والمواد الحقيقية بتمتص العالي أحسن بكتير من الواطي، وعشان كده أوضة ممكن تبان ميتة ولسه بترن.">Getting to 0.4 seconds means 15.8 sabins, so 7.6 more than the room has, and at an absorption of 0.9 that is 8.5 square metres of panel, about a fifth of the wall area and roughly 2,960 EGP at 350 a square metre. The honest caveat is that Sabine assumes the sound is spread evenly through the room, which is close enough in a room this size and stops being true in a booth, where the absorption is so high that the formula overstates the echo. It also uses one number per surface when real materials absorb treble far better than bass, which is why a room can sound dead and still boom.</p>
+    <p data-en="The low end is geometry, not absorption. A four metre side puts its first mode at 42.9 hertz and its second at 85.8, the 3.5 metre side at 49.0 and 98.0, and the height at 61.3. None of those nine land within 3 hertz of another, so this room has no single boom note; a cube holding the same 39.2 cubic metres would put all three of its first modes on the same note, about 50 hertz, which is the one shape every studio guide tells you to avoid. That is also why panels do not fix a boom: they absorb the treble that was never the problem." data-ar="الطرف الواطي هندسة، مش امتصاص. ضلع 4 متر بيحط أول رنة على 42.9 هرتز والتانية على 85.8، وضلع 3.5 على 49.0 و98.0، والارتفاع على 61.3. مفيش رنة من التسعة دي في حدود 3 هرتز من التانية، فالأوضة دي ملهاش نغمة رنين واحدة؛ ومكعب بنفس الـ 39.2 متر مكعب كان هيحط أول تلات رنّات على نفس النغمة، حوالي 50 هرتز، وده الشكل اللي كل دليل استوديو بيقولك ابعد عنه. وعشان كده البانل مش بيصلح الرنين: بيمتص العالي اللي أصلاً مش هو المشكلة.">The low end is geometry, not absorption. A four metre side puts its first mode at 42.9 hertz and its second at 85.8, the 3.5 metre side at 49.0 and 98.0, and the height at 61.3. None of those nine land within 3 hertz of another, so this room has no single boom note; a cube holding the same 39.2 cubic metres would put all three of its first modes on the same note, about 50 hertz, which is the one shape every studio guide tells you to avoid. That is also why panels do not fix a boom: they absorb the treble that was never the problem.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgmag.space">ehab@ehabgmag.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
