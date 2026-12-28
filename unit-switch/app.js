@@ -174,7 +174,7 @@
             'الحرارة مش ضرب: المقاييس ليها نقط صفر مختلفة وكمان حجم خطوة مختلف.');
     } else {
       var one=conv(cat,1,from,to);
-      sub=T('One '+fl+' is '+uv(one,tl)+', and that ratio is exact, not rounded.',
+      sub=T('One '+label(cat,from)+' is '+uv(one,labelN(cat,to,one))+', and that ratio is exact, not rounded.',
             'الواحد '+fl+' = '+uv(one,tl)+'، والنسبة دي دقيقة مش مقربة.');
     }
     outC.innerHTML=verdict('v-ok',T('RESULT','النتيجة'),head,sub)+
