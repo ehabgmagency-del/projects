@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium planner · litres, heater watts and filter flow</title>
+<meta name="title-en" data-title-en="Aquarium planner · litres, heater watts and filter flow" data-title-ar="حاسبة حوض السمك · اللترات وقوة السخان وفلتر المية">
+<meta name="description" content="Free aquarium calculator: the real litres and weight of a tank from its dimensions, the heater wattage for your room temperature, and the filter flow and fish load the tank can carry.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/aquarium-planner/">
+<meta property="og:title" content="Aquarium planner">
+<meta property="og:description" content="Litres, weight, heater watts, filter flow and how many fish a tank can carry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/aquarium-planner/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Aquarium planner","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Aquarium litres and weight from tank dimensions, the heater wattage for the room temperature, and the filter turnover and fish load.","url":"https://ehabgmagency-del.github.io/projects/aquarium-planner/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many litres is my aquarium?","acceptedAnswer":{"@type":"Answer","text":"Length times width times height in centimetres, divided by 1000. A tank of 100 by 40 by 50 cm holds 200 litres gross, and about 180 litres of actual water once the gravel and decorations take their share."}},
+{"@type":"Question","name":"What size heater does my tank need?","acceptedAnswer":{"@type":"Answer","text":"About 1 watt per litre for every 5 degrees Celsius you need to raise the water above room temperature. A 200 litre tank kept at 26 C in a 20 C room needs around 225 watts, and past 200 litres two smaller heaters beat one big one."}},
+{"@type":"Question","name":"How many fish can a tank hold?","acceptedAnswer":{"@type":"Answer","text":"The old rule is one centimetre of adult fish length per litre of water for slim fish such as tetras, and half that for deep-bodied fish. It is a starting point, not a licence: the filter and the water changes decide what the tank can really carry."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many litres, how many watts, and how many fish" data-ar="كام لتر، وكام وات، وكام سمكة">How many litres, how many watts, and how many fish</h1>
+  <p class="sub" data-en="Measure the tank once and the three numbers follow: the water it really holds and the weight your floor has to carry, the heater that can hold your target temperature in your room, and the filter flow the volume asks for. Every figure is computed from your own measurements." data-ar="قيس الحوض مرة والثلاث أرقام دول بيتبعوه: المية اللي شايلها فعلاً والوزن اللي الأرضية لازم تشيله، والسخان اللي يقدر يثبّت الحرارة اللي عايزها في أوضتك، وقوة الفلتر اللي الحجم بيطلبها. كل رقم محسوب من مقاساتك.">Measure the tank once and the three numbers follow: the water it really holds and the weight your floor has to carry, the heater that can hold your target temperature in your room, and the filter flow the volume asks for. Every figure is computed from your own measurements.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="len" data-en="Length (cm)" data-ar="الطول (سم)">Length (cm)</label><input type="number" id="len" value="100" min="10" max="400" step="1"></div>
+      <div class="field"><label for="wid" data-en="Width (cm)" data-ar="العرض (سم)">Width (cm)</label><input type="number" id="wid" value="40" min="10" max="200" step="1"></div>
+      <div class="field"><label for="hgt" data-en="Height (cm)" data-ar="الارتفاع (سم)">Height (cm)</label><input type="number" id="hgt" value="50" min="10" max="150" step="1"></div>
+      <div class="field"><label for="grav" data-en="Gravel depth (cm)" data-ar="سُمك الحصى (سم)">Gravel depth (cm)</label><input type="number" id="grav" value="4" min="0" max="15" step="0.5"></div>
+      <div class="field"><label for="room" data-en="Room temperature (°C)" data-ar="حرارة الأوضة (°م)">Room temperature (°C)</label><input type="number" id="room" value="20" min="0" max="35" step="0.5"></div>
+      <div class="field"><label for="target" data-en="Target water (°C)" data-ar="حرارة المية المطلوبة (°م)">Target water (°C)</label><input type="number" id="target" value="26" min="10" max="35" step="0.5"></div>
+      <div class="field"><label for="flow" data-en="Your filter (L/h)" data-ar="فلترك (لتر/ساعة)">Your filter (L/h)</label><input type="number" id="flow" value="600" min="0" max="5000" step="50"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="tank" aria-pressed="true" data-en="Litres and weight" data-ar="اللترات والوزن">Litres and weight</button>
+      <button data-tab="heat" aria-pressed="false" data-en="Heater" data-ar="السخان">Heater</button>
+      <button data-tab="filter" aria-pressed="false" data-en="Filter and fish" data-ar="الفلتر والسمك">Filter and fish</button>
+    </div>
+
+    <div id="pane-tank">
+      <p class="hint" data-en="Volume is length times width times height, and a litre of water is a kilogram. The gravel and the glass add real weight, which is the number that decides whether the shelf or the floor is happy." data-ar="الحجم = الطول × العرض × الارتفاع، واللتر مية كيلوجرام. الحصى والزجاج بيزوّدوا وزن حقيقي، وهو الرقم اللي بيحدد إذا كان الرف أو الأرضية هتستحمل.">Volume is length times width times height, and a litre of water is a kilogram. The gravel and the glass add real weight, which is the number that decides whether the shelf or the floor is happy.</p>
+      <div class="out" id="out-tank"></div>
+      <p class="note" id="note-tank"></p>
+      <div class="tbl-wrap" id="wrap-tank"></div>
+    </div>
+
+    <div id="pane-heat" hidden>
+      <p class="hint" data-en="A heater only has to lift the water above the room, so the watts depend on the gap, not on the tank alone. Below the target the thermostat holds it there; the wattage decides how fast it can climb back after a water change." data-ar="السخان شغله يرفع المية فوق حرارة الأوضة، فالوات بيعتمد على الفرق مش على الحوض لوحده. الترمستات بيثبّت الحرارة، والوات هو اللي بيحدد سرعة رجوعها بعد تغيير المية.">A heater only has to lift the water above the room, so the watts depend on the gap, not on the tank alone. Below the target the thermostat holds it there; the wattage decides how fast it can climb back after a water change.</p>
+      <div class="out" id="out-heat"></div>
+      <p class="note" id="note-heat"></p>
+      <div class="tbl-wrap" id="wrap-heat"></div>
+    </div>
+
+    <div id="pane-filter" hidden>
+      <p class="hint" data-en="A filter should turn the whole tank over four to six times an hour, and the fish load follows the water, not the glass. Both are starting points for a tank that is fully cycled." data-ar="الفلتر المفروض يلف كل مية الحوض أربع لست مرات في الساعة، وحمل السمك بيتبع المية مش الزجاج. الاتنين نقطة بداية لحوض دورته اكتملت.">A filter should turn the whole tank over four to six times an hour, and the fish load follows the water, not the glass. Both are starting points for a tank that is fully cycled.</p>
+      <div class="out" id="out-filter"></div>
+      <p class="note" id="note-filter"></p>
+      <div class="tbl-wrap" id="wrap-filter"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="The litres are simple geometry, but the honest number is smaller than the box. Gravel at four centimetres takes about ten percent of the volume, a filter and a piece of wood take more, and the water line sits a couple of centimetres below the rim. That is why a tank sold as 200 litres holds closer to 175 or 180, and why every dose of medicine and every drop of conditioner should be measured against the water, not the label." data-ar="اللترات هندسة بسيطة، بس الرقم الصادق أصغر من الصندوق. الحصى بسُمك أربع سنتيمتر باخد حوالي عشرة في المية من الحجم، والفلتر وقطعة خشب بياخدوا أكتر، ومستوى المية بيكون سنتيمترين تحت الحرف. وعشان كده حوض بيتباع على إنه 200 لتر بيشيل أقرب لـ175 أو 180، وعشان كده كل جرعة دوا وكل نقطة مزيل كلور لازم تتقاس على المية مش على اللافتة.">The litres are simple geometry, but the honest number is smaller than the box. Gravel at four centimetres takes about ten percent of the volume, a filter and a piece of wood take more, and the water line sits a couple of centimetres below the rim. That is why a tank sold as 200 litres holds closer to 175 or 180, and why every dose of medicine and every drop of conditioner should be measured against the water, not the label.</p>
+    <p data-en="Weight is the number people skip and then regret. A litre of water is a kilogram, so a 200 litre tank is 200 kg of water before the glass, the gravel and the stand. A floor holds that easily when the load is spread over a stand that sits flat; a shelf or a thin table does not, and neither does a floor with a joist running the wrong way under it. Spread over the tank's footprint, a full 200 litre tank lands around 620 kilograms per square metre, which is the figure worth checking against whatever it stands on." data-ar="الوزن هو الرقم اللي الناس بتسيبه وبعدين تندم. اللتر مية كيلوجرام، فحوض 200 لتر يعني 200 كجم مية قبل الزجاج والحصى والاستاند. الأرضية بتشيل ده بسهولة لو الحمل موزع على استاند قاعدته مستوية؛ الرف أو الترابيزة الرقيقة مش هتستحمل، ولا أرضية فيها عرق خشب في الاتجاه الغلط. موزع على مساحة قاعدة الحوض، حوض 200 لتر مليان بيبقى حوالي 620 كيلوجرام على المتر المربع، وده الرقم اللي يستاهل تتأكد منه على اللي الحوض واقف عليه.">Weight is the number people skip and then regret. A litre of water is a kilogram, so a 200 litre tank is 200 kg of water before the glass, the gravel and the stand. A floor holds that easily when the load is spread over a stand that sits flat; a shelf or a thin table does not, and neither does a floor with a joist running the wrong way under it. Spread over the tank's footprint, a full 200 litre tank lands around 620 kilograms per square metre, which is the figure worth checking against whatever it stands on.</p>
+    <p data-en="Heater watts are a rule of thumb, and the rule is one watt per litre for every five degrees you need above room temperature. That is why the same tank needs twice the heater in a cold room, and why a heater rated for a 100 litre tank fails in a 300 litre one: the thermostat switches off only when the water reaches the setting, and an undersized heater simply never gets there in winter. Above 200 litres, two smaller heaters on opposite ends heat more evenly and fail more safely than one large one." data-ar="وات السخان قاعدة تقريبية، والقاعدة هي وات لكل لتر لكل خمس درجات محتاجها فوق حرارة الأوضة. وعشان كده نفس الحوض محتاج سخان بالضعف في أوضة باردة، وسخان معمول لحوض 100 لتر بيفشل في حوض 300: الترمستات بيفصل لما المية توصل للدرجة، والسخان الصغير عمره ما بيوصلها في الشتا. فوق 200 لتر، سخانين أصغر على الطرفين بيسخنوا أعدل وبيفشلوا بأمان أكتر من سخان كبير واحد.">Heater watts are a rule of thumb, and the rule is one watt per litre for every five degrees you need above room temperature. That is why the same tank needs twice the heater in a cold room, and why a heater rated for a 100 litre tank fails in a 300 litre one: the thermostat switches off only when the water reaches the setting, and an undersized heater simply never gets there in winter. Above 200 litres, two smaller heaters on opposite ends heat more evenly and fail more safely than one large one.</p>
+    <p data-en="The filter and the fish are the part that decides whether the tank lives. Four to six turnovers an hour is what keeps ammonia and nitrite at zero once the bacteria have colonised the media, and the one centimetre of fish per litre rule is a ceiling for slim fish, not a target: a tank at the ceiling has no room for a mistake. The real limit is how much water you are willing to change every week, which is ten to twenty five percent, and a bigger filter never replaces that." data-ar="الفلتر والسمك هو الجزء اللي بيحدد الحوض هيعيش ولا لأ. أربع لست مرات تدوير في الساعة هي اللي بتخلي الأمونيا والنيتريت على صفر بعد ما البكتيريا تستوطن الميديا، وقاعدة سنتيمتر سمك لكل لتر سقف للسمك النحيف مش هدف: حوض على السقف مفيهوش مكان لغَلطة. الحد الحقيقي هو قد إيه مية مستعد تغيرها كل أسبوع، من عشرة لخمسة وعشرين في المية، وفلتر أكبر عمره ما بيعوّض ده.">The filter and the fish are the part that decides whether the tank lives. Four to six turnovers an hour is what keeps ammonia and nitrite at zero once the bacteria have colonised the media, and the one centimetre of fish per litre rule is a ceiling for slim fish, not a target: a tank at the ceiling has no room for a mistake. The real limit is how much water you are willing to change every week, which is ten to twenty five percent, and a bigger filter never replaces that.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
