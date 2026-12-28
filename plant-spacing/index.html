@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant spacing &amp; seed calculator · how many fit, how many to sow</title>
+<meta name="title-en" data-title-en="Plant spacing &amp; seed calculator · how many fit, how many to sow" data-title-ar="حاسبة مسافات الزرع والبذور · كام نبتة تدخل وكام بذرة تزرع">
+<meta name="description" content="Free garden calculator: how many plants fit in a bed at a given spacing, how many seeds to sow for the germination you actually get, and the sowing and harvest dates.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/plant-spacing/">
+<meta property="og:title" content="Plant spacing &amp; seed calculator">
+<meta property="og:description" content="How many plants fit your bed, how many seeds to sow, and when to start them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/plant-spacing/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:30px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 0}
+  .date{background:var(--soft);border-radius:12px;padding:14px}
+  .date span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+  .date strong{display:block;font-size:17px;line-height:1.35}
+  .date small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Plant spacing & seed calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How many plants fit a bed at a given spacing, how many seeds to sow for the germination rate you get, and the sowing and harvest dates.","url":"https://ehabgmagency-del.github.io/projects/plant-spacing/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does the staggered pattern fit more plants?","acceptedAnswer":{"@type":"Answer","text":"In a staggered bed every plant sits at the same distance from six neighbours instead of four, so rows can be 0.866 of the spacing apart instead of a full spacing. The ceiling is 2 divided by the square root of 3, about 15.5% more plants, and a real bed usually gets less because its edges waste space."}},
+{"@type":"Question","name":"How many seeds should I sow for a given number of plants?","acceptedAnswer":{"@type":"Answer","text":"Divide the plants you want by the germination rate as a fraction, then add a margin for slugs, damping off and thinning. At 85% germination, 36 plants need about 43 seeds before any margin, and 47 with a 10% margin."}},
+{"@type":"Question","name":"Are the harvest dates a promise?","acceptedAnswer":{"@type":"Answer","text":"No. Days to maturity counts from transplanting, and it is an average over seasons and varieties. Treat the date as the middle of a two-week window."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many plants fit, and how many seeds do you sow?" data-ar="كام نبتة تدخل في الحوض، وكام بذرة تزرع؟">How many plants fit, and how many seeds do you sow?</h1>
+  <p class="sub" data-en="Give the bed and the spacing and this counts the plants the bed really holds, works out the seeds to sow for the germination you actually get, and puts the sowing and harvest dates on the calendar." data-ar="اكتب مقاس الحوض والمسافة بين النباتات، والأداة تعدّ النباتات اللي الحوض بياخدها فعلًا، وتحسب البذور اللي تزرعها على أساس نسبة الإنبات الحقيقية، وتحط مواعيد الزرع والحصاد في التقويم.">Give the bed and the spacing and this counts the plants the bed really holds, works out the seeds to sow for the germination you actually get, and puts the sowing and harvest dates on the calendar.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-len">
+        <label for="len" data-en="Bed length (m)" data-ar="طول الحوض (متر)">Bed length (m)</label>
+        <input type="number" id="len" min="0.2" step="0.1" value="2.4" inputmode="decimal">
+      </div>
+      <div class="field" id="f-wid">
+        <label for="wid" data-en="Bed width (m)" data-ar="عرض الحوض (متر)">Bed width (m)</label>
+        <input type="number" id="wid" min="0.2" step="0.1" value="1.2" inputmode="decimal">
+      </div>
+      <div class="field" id="f-sp">
+        <label for="sp" data-en="Spacing between plants (cm)" data-ar="المسافة بين النباتات (سم)">Spacing between plants (cm)</label>
+        <input type="number" id="sp" min="5" step="5" value="25" inputmode="numeric">
+      </div>
+      <div class="field" id="f-pat">
+        <label for="pat" data-en="Planting pattern" data-ar="طريقة الزرع">Planting pattern</label>
+        <select id="pat">
+          <option value="best" data-en="Whichever fits more" data-ar="اللي بياخد أكتر">Whichever fits more</option>
+          <option value="grid" data-en="Square grid" data-ar="شبكة مربعة">Square grid</option>
+          <option value="stag" data-en="Staggered rows" data-ar="صفوف متبادلة">Staggered rows</option>
+        </select>
+      </div>
+      <div class="field" id="f-plants" hidden>
+        <label for="plants" data-en="Plants you want" data-ar="عدد النباتات اللي عايزها">Plants you want</label>
+        <input type="number" id="plants" min="1" step="1" value="45" inputmode="numeric">
+      </div>
+      <div class="field" id="f-germ" hidden>
+        <label for="germ" data-en="Germination rate (%)" data-ar="نسبة الإنبات (٪)">Germination rate (%)</label>
+        <input type="number" id="germ" min="1" max="100" step="1" value="85" inputmode="numeric">
+      </div>
+      <div class="field" id="f-marg" hidden>
+        <label for="marg" data-en="Margin for losses (%)" data-ar="هامش للفقد (٪)">Margin for losses (%)</label>
+        <input type="number" id="marg" min="0" max="100" step="5" value="10" inputmode="numeric">
+      </div>
+      <div class="field" id="f-per" hidden>
+        <label for="per" data-en="Seeds in a packet" data-ar="عدد البذور في الكيس">Seeds in a packet</label>
+        <input type="number" id="per" min="1" step="1" value="50" inputmode="numeric">
+      </div>
+      <div class="field" id="f-frost" hidden>
+        <label for="frost" data-en="Last frost date" data-ar="تاريخ آخر صقيع">Last frost date</label>
+        <input type="date" id="frost" value="2027-03-15">
+      </div>
+      <div class="field" id="f-mat" hidden>
+        <label for="mat" data-en="Days to maturity from transplant" data-ar="أيام النضج من الشتل">Days to maturity from transplant</label>
+        <input type="number" id="mat" min="20" step="5" value="75" inputmode="numeric">
+      </div>
+      <div class="field" id="f-ind" hidden>
+        <label for="ind" data-en="Weeks indoors before planting out" data-ar="أسابيع في المشتل قبل النقل">Weeks indoors before planting out</label>
+        <input type="number" id="ind" min="0" max="16" step="1" value="6" inputmode="numeric">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="Why staggered rows fit more, and why this counts instead of multiplying" data-ar="ليه الصفوف المتبادلة بتاخد أكتر، وليه الأداة بتعدّ بدل ما تضرب">Why staggered rows fit more, and why this counts instead of multiplying</h2>
+    <p data-en="A square grid puts every plant at arm's length from four neighbours. Stagger the rows and each plant sits in the middle of six, and six circles around one centre can be packed tighter: the rows can stand 0.866 of the spacing apart, which is the cosine of 30 degrees. Divide the two packing densities and the ceiling is 2 divided by the square root of 3, about 15.5% more plants in the same ground. That is the limit for a big field. A real bed is not a big field: it is a handful of rows, and the edges decide the answer. A bed only wide enough for four rows can sometimes take five staggered rows, which is worth far more than 15.5%. Sometimes the staggered pattern loses, because every offset row drops the plant that no longer fits at the end. So the tool lays the rows out and counts them." data-ar="الشبكة المربعة بتحط كل نبتة على مسافة واحدة من أربع جيران. لو زحزحت الصفوف، كل نبتة تبقى في نص ست جيران، وست دواير حوالين مركز واحد بيتزنقوا أكتر: الصفوف تقدر تبقى بعيد عن بعضها 0.866 من المسافة، وهو جيب تمام 30 درجة. اقسم كثافة الرصّ على التانية تطلع الحدود القصوى 2 على جذر 3، يعني حوالي 15.5٪ نباتات أكتر في نفس الأرض. ده الحد الأقصى في حقل كبير. الحوض الحقيقي مش حقل كبير: هو كام صف، والحواف هي اللي بتحكم. حوض عرضه يكفي أربع صفوف ممكن ياخد خمسة صفوف متبادلة، وده أكتر بكتير من 15.5٪. وساعات المتبادل بيخسر، لأن كل صف مزحزح بيخسر النبتة اللي مابقيتش تدخل في آخر الصف. عشان كده الأداة بترص الصفوف وتعدّها.">A square grid puts every plant at arm's length from four neighbours. Stagger the rows and each plant sits in the middle of six, and six circles around one centre can be packed tighter: the rows can stand 0.866 of the spacing apart, which is the cosine of 30 degrees. Divide the two packing densities and the ceiling is 2 divided by the square root of 3, about 15.5% more plants in the same ground. That is the limit for a big field. A real bed is not a big field: it is a handful of rows, and the edges decide the answer. A bed only wide enough for four rows can sometimes take five staggered rows, which is worth far more than 15.5%. Sometimes the staggered pattern loses, because every offset row drops the plant that no longer fits at the end. So the tool lays the rows out and counts them.</p>
+    <p id="fitNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why the seed count is not the plant count" data-ar="ليه عدد البذور مش عدد النباتات">Why the seed count is not the plant count</h2>
+    <p data-en="A packet that says 85% germination means fifteen seeds in a hundred never come up, so sowing one seed per plant leaves you short. Divide the plants by the germination rate as a fraction and you get the honest number, then add a margin for what slugs, damping off and thinning take. The margin is not pessimism, it is the difference between a full bed and a bed with gaps you fill in July." data-ar="كيس مكتوب عليه إنبات 85٪ معناه إن خمسة عشر بذرة من كل مية مش هتنبت، يعني لو زرعت بذرة لكل نبتة هتطلع ناقص. اقسم عدد النباتات على نسبة الإنبات ككسر، وتطلع الرقم الحقيقي، وبعدين زوّد هامش للفقد من الحلزون والعفن والخِف. الهامش مش تشاؤم، هو الفرق بين حوض مليان وحوض فيه فراغات هتعمرها في يوليو.">A packet that says 85% germination means fifteen seeds in a hundred never come up, so sowing one seed per plant leaves you short. Divide the plants by the germination rate as a fraction and you get the honest number, then add a margin for what slugs, damping off and thinning take. The margin is not pessimism, it is the difference between a full bed and a bed with gaps you fill in July.</p>
+    <p id="seedNote"></p>
+
+    <h2 style="margin-top:26px" data-en="The dates are arithmetic, the harvest is weather" data-ar="التواريخ حساب، والحصاد جو">The dates are arithmetic, the harvest is weather</h2>
+    <p data-en="Days to maturity is counted from the day a seedling goes in the ground, not from sowing, which is why the tool adds it to the planting-out date and not to the indoor start. It is also an average: a tomato listed at 75 days will be 65 in a hot summer and 85 in a cold one. Use the date as the middle of a window, and use the later of your last-frost dates if you are not sure which one is right." data-ar="أيام النضج بتتحسب من يوم ما الشتلة تدخل الأرض، مش من الزرع، وعشان كده الأداة بتضيفها على تاريخ النقل مش على تاريخ الزرع في المشتل. وهي كمان متوسط: الطماطم المكتوب عليها 75 يوم تطلع 65 في صيف حر و85 في صيف بارد. خد التاريخ كوسط فترة، ولو مش متأكد من تاريخ آخر صقيع خد الأخير فيهم.">Days to maturity is counted from the day a seedling goes in the ground, not from sowing, which is why the tool adds it to the planting-out date and not to the indoor start. It is also an average: a tomato listed at 75 days will be 65 in a hot summer and 85 in a cold one. Use the date as the middle of a window, and use the later of your last-frost dates if you are not sure which one is right.</p>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Should I use the spacing on the seed packet?" data-ar="أستخدم المسافة المكتوبة على الكيس؟">Should I use the spacing on the seed packet?</b><br>
+      <span data-en="Yes as a starting point, but the packet spacing is for a full-size plant in open ground. In a raised bed with good compost, most crops do fine a little tighter, and closer spacing means smaller plants. Pick the spacing for the size you want to eat." data-ar="أيوه كنقطة بداية، بس المسافة على الكيس معمولة لنبتة بحجمها الكامل في أرض مكشوفة. في حوض بكومبوست كويس أغلب المحاصيل بتستحمل أقرب شوية، والزرع الأقرب معناه نباتات أصغر. اختار المسافة على أساس الحجم اللي عايز تاكله.">Yes as a starting point, but the packet spacing is for a full-size plant in open ground. In a raised bed with good compost, most crops do fine a little tighter, and closer spacing means smaller plants. Pick the spacing for the size you want to eat.</span></p>
+    <p><b data-en="Does the count include the plants at the edges?" data-ar="العدّ بيشمل النباتات على الحواف؟">Does the count include the plants at the edges?</b><br>
+      <span data-en="Yes. The first plant sits half a spacing from the edge and the last one half a spacing from the other edge, which is what a person planting by hand actually does. That is why the count along a side is the length divided by the spacing, rounded down." data-ar="أيوه. أول نبتة بتقعد نص مسافة من الحرف، وآخر واحدة نص مسافة من الحرف التاني، وده اللي بيحصل فعلًا لما تزرع بإيدك. عشان كده العدّ على الضلع = الطول ÷ المسافة، وتقريب لتحت.">Yes. The first plant sits half a spacing from the edge and the last one half a spacing from the other edge, which is what a person planting by hand actually does. That is why the count along a side is the length divided by the spacing, rounded down.</span></p>
+    <p><b data-en="What if my bed is not a rectangle?" data-ar="لو الحوض مش مستطيل؟">What if my bed is not a rectangle?</b><br>
+      <span data-en="Split it into rectangles and add the counts, or use the shorter side of an odd shape so you do not over-plant. The tool counts what you give it, so give it the shape you will actually plant." data-ar="قسّمه مستطيلات واجمع الأعداد، أو استخدم الضلع الأقصر في الشكل الغريب عشان ما تزرعش زيادة. الأداة بتعدّ اللي بتديهولها، فادّيها الشكل اللي هتزرعه فعلًا.">Split it into rectangles and add the counts, or use the shorter side of an odd shape so you do not over-plant. The tool counts what you give it, so give it the shape you will actually plant.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), tabsEl=document.getElementById('tabs'), hintEl=document.getElementById('hint');
+  var elLen=document.getElementById('len'), elWid=document.getElementById('wid'), elSp=document.getElementById('sp'), elPat=document.getElementById('pat');
+  var elPlants=document.getElementById('plants'), elGerm=document.getElementById('germ'), elMarg=document.getElementById('marg'), elPer=document.getElementById('per');
+  var elFrost=document.getElementById('frost'), elMat=document.getElementById('mat'), elInd=document.getElementById('ind');
+  var F={len:'f-len',wid:'f-wid',sp:'f-sp',pat:'f-pat',plants:'f-plants',germ:'f-germ',marg:'f-marg',per:'f-per',frost:'f-frost',mat:'f-mat',ind:'f-ind'};
+  var fitNote=document.getElementById('fitNote'), seedNote=document.getElementById('seedNote');
+  var state={tab:'fit'};
+  var autoPlants=null, hintOverride='';
+
+  function L(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function iso(s){ return L()==='ar' ? '\u2066'+s+'\u2069' : s; }
+  function num(x,d){
+    if(!isFinite(x)) return '—';
+    var n = d===0 ? Math.round(x) : Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var s = String(n);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function q(x,d){ return iso(num(x,d===undefined?1:d)); }
+  function fmtDate(d){
+    if(!d || isNaN(d.getTime())) return '—';
+    if(L()==='ar'){
+      try{ return iso(d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})); }catch(e){}
+    }
+    return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function parseDate(v){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+    if(!m) return null;
+    return new Date(+m[1], +m[2]-1, +m[3]);
+  }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+  function today(){ var t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+
+  var T={
+    en:{
+      tabFit:'Fit the bed', tabSeed:'Seeds to sow', tabWhen:'Sowing dates',
+      badgeFit:'Fit', badgeSeed:'Seeds', badgeWhen:'Dates',
+      hintFit:'Spacing is the distance from one plant to the next inside a row. Use the packet, or a little less in a well-fed raised bed.',
+      hintSeed:'Germination is what the packet says, or what you actually got last year. The margin covers slugs, damping off and thinning.',
+      hintWhen:'Last frost is the date after which you plant out. Set weeks indoors to 0 for crops sown straight into the bed.',
+      vFitOne:'That bed holds {n} plant',
+      vFitMany:'That bed holds {n} plants',
+      subFit:'In {rows} rows of about {per} at {sp} apart. That is {d} plants per square metre, and {area} of bed for each one.',
+      subFitOne:'One row, one plant, with {area} to itself.',
+      patGrid:'square grid', patStag:'staggered pattern',
+      kPlants:'Plants', kRows:'Rows', kPerRow:'Plants per row', kDensity:'Plants per m²',
+      kArea:'Bed per plant',
+      kPattern:'Pattern used',
+      cmpGrid:'The square grid fits {n}', cmpStag:'The staggered pattern fits {n}',
+      cmpWin:' — {d} more, {p} more.',
+      cmpLose:' — {d} fewer, {p} fewer.',
+      cmpTie:' — the same as the other layout.',
+      cmpWhy:'The staggered rows stand {rs} apart instead of {sp}, so this bed takes {r1} rows instead of {r2}, but every offset row holds one plant fewer at the end.',
+      badFit:'Enter a bed at least 0.2 m on each side and a spacing of at least 5 cm.',
+      badSp:'A spacing of {sp} is wider than the bed, so this is a single row at best.',
+      vSeed:'Sow {n} seeds', vSeedOne:'Sow 1 seed',
+      subSeed:'To end up with {plants} plants at {g} germination and a {m} margin. That is {viable} seedlings expected, about {spare} more than you need.',
+      subSeedNoSpare:'To end up with {plants} plants at {g} germination and a {m} margin. That is {viable} seedlings expected, which is what you need.',
+      subSeedShort:'To end up with {plants} plants at {g} germination and a {m} margin. That is {viable} seedlings expected, {short} short of your plants.',
+      kSeeds:'Seeds to sow', kPackets:'Seed packets', kExpect:'Seedlings expected', kSpare:'Spare seedlings',
+      kPlain:'Seeds without a margin',
+      seedNote2:'Sow {plain} seeds with no margin and you expect {pv} seedlings, {gap} short of {plants}. The margin is what closes that gap.',
+      seedNote2Ok:'Sow {plain} seeds with no margin and you expect {pv} seedlings, just enough for {plants}. The margin buys room for what the garden takes.',
+      badSeed:'Enter plants above zero and a germination rate between 1 and 100.',
+      vWhen:'Sow indoors {d}, plant out {p}',
+      vWhenNoIndoor:'Sow outside {p}',
+      vWhenSub:'First harvest around {h}, about {n} days after the seedlings go in the ground.',
+      vWhenSubIndoor:'First harvest around {h}, about {n} days after the seedlings go in the ground and {tot} days after you sow indoors.',
+      dIndoor:'Sow indoors', dOut:'Plant out', dHarvest:'First harvest', dSown:'Direct sown',
+      sFromToday:'{n} days from today', sToday:'today', sPast:'{n} days ago', sIn:'{n} weeks away',
+      kTotal:'Sowing to harvest',
+      badWhen:'Pick a last frost date and a days-to-maturity figure of at least 20.',
+      note:'Dates are plain calendar arithmetic. Days to maturity counts from planting out, not from sowing.'
+    },
+    ar:{
+      tabFit:'ظبط الحوض', tabSeed:'البذور', tabWhen:'مواعيد الزرع',
+      badgeFit:'المساحة', badgeSeed:'البذور', badgeWhen:'المواعيد',
+      hintFit:'المسافة هي البُعد من نبتة للنبتة اللي جنبها في نفس الصف. خدها من الكيس، أو أقل شوية في حوض مسمّد كويس.',
+      hintSeed:'نسبة الإنبات هي المكتوبة على الكيس، أو اللي طلعلك فعلًا السنة اللي فاتت. الهامش بيغطي الحلزون والعفن والخِف.',
+      hintWhen:'آخر صقيع هو التاريخ اللي بعده بتنقل الأرض. خلي أسابيع المشتل صفر لو المحصول بيتزرع في الأرض على طول.',
+      vFitOne:'الحوض ده بياخد {n} نبتة',
+      vFitMany:'الحوض ده بياخد {n} نبتة',
+      subFit:'في {rows} صف، كل صف حوالي {per} نبتة على مسافة {sp}. ده {d} نبتة في المتر المربع، و{area} من الحوض لكل نبتة.',
+      subFitOne:'صف واحد ونبتة واحدة، ومعاها {area} لوحدها.',
+      patGrid:'شبكة مربعة', patStag:'صفوف متبادلة',
+      kPlants:'النباتات', kRows:'الصفوف', kPerRow:'نباتات في الصف', kDensity:'نبتة في المتر المربع',
+      kArea:'الحوض لكل نبتة',
+      kPattern:'طريقة الزرع',
+      cmpGrid:'الشبكة المربعة بتاخد {n}', cmpStag:'الصفوف المتبادلة بتاخد {n}',
+      cmpWin:' — أكتر بـ{d} نبتة، يعني {p} زيادة.',
+      cmpLose:' — أقل بـ{d} نبتة، يعني {p} أقل.',
+      cmpTie:' — نفس عدد التانية.',
+      cmpWhy:'الصفوف المتبادلة بتبقى بعيد عن بعضها {rs} بدل {sp}، فالحوض بياخد {r1} صف بدل {r2}، بس كل صف مزحزح بيخسر نبتة في آخر الصف.',
+      badFit:'اكتب حوض أقل حاجة 0.2 متر في كل ناحية، ومسافة 5 سم على الأقل.',
+      badSp:'المسافة {sp} أوسع من الحوض، فده صف واحد على أحسن تقدير.',
+      vSeed:'ازرع {n} بذرة', vSeedOne:'ازرع بذرة واحدة',
+      subSeed:'عشان توصل لـ{plants} نبتة بنسبة إنبات {g} وهامش {m}. المتوقع {viable} شتلة، يعني حوالي {spare} زيادة عن اللي محتاجه.',
+      subSeedNoSpare:'عشان توصل لـ{plants} نبتة بنسبة إنبات {g} وهامش {m}. المتوقع {viable} شتلة، وده اللي محتاجه بالظبط.',
+      subSeedShort:'عشان توصل لـ{plants} نبتة بنسبة إنبات {g} وهامش {m}. المتوقع {viable} شتلة، يعني ناقص {short} عن اللي عايزه.',
+      kSeeds:'البذور اللي تزرعها', kPackets:'أكياس البذور', kExpect:'الشتلات المتوقعة', kSpare:'شتلات زيادة',
+      kPlain:'بذور من غير هامش',
+      seedNote2:'لو زرعت {plain} بذرة من غير هامش، المتوقع {pv} شتلة، ناقص {gap} عن {plants}. الهامش هو اللي بيسدّ الفرق ده.',
+      seedNote2Ok:'لو زرعت {plain} بذرة من غير هامش، المتوقع {pv} شتلة، يكفوا {plants} بالعافية. الهامش بيديك مساحة للي الجنينة بياخده.',
+      badSeed:'اكتب عدد نباتات أكبر من صفر ونسبة إنبات بين 1 و100.',
+      vWhen:'ازرع في المشتل {d}، وانقل الأرض {p}',
+      vWhenNoIndoor:'ازرع في الأرض {p}',
+      vWhenSub:'أول حصاد حوالي {h}، يعني {n} يوم بعد ما الشتلات تدخل الأرض.',
+      vWhenSubIndoor:'أول حصاد حوالي {h}، يعني {n} يوم بعد ما الشتلات تدخل الأرض و{tot} يوم بعد الزرع في المشتل.',
+      dIndoor:'زرع في المشتل', dOut:'نقل للأرض', dHarvest:'أول حصاد', dSown:'زرع مباشر',
+      sFromToday:'بعد {n} يوم من النهاردة', sToday:'النهاردة', sPast:'من {n} يوم', sIn:'بعد {n} أسبوع',
+      kTotal:'من الزرع للحصاد',
+      badWhen:'اختار تاريخ آخر صقيع وعدد أيام نضج 20 على الأقل.',
+      note:'التواريخ حساب تقويم عادي. أيام النضج بتتحسب من النقل للأرض، مش من الزرع.'
+    }
+  };
+
+  function t(k,v){
+    var s=(T[L()]&&T[L()][k])||T.en[k]||k;
+    if(v) for(var key in v){ s=s.split('{'+key+'}').join(v[key]); }
+    return s;
+  }
+  function fmtSp(cm){ return L()==='ar' ? q(cm,0)+' سم' : q(cm,0)+' cm'; }
+  function fmtM2(m){ return L()==='ar' ? q(m,2)+' م²' : q(m,2)+' m²'; }
+  function pct(x){ return L()==='ar' ? q(x,0)+'٪' : q(x,0)+'%'; }
+
+  function readFit(){
+    var len=parseFloat(elLen.value), wid=parseFloat(elWid.value), sp=parseFloat(elSp.value)/100;
+    if(!(len>=0.2)||!(wid>=0.2)||!(sp>=0.05)) return null;
+    var rowsG=Math.floor(wid/sp), colsG=Math.floor(len/sp);
+    var rs=sp*Math.sqrt(3)/2;
+    var rowsS = wid>=sp ? Math.floor((wid-sp)/rs)+1 : 0;
+    var totS=0;
+    for(var i=0;i<rowsS;i++){
+      totS += (i%2===0) ? Math.floor(len/sp) : Math.max(0,Math.floor(len/sp-0.5));
+    }
+    return {len:len,wid:wid,sp:sp,rowsG:rowsG,colsG:colsG,g:rowsG*colsG,rowsS:rowsS,s:totS,rs:rs};
+  }
+
+  function renderFit(){
+    hintOverride='';
+    var f=readFit();
+    if(!f){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badFit')+'</h3></div></div>'; fitNote.textContent=''; return; }
+    if(f.sp>f.len || f.sp>f.wid) hintOverride=t('badSp',{sp:fmtSp(f.sp*100)});
+    var mode=elPat.value;
+    var useStag = mode==='stag' ? true : mode==='grid' ? false : (f.s>f.g);
+    var n = useStag ? f.s : f.g;
+    var rows = useStag ? f.rowsS : f.rowsG;
+    var perRow = rows? Math.round(n/rows) : 0;
+    var area=f.len*f.wid;
+    var dens = area>0 ? n/area : 0;
+    var perPlant = n>0 ? (area/n) : 0;
+
+    var v = n===1 ? t('vFitOne',{n:q(n,0)}) : t('vFitMany',{n:q(n,0)});
+    var sub;
+    if(rows<=1 && n<=1){
+      sub=t('subFitOne',{area:fmtM2(perPlant)});
+    } else {
+      sub=t('subFit',{rows:q(rows,0),per:q(perRow,0),sp:fmtSp(f.sp*100),pat:t(useStag?'patStag':'patGrid'),d:q(dens,1),area:fmtM2(perPlant)});
+    }
+    var kp = [
+      [t('kPlants'), q(n,0)],
+      [t('kRows'), q(rows,0)],
+      [t('kPerRow'), q(perRow,0)],
+      [t('kDensity'), q(dens,1)],
+      [t('kArea'), fmtM2(perPlant)],
+      [t('kPattern'), t(useStag?'patStag':'patGrid')]
+    ];
+    out.innerHTML = '<div class="verdict v-ok"><span class="badge">'+t('badgeFit')+'</span><div><h3>'+v+'</h3><p>'+sub+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+
+    var other = useStag ? f.g : f.s;
+    var diff = n-other;
+    var pctDiff = other>0 ? Math.abs(diff/other*100) : 0;
+    var cmp = (useStag? t('cmpGrid',{n:q(other,0)}) : t('cmpStag',{n:q(other,0)}));
+    if(diff>0) cmp += t('cmpWin',{d:q(diff,0),p:pct(pctDiff)});
+    else if(diff<0) cmp += t('cmpLose',{d:q(-diff,0),p:pct(pctDiff)});
+    else cmp += t('cmpTie');
+    cmp += ' ' + t('cmpWhy',{rs:fmtSp(f.rs*100),sp:fmtSp(f.sp*100),r1:q(f.rowsS,0),r2:q(f.rowsG,0)});
+    fitNote.innerHTML = '<b>'+(L()==='ar'?'الطريقة التانية: ':'If you plant it the other way: ')+'</b>'+cmp;
+    autoPlants = n;
+  }
+
+  function renderSeed(){
+    var plants=parseFloat(elPlants.value), germ=parseFloat(elGerm.value), marg=parseFloat(elMarg.value), per=parseFloat(elPer.value);
+    if(!(plants>0)||!(germ>0)||germ>100){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badSeed')+'</h3></div></div>'; seedNote.textContent=''; return; }
+    if(!(marg>=0)) marg=0;
+    if(!(per>0)) per=50;
+    var seeds=Math.ceil(plants*(1+marg/100)/(germ/100));
+    var packets=Math.ceil(seeds/per);
+    var viable=seeds*germ/100;
+    var spare=viable-plants;
+    var plain=Math.ceil(plants/(germ/100));
+    var pv=plain*germ/100;
+    var v = seeds===1 ? t('vSeedOne') : t('vSeed',{n:q(seeds,0)});
+    var sub = spare>=0.5 ? t('subSeed',{plants:q(plants,0),g:pct(germ),m:pct(marg),viable:q(viable,1),spare:q(spare,0)})
+                          : (spare<=-0.5 ? t('subSeedShort',{plants:q(plants,0),g:pct(germ),m:pct(marg),viable:q(viable,1),short:q(-spare,0)})
+                                         : t('subSeedNoSpare',{plants:q(plants,0),g:pct(germ),m:pct(marg),viable:q(viable,1)}));
+    var kp=[
+      [t('kSeeds'), q(seeds,0)],
+      [t('kPackets'), q(packets,0)],
+      [t('kExpect'), q(viable,1)],
+      [t('kSpare'), (spare>=0? q(spare,0) : '−'+q(-spare,0))],
+      [t('kPlain'), q(plain,0)]
+    ];
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeSeed')+'</span><div><h3>'+v+'</h3><p>'+sub+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+    var gap=plants-pv;
+    seedNote.innerHTML=
+      (gap>0.5 ? t('seedNote2',{plain:q(plain,0),pv:q(pv,1),gap:q(gap,1),plants:q(plants,0)})
+               : t('seedNote2Ok',{plain:q(plain,0),pv:q(pv,1),plants:q(plants,0)}));
+  }
+
+  function renderWhen(){
+    var frost=parseDate(elFrost.value), mat=parseFloat(elMat.value), ind=parseFloat(elInd.value);
+    if(!frost||!(mat>=20)){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badWhen')+'</h3></div></div>'; return; }
+    if(!(ind>=0)) ind=0;
+    var outDate=frost;
+    var indoor = ind>0 ? addDays(frost, -Math.round(ind*7)) : null;
+    var harvest = addDays(outDate, Math.round(mat));
+    var now=today();
+    function rel(d){
+      var n=daysBetween(now,d);
+      if(n===0) return t('sToday');
+      if(n>0) return n>=14 ? t('sIn',{n:q(Math.round(n/7),0)}) : t('sFromToday',{n:q(n,0)});
+      return t('sPast',{n:q(-n,0)});
+    }
+    var v = indoor ? t('vWhen',{d:fmtDate(indoor),p:fmtDate(outDate)}) : t('vWhenNoIndoor',{p:fmtDate(outDate)});
+    var total = indoor ? daysBetween(indoor,harvest) : daysBetween(outDate,harvest);
+    var sub = indoor ? t('vWhenSubIndoor',{h:fmtDate(harvest),n:q(mat,0),tot:q(total,0)})
+                     : t('vWhenSub',{h:fmtDate(harvest),n:q(mat,0)});
+    var cards='';
+    if(indoor) cards+='<div class="date"><span>'+t('dIndoor')+'</span><strong>'+fmtDate(indoor)+'</strong><small>'+rel(indoor)+'</small></div>';
+    cards+='<div class="date"><span>'+(indoor?t('dOut'):t('dSown'))+'</span><strong>'+fmtDate(outDate)+'</strong><small>'+rel(outDate)+'</small></div>';
+    cards+='<div class="date"><span>'+t('dHarvest')+'</span><strong>'+fmtDate(harvest)+'</strong><small>'+rel(harvest)+'</small></div>';
+    cards+='<div class="date"><span>'+t('kTotal')+'</span><strong>'+q(total,0)+(L()==='ar'?' يوم':' days')+'</strong><small>'+(indoor?q(Math.round(ind*7),0)+(L()==='ar'?' يوم في المشتل':' days indoors'):'')+'</small></div>';
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeWhen')+'</span><div><h3>'+v+'</h3><p>'+sub+'</p></div></div>'+
+      '<div class="dates">'+cards+'</div><p class="note">'+t('note')+'</p>';
+  }
+
+  function showFields(){
+    var map={fit:['len','wid','sp','pat'], seed:['plants','germ','marg','per'], when:['frost','mat','ind']};
+    for(var k in F){
+      var el=document.getElementById(F[k]);
+      if(map[state.tab].indexOf(k)>=0) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
+    }
+  }
+
+  function renderTabs(){
+    var tabs=[['fit','tabFit'],['seed','tabSeed'],['when','tabWhen']];
+    tabsEl.innerHTML=tabs.map(function(x){
+      return '<button type="button" data-tab="'+x[0]+'" aria-pressed="'+(state.tab===x[0])+'">'+t(x[1])+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){ setTab(b.getAttribute('data-tab')); });
+    });
+  }
+
+  function setTab(tab){
+    state.tab=tab;
+    if(tab==='seed' && autoPlants!==null && elPlants.getAttribute('data-auto')==='1') elPlants.value=autoPlants;
+    if(tab!=='seed') elPlants.setAttribute('data-auto','1');
+    showFields(); renderTabs(); render();
+  }
+
+  function render(){
+    hintOverride='';
+    if(state.tab==='fit'){ renderFit(); hintEl.textContent = hintOverride || t('hintFit'); }
+    else if(state.tab==='seed'){ renderSeed(); hintEl.textContent=t('hintSeed'); }
+    else { renderWhen(); hintEl.textContent=t('hintWhen'); }
+  }
+
+  ['len','wid','sp','pat','plants','germ','marg','per','frost','mat','ind'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ renderTabs(); render(); });
+
+  var qp=new URLSearchParams(location.search).get('tab');
+  if(qp==='seed'||qp==='when'||qp==='fit') state.tab=qp;
+  renderTabs();
+  renderFit();
+  elPlants.value = autoPlants!==null?autoPlants:45;
+  elPlants.setAttribute('data-auto','1');
+  showFields();
+  render();
+})();
+</script>
+</body>
+</html>
