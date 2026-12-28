@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar for your roof · panels, output and payback</title>
+<meta name="title-en" data-title-en="Solar for your roof · panels, output and payback" data-title-ar="طاقة شمسية على سطحك · الألواح والإنتاج ومدة الاسترداد">
+<meta name="description" content="Free solar sizing calculator: how many panels cover your daily consumption, what the array produces per day, month and year, the roof area it takes, and how many years it needs to pay for itself.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/solar-sizing/">
+<meta property="og:title" content="Solar for your roof">
+<meta property="og:description" content="Panels for your daily use, the output per year, the roof area, and the payback.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/solar-sizing/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Solar for your roof","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Solar panel count for a daily consumption, the yearly output, the roof area and the payback in years.","url":"https://ehabgmagency-del.github.io/projects/solar-sizing/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many solar panels do I need for my house?","acceptedAnswer":{"@type":"Answer","text":"Take your daily consumption in kWh, divide by what one panel makes in a day, and round up. A 550 watt panel in a place with 5.5 sun hours and 80 percent system efficiency makes about 2.4 kWh a day, so 10 kWh a day needs five panels."}},
+{"@type":"Question","name":"How long does a solar system take to pay for itself?","acceptedAnswer":{"@type":"Answer","text":"Divide the installed cost by the yearly saving on the bill. A 2.75 kWp system costing 37,500 against a bill of 2.5 per kWh saves about 11,000 a year, so it pays back in a little over three years, and a panel keeps producing for twenty five."}},
+{"@type":"Question","name":"Why is system efficiency not 100 percent?","acceptedAnswer":{"@type":"Answer","text":"Because heat, dust, wiring, the inverter and the angle of the roof all take a share. A well installed system in a hot country keeps about 75 to 85 percent of the panel's rated output, and dust alone can take 10 percent if nobody washes the panels."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many panels your roof needs, and when they pay for themselves" data-ar="سطحك محتاج كام لوح، وأمتى بيرجّعوا فلوسهم">How many panels your roof needs, and when they pay for themselves</h1>
+  <p class="sub" data-en="Your daily consumption is the only number you really need. From it: the panels that cover it, what they actually produce in a year once heat and dust are counted, the roof area they take, and the years before the bill savings catch up with the cost." data-ar="استهلاكك اليومي هو الرقم الوحيد اللي محتاجه فعلاً. ومنه: الألواح اللي تغطيه، وإنتاجهم الحقيقي في السنة بعد الحرارة والتراب، ومساحة السطح اللي بياخدوها، والسنين اللي الفاتورة توصل فيها لتكلفتهم.">Your daily consumption is the only number you really need. From it: the panels that cover it, what they actually produce in a year once heat and dust are counted, the roof area they take, and the years before the bill savings catch up with the cost.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="daily" data-en="Daily use (kWh)" data-ar="الاستهلاك اليومي (ك.و.س)">Daily use (kWh)</label><input type="number" id="daily" value="10" min="0.5" max="200" step="0.5"></div>
+      <div class="field"><label for="panel" data-en="Panel rating (W)" data-ar="قدرة اللوح (وات)">Panel rating (W)</label><input type="number" id="panel" value="550" min="100" max="800" step="10"></div>
+      <div class="field"><label for="sun" data-en="Sun hours a day" data-ar="ساعات الشمس في اليوم">Sun hours a day</label><input type="number" id="sun" value="5.5" min="2" max="8" step="0.1"></div>
+      <div class="field"><label for="eff" data-en="System efficiency (%)" data-ar="كفاءة النظام (%)">System efficiency (%)</label><input type="number" id="eff" value="80" min="40" max="100" step="1"></div>
+      <div class="field"><label for="price" data-en="Price per panel" data-ar="سعر اللوح">Price per panel</label><input type="number" id="price" value="4500" min="100" max="100000" step="100"></div>
+      <div class="field"><label for="extra" data-en="Inverter and mounting" data-ar="الإنفرتر والحوامل">Inverter and mounting</label><input type="number" id="extra" value="15000" min="0" max="500000" step="500"></div>
+      <div class="field"><label for="tariff" data-en="Your tariff (per kWh)" data-ar="سعر الكيلوواط ساعة">Your tariff (per kWh)</label><input type="number" id="tariff" value="2.5" min="0.1" max="50" step="0.1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="size" aria-pressed="true" data-en="How many panels" data-ar="كام لوح">How many panels</button>
+      <button data-tab="out" aria-pressed="false" data-en="What they produce" data-ar="بينتجوا قد إيه">What they produce</button>
+      <button data-tab="pay" aria-pressed="false" data-en="Payback" data-ar="الاسترداد">Payback</button>
+    </div>
+
+    <div id="pane-size">
+      <p class="hint" data-en="One panel makes its rating times the sun hours times the system efficiency, every day. Divide your daily use by that and round up: a roof has no half panels." data-ar="اللوح بيعمل قدرته × ساعات الشمس × كفاءة النظام، كل يوم. اقسم استهلاكك اليومي على كده وقرّب لفوق: السطح مفيهوش نص لوح.">One panel makes its rating times the sun hours times the system efficiency, every day. Divide your daily use by that and round up: a roof has no half panels.</p>
+      <div class="out" id="out-size"></div>
+      <p class="note" id="note-size"></p>
+      <div class="tbl-wrap" id="wrap-size"></div>
+    </div>
+
+    <div id="pane-out" hidden>
+      <p class="hint" data-en="Output follows the sun, so a day in June and a day in December are not the same day. The yearly figure is the one that matters for the bill." data-ar="الإنتاج بيتبع الشمس، فنهار يونيو مش نهار ديسمبر. رقم السنة هو اللي يفرق في الفاتورة.">Output follows the sun, so a day in June and a day in December are not the same day. The yearly figure is the one that matters for the bill.</p>
+      <div class="out" id="out-out"></div>
+      <p class="note" id="note-out"></p>
+      <div class="tbl-wrap" id="wrap-out"></div>
+    </div>
+
+    <div id="pane-pay" hidden>
+      <p class="hint" data-en="The payback is the installed cost divided by a year of savings. Everything after that year is free electricity, which is why the number to argue about is the price per panel, not the payback itself." data-ar="الاسترداد = التكلفة الكاملة ÷ توفير سنة. أي سنة بعد كده كهربا ببلاش، وعشان كده الرقم اللي تتكلم فيه هو سعر اللوح مش مدة الاسترداد نفسها.">The payback is the installed cost divided by a year of savings. Everything after that year is free electricity, which is why the number to argue about is the price per panel, not the payback itself.</p>
+      <div class="out" id="out-pay"></div>
+      <p class="note" id="note-pay"></p>
+      <div class="tbl-wrap" id="wrap-pay"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A panel is rated in a laboratory at 25 °C with a thousand watts of sun per square metre, which is a condition that almost never happens on a roof. Real sun hours are lower, the panel gets hot and loses about 0.4 percent of its output for every degree above 25, dust settles on the glass, and the inverter loses a few percent turning direct current into mains. That is why the honest multiplier is 75 to 85 percent, and why the sun hours figure is the one worth checking: in Egypt it is around 5.5 to 6.5, in northern Europe 2.5 to 3.5." data-ar="اللوح بيتقاس في معمل على 25 °م وألف وات شمس على المتر المربع، وده حال مش بيتحقق على سطح. ساعات الشمس الحقيقية أقل، واللوح بيسخن وبيخسر حوالي 0.4% من إنتاجه لكل درجة فوق 25، والتراب بيقعد على الزجاج، والإنفرتر بيخسر كام في المية وهو بيحوّل التيار المستمر لمتردد. وعشان كده المعامل الصادق 75 لـ85%، ورقم ساعات الشمس هو اللي يستاهل تتأكد منه: في مصر حوالي 5.5 لـ6.5، وشمال أوروبا 2.5 لـ3.5.">A panel is rated in a laboratory at 25 °C with a thousand watts of sun per square metre, which is a condition that almost never happens on a roof. Real sun hours are lower, the panel gets hot and loses about 0.4 percent of its output for every degree above 25, dust settles on the glass, and the inverter loses a few percent turning direct current into mains. That is why the honest multiplier is 75 to 85 percent, and why the sun hours figure is the one worth checking: in Egypt it is around 5.5 to 6.5, in northern Europe 2.5 to 3.5.</p>
+    <p data-en="Sizing to your daily consumption assumes the panels work while you use the power, which is true for a fridge, a pump or an air conditioner running in daylight and not true for a household that comes home at eight. Without a battery, the surplus goes to the grid or nowhere; with one, add its cost and its losses, and the payback stretches. This calculator sizes the array, not the storage." data-ar="تقدير الحجم على استهلاكك اليومي بيفترض إن الألواح شغالة وقت ما بتستخدم الكهربا، وده صح لتلاجة أو طلمبة أو تكييف شغال في النهار ومش صح لبيت بيرجع البيت تمانية بالليل. من غير بطارية، الزيادة بتروح للشبكة أو على الأرض؛ وببطارية، زوّد تمنها وفقدها، ومدة الاسترداد تطول. الحاسبة دي بتحسب الألواح مش التخزين.">Sizing to your daily consumption assumes the panels work while you use the power, which is true for a fridge, a pump or an air conditioner running in daylight and not true for a household that comes home at eight. Without a battery, the surplus goes to the grid or nowhere; with one, add its cost and its losses, and the payback stretches. This calculator sizes the array, not the storage.</p>
+    <p data-en="Panels degrade slowly, about half a percent a year, so a twenty five year old array still makes around 88 percent of what it did on the first day. That is why the payback year matters more than the total saved: three years of payback means twenty two years of near free power, and ten years of payback means the panels are still working when the inverter has been replaced once." data-ar="الألواح بتضعف ببطء، حوالي نص في المية في السنة، فمجموعة عندها 25 سنة لسه بتنتج حوالي 88% من أول يوم. وعشان كده سنة الاسترداد أهم من إجمالي التوفير: استرداد في تلات سنين يعني 22 سنة كهربا شبه ببلاش، واسترداد في عشر سنين يعني الألواح لسه شغالة والإنفرتر اتغير مرة.">Panels degrade slowly, about half a percent a year, so a twenty five year old array still makes around 88 percent of what it did on the first day. That is why the payback year matters more than the total saved: three years of payback means twenty two years of near free power, and ten years of payback means the panels are still working when the inverter has been replaced once.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
