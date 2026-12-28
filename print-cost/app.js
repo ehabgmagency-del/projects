@@ -95,7 +95,6 @@
       T('Paper '+money(t.paper)+', ink '+money(t.ink)+', labour '+money(t.labour)+'.','ورق '+money(t.paper)+'، حبر '+money(t.ink)+'، مصنعية '+money(t.labour)+'.'))+
       kpis([
         [T('Total cost','إجمالي التكلفة'), money(t.total)],
-        [T('Per copy','للنسخة'), money(perCopy,2)],
         [T('Paper','الورق'), money(t.paper), q(pct(t.paper),0)+'%'],
         [T('Ink','الحبر'), money(t.ink), q(pct(t.ink),0)+'%'],
         [T('Labour','المصنعية'), money(t.labour), q(pct(t.labour),0)+'%']
