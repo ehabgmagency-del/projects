@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kid growth planner · adult height, sleep hours and the years ahead</title>
+<meta name="title-en" data-title-en="Kid growth planner · adult height, sleep hours and the years ahead" data-title-ar="حاسبة نمو الطفل · الطول المتوقع والنوم والسنين الجاية">
+<meta name="description" content="Free child growth calculator: predicted adult height from the parents' heights and from the growth still left, the sleep hours a child needs at their age with a bedtime worked back from the morning, and a year by year height projection.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/kid-growth/">
+<meta property="og:title" content="Kid growth planner">
+<meta property="og:description" content="Predicted adult height, the sleep hours a child needs, and the height to expect each year until growth stops.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/kid-growth/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Kid growth planner","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Predicted adult height from the parents' heights and from the growth left, the sleep hours a child needs at their age with a bedtime from the morning, and a year by year height projection.","url":"https://ehabgmagency-del.github.io/projects/kid-growth/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is a child's adult height predicted?","acceptedAnswer":{"@type":"Answer","text":"The common rule takes the parents' heights, adds 13 cm for a boy or subtracts 13 cm for a girl, and halves the total. That is the mid-parental height, and the usual range around it is 8.5 cm either way. A second estimate adds the average growth a child still has left at their age to the height they are now. When the two agree, the number is a fair guess; when they differ, the difference is what to mention to a doctor."}},
+{"@type":"Question","name":"How much sleep does a child need?","acceptedAnswer":{"@type":"Answer","text":"Guidelines give ranges: 12 to 16 hours under one year, 11 to 14 from one to two, 10 to 13 from three to five, 9 to 12 from six to twelve, and 8 to 10 for teenagers. The bedtime here works back from the wake-up time and takes naps off the total."}},
+{"@type":"Question","name":"Does this replace a growth chart?","acceptedAnswer":{"@type":"Answer","text":"No. A growth chart plots the child's own measurements over time against children of the same age, which is far more useful than one number. This tool uses population averages, so it is a rough estimate and not a medical assessment."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How tall will they be, and how much sleep do they need?" data-ar="هيوصل لطول كام، وعايز ينام كام ساعة؟">How tall will they be, and how much sleep do they need?</h1>
+  <p class="sub" data-en="Two things parents ask and nobody answers with a number. The parents' heights give one estimate of adult height, the growth still left at the child's age gives a second, and the two are compared here. The sleep tab works a bedtime back from the morning, and the last tab shows the height to expect each year until growth stops." data-ar="حاجتين كل أب وأم بيسألوهم، ومحدش بيرد برقم. طول الأب والأم بيدّي تقدير للطول النهائي، والنمو اللي فاضل عند سن الطفل بيدّي تقدير تاني، وهنا بنقارن الاتنين. تاب النوم بيحسب ميعاد النوم من ميعاد الصحيان، والتاب الأخير بيوريك الطول المتوقع كل سنة لحد ما النمو يقف.">Two things parents ask and nobody answers with a number. The parents' heights give one estimate of adult height, the growth still left at the child's age gives a second, and the two are compared here. The sleep tab works a bedtime back from the morning, and the last tab shows the height to expect each year until growth stops.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="field"><label for="sex" data-en="Boy or girl" data-ar="ولد ولا بنت">Boy or girl</label>
+        <select id="sex"><option value="boy" selected data-en="Boy" data-ar="ولد">Boy</option><option value="girl" data-en="Girl" data-ar="بنت">Girl</option></select></div>
+      <div class="field"><label for="age" data-en="Age now (years)" data-ar="السن دلوقتي (سنة)">Age now (years)</label><input type="number" id="age" value="8" min="0" max="18" step="0.5"></div>
+      <div class="field"><label for="ht" data-en="Height now (cm)" data-ar="الطول دلوقتي (سم)">Height now (cm)</label><input type="number" id="ht" value="128" min="40" max="200" step="0.5"></div>
+      <div class="field"><label for="dad" data-en="Father's height (cm)" data-ar="طول الأب (سم)">Father's height (cm)</label><input type="number" id="dad" value="178" min="120" max="230" step="1"></div>
+      <div class="field"><label for="mom" data-en="Mother's height (cm)" data-ar="طول الأم (سم)">Mother's height (cm)</label><input type="number" id="mom" value="165" min="120" max="230" step="1"></div>
+      <div class="field"><label for="wake" data-en="Wake-up time" data-ar="ميعاد الصحيان">Wake-up time</label><input type="time" id="wake" value="07:00"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="height" aria-pressed="true" data-en="Adult height" data-ar="الطول المتوقع">Adult height</button>
+      <button data-tab="sleep" aria-pressed="false" data-en="Sleep and bedtime" data-ar="النوم وميعاده">Sleep and bedtime</button>
+      <button data-tab="years" aria-pressed="false" data-en="Year by year" data-ar="سنة بسنة">Year by year</button>
+    </div>
+
+    <div id="pane-height">
+      <p class="hint" data-en="The parents' heights predict a target; the growth still left at this age predicts the same thing a different way. Two methods that land close together are worth more than one." data-ar="طول الأب والأم بيدّي هدف، والنمو اللي فاضل عند السن دي بيدّي نفس الحاجة بطريقة تانية. تقديرين قريبين من بعض أقوى من تقدير واحد.">The parents' heights predict a target; the growth still left at this age predicts the same thing a different way. Two methods that land close together are worth more than one.</p>
+      <div class="out" id="out-height"></div>
+      <p class="note" id="heightNote"></p>
+      <div class="tbl-wrap" id="heightWrap"></div>
+    </div>
+
+    <div id="pane-sleep" hidden>
+      <div class="grid g3">
+        <div class="field"><label for="nap" data-en="Daytime naps (minutes)" data-ar="نوم النهار (دقايق)">Daytime naps (minutes)</label><input type="number" id="nap" value="0" min="0" max="300" step="15"></div>
+      </div>
+      <p class="hint" data-en="Sleep needs come as a range, not a number, and naps count towards the total. The bedtime below is the wake-up time minus the hours, minus the naps." data-ar="احتياج النوم بييجي كمدى مش رقم واحد، ونوم النهار بيتحسب من الإجمالي. ميعاد النوم تحت هو ميعاد الصحيان ناقص الساعات، ناقص نوم النهار.">Sleep needs come as a range, not a number, and naps count towards the total. The bedtime below is the wake-up time minus the hours, minus the naps.</p>
+      <div class="out" id="out-sleep"></div>
+      <p class="note" id="sleepNote"></p>
+      <div class="tbl-wrap" id="sleepWrap"></div>
+    </div>
+
+    <div id="pane-years" hidden>
+      <p class="hint" data-en="Average growth for each year of age, added to the height you entered. The last row is where growth stops: 18 for boys, 16 for girls." data-ar="متوسط النمو لكل سنة من العمر، مضاف على الطول اللي كتبته. آخر سطر هو وقفة النمو: 18 للولد و16 للبنت.">Average growth for each year of age, added to the height you entered. The last row is where growth stops: 18 for boys, 16 for girls.</p>
+      <div class="out" id="out-years"></div>
+      <p class="note" id="yearsNote"></p>
+      <div class="tbl-wrap" id="yearsWrap"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Height is mostly inherited, and the mid-parental rule is the simplest way to use that: add the two parents' heights, shift 13 cm towards the child's sex, and halve. With a 178 cm father and a 165 cm mother that is 178 cm for a boy and 165 cm for a girl. The range around it, 8.5 cm either way, is not decoration: it is roughly two standard deviations, and it says that a child can land well above or below the target and still be perfectly healthy." data-ar="الطول في الأغلب وراثة، وقاعدة منتصف الأبوين أبسط طريقة تستخدمها: اجمع طول الأب والأم، حرّك 13 سم في اتجاه نوع الطفل، واقسم على اتنين. بأب 178 سم وأم 165 سم، الناتج 178 سم للولد و165 للبنت. المدى حواليها، 8.5 سم فوق وتحت، مش زينة: ده تقريبًا انحرافين معياريين، ومعناه إن الطفل ممكن يطلع أعلى أو أقل من الهدف بكتير ويبقى سليم تمامًا.">Height is mostly inherited, and the mid-parental rule is the simplest way to use that: add the two parents' heights, shift 13 cm towards the child's sex, and halve. With a 178 cm father and a 165 cm mother that is 178 cm for a boy and 165 cm for a girl. The range around it, 8.5 cm either way, is not decoration: it is roughly two standard deviations, and it says that a child can land well above or below the target and still be perfectly healthy.</p>
+    <p data-en="The second method uses growth speed instead. A child grows about 25 cm in the first year, 12 in the second, then 6 to 8 a year through childhood, then hits a pubertal spurt of 7 to 9 cm a year before slowing to nothing. Adding the average for every year still ahead gives the height they should reach. An 8 year old boy at 128 cm has 49.3 cm of average growth left, which puts him at 177.3 cm, half a centimetre from what his parents predict." data-ar="الطريقة التانية بتستخدم سرعة النمو. الطفل بيكبر حوالي 25 سم في السنة الأولى، و12 في التانية، وبعدها 6 لـ8 سنويًا في الطفولة، وبعدها نقلة البلوغ 7 لـ9 سم في السنة قبل ما يبطأ لحد ما يقف. جمع المتوسط لكل سنة جاية بيدّي الطول اللي المفروض يوصله. ولد عنده 8 سنين وطوله 128 سم فاضله 49.3 سم نمو متوسط، وده بيوصّله 177.3 سم، نص سنتيمتر بعيد عن تقدير أهله.">The second method uses growth speed instead. A child grows about 25 cm in the first year, 12 in the second, then 6 to 8 a year through childhood, then hits a pubertal spurt of 7 to 9 cm a year before slowing to nothing. Adding the average for every year still ahead gives the height they should reach. An 8 year old boy at 128 cm has 49.3 cm of average growth left, which puts him at 177.3 cm, half a centimetre from what his parents predict.</p>
+    <p data-en="Sleep is the same kind of arithmetic. Guidelines give a band for each age, so the honest answer is a window of bedtimes rather than one clock time: an 8 year old who wakes at 7:00 and naps for nothing needs 9 to 12 hours, so lights out falls between 19:00 and 22:00, and 20:30 sits in the middle. Naps come off the night, and a later morning shifts the whole window by the same amount." data-ar="النوم نفس الحساب. الإرشادات بتدّي مدى لكل سن، فالإجابة الأمينة نافذة مواعيد مش ميعاد واحد: طفل 8 سنين بيصحى 7:00 ومش بينام نهارًا محتاج 9 لـ12 ساعة، يعني النوم بين 19:00 و22:00، و20:30 في النص. نوم النهار بيتخصم من الليل، والصحيان المتأخر بيزحزح النافذة كلها بنفس المقدار.">Sleep is the same kind of arithmetic. Guidelines give a band for each age, so the honest answer is a window of bedtimes rather than one clock time: an 8 year old who wakes at 7:00 and naps for nothing needs 9 to 12 hours, so lights out falls between 19:00 and 22:00, and 20:30 sits in the middle. Naps come off the night, and a later morning shifts the whole window by the same amount.</p>
+    <p data-en="This is arithmetic on population averages, not a growth chart. A chart plots the child's own measurements over time against other children of the same age, and it catches things a single number cannot. If the height is far outside the range here, or growth slows down, that is a question for a paediatrician rather than a calculator." data-ar="ده حساب على متوسطات المجتمع، مش منحنى نمو. المنحنى بيرسم قياسات الطفل نفسه مع الوقت مقابل أطفال في نفس السن، وبيلمّ حاجات الرقم الواحد مش بيلقطها. لو الطول بعيد أوي عن المدى هنا، أو النمو بقى أبطأ، دي حاجة تتسأل لدكتور أطفال مش لآلة حاسبة.">This is arithmetic on population averages, not a growth chart. A chart plots the child's own measurements over time against other children of the same age, and it catches things a single number cannot. If the height is far outside the range here, or growth slows down, that is a question for a paediatrician rather than a calculator.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var L=function(){return document.documentElement.lang==='ar'?'ar':'en';};
+  var T=function(en,ar){return L()==='ar'?ar:en;};
+  var ISOc='\u2066', ISOE='\u2069';
+  function num(v,d){
+    if(!isFinite(v)) return '—';
+    var s=Number(v).toFixed(d==null?0:d);
+    var p=s.split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return p.join('.');
+  }
+  function q(v,d){ var s=num(v,d); return L()==='ar'?ISOc+s+ISOE:s; }
+  function iso(x){ return L()==='ar'?ISOc+x+ISOE:x; }
+  function ageStr(a){ return num(a, (a%1)?1:0); }
+  function cm(v,d){ return iso(num(v,d)+(L()==='ar'?' سم':' cm')); }
+
+  var SEX={boy:{shift:13,stop:18,gains:[25,12,8,7,6,6,5.5,5.5,5.5,5.5,5.5,5.5,7,9,7,3,1,0.3]},
+           girl:{shift:-13,stop:16,gains:[25,12,8,7,6,6,5.5,5.5,5.5,6,7,8,6,3,1.5,0.5]}};
+  var BANDS=[
+    {lo:0,hi:1,min:12,max:16},
+    {lo:1,hi:3,min:11,max:14},
+    {lo:3,hi:6,min:10,max:13},
+    {lo:6,hi:13,min:9,max:12},
+    {lo:13,hi:19,min:8,max:10}
+  ];
+
+  var sexEl=document.getElementById('sex'), ageEl=document.getElementById('age'), htEl=document.getElementById('ht');
+  var dadEl=document.getElementById('dad'), momEl=document.getElementById('mom'), wakeEl=document.getElementById('wake'), napEl=document.getElementById('nap');
+  var outH=document.getElementById('out-height'), noteH=document.getElementById('heightNote'), wrapH=document.getElementById('heightWrap');
+  var outS=document.getElementById('out-sleep'), noteS=document.getElementById('sleepNote'), wrapS=document.getElementById('sleepWrap');
+  var outY=document.getElementById('out-years'), noteY=document.getElementById('yearsNote'), wrapY=document.getElementById('yearsWrap');
+  var state={tab:'height'};
+
+  function kpis(rows){
+    return '<div class="kpis">'+rows.map(function(r){return '<div class="kpi"><span>'+r[0]+'</span><strong>'+r[1]+'</strong>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div>';}).join('')+'</div>';
+  }
+  function verdict(cls,badge,h,p){
+    return '<div class="verdict '+cls+'"><span class="badge">'+badge+'</span><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div>';
+  }
+  function readInputs(){
+    var sex=sexEl.value==='girl'?'girl':'boy';
+    var age=parseFloat(ageEl.value); if(!(age>=0)) age=0;
+    var ht=parseFloat(htEl.value); if(!(ht>0)) ht=128;
+    var dad=parseFloat(dadEl.value); if(!(dad>0)) dad=178;
+    var mom=parseFloat(momEl.value); if(!(mom>0)) mom=165;
+    return {sex:sex,age:Math.min(age,18),ht:ht,dad:dad,mom:mom,cfg:SEX[sex]};
+  }
+  function growthLeft(age,cfg){
+    var a0=Math.floor(age), tot=0;
+    for(var a=a0;a<cfg.stop;a++){
+      var w=(a===a0)?(1-(age-a0)):1;
+      tot+=cfg.gains[a]*w;
+    }
+    return tot;
+  }
+  function band(age){
+    for(var i=0;i<BANDS.length;i++){ if(age>=BANDS[i].lo && age<BANDS[i].hi) return BANDS[i]; }
+    return BANDS[BANDS.length-1];
+  }
+  function hhmm(mins){
+    var m=((Math.round(mins)%1440)+1440)%1440;
+    var h=Math.floor(m/60), mm=m%60;
+    return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;
+  }
+  function clockStr(mins){ return iso(hhmm(mins)); }
+
+  function renderHeight(){
+    var d=readInputs(), cfg=d.cfg;
+    var mid=(d.dad+d.mom+cfg.shift)/2;
+    var lo=mid-8.5, hi=mid+8.5;
+    var left=growthLeft(d.age,cfg);
+    var proj=d.ht+left;
+    var gap=proj-mid;
+    var yearsLeft=Math.max(0,cfg.stop-d.age);
+    var togo=mid-d.ht;
+    var cls = Math.abs(gap)<=3?'v-ok':(Math.abs(gap)<=6?'v-warn':'v-bad');
+    var head=T('Predicted adult height '+num(mid,1)+' cm, give or take 8.5.','الطول المتوقع في الكبر '+q(mid,1)+' سم، بفارق 8.5 سم فوق أو تحت.');
+    var sub=T('The parents point to '+num(mid,1)+' cm; the growth left at '+ageStr(d.age)+' years points to '+num(proj,1)+' cm. The two are '+num(Math.abs(gap),1)+' cm apart.',
+              'الأب والأم بيشاوروا على '+q(mid,1)+' سم؛ والنمو الفاضل عند '+q(ageStr(d.age),0)+' سنة بيشاور على '+q(proj,1)+' سم. الفرق بينهم '+q(Math.abs(gap),1)+' سم.');
+    outH.innerHTML=verdict(cls, T('HEIGHT','الطول'), head, sub)+
+      kpis([
+        [T('From the parents','من الأب والأم'), cm(mid,1)],
+        [T('Likely range','المدى المرجّح'), iso(num(lo,1)+'–'+num(hi,1)+(L()==='ar'?' سم':' cm'))],
+        [T('From growth left','من النمو الفاضل'), cm(proj,1), T('still '+num(left,1)+' cm to go','فاضل '+num(left,1)+' سم')],
+        [T('To grow to target','الفاضل للهدف'), cm(togo,1), T('over '+num(yearsLeft,0)+' years','على '+num(yearsLeft,0)+' سنة')],
+        [T('Growth years left','سنين النمو الفاضلة'), iso(num(yearsLeft,0)+(L()==='ar'?' سنة':' yr')), T('stops at '+num(cfg.stop,0),'بيقف عند '+num(cfg.stop,0))]
+      ]);
+    noteH.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? '('+q(d.dad,0)+' + '+q(d.mom,0)+' '+(cfg.shift>0?'+':'−')+' 13) ÷ 2 = '+q(mid,1)+' سم. والطريقة التانية: '+q(d.ht,1)+' + '+q(left,1)+' = '+q(proj,1)+' سم.'
+        : '('+num(d.dad,0)+' plus '+num(d.mom,0)+' '+(cfg.shift>0?'plus':'minus')+' 13) divided by 2 is '+num(mid,1)+' cm. The other way: '+num(d.ht,1)+' plus '+num(left,1)+' left to grow is '+num(proj,1)+' cm.');
+    wrapH.innerHTML='<table class="tbl"><thead><tr><th>'+T('Method','الطريقة')+'</th><th>'+T('Adult height','الطول النهائي')+'</th><th>'+T('What it uses','بيستخدم إيه')+'</th></tr></thead><tbody>'+
+      '<tr><td>'+T('Mid-parental','منتصف الأبوين')+'</td><td class="n">'+cm(mid,1)+'</td><td>'+T('the two parents\' heights','طول الأب والأم')+'</td></tr>'+
+      '<tr><td>'+T('Growth left','النمو الفاضل')+'</td><td class="n">'+cm(proj,1)+'</td><td>'+T('today\'s height plus average growth to '+num(cfg.stop,0),'طول النهاردة + متوسط النمو لحد '+num(cfg.stop,0))+'</td></tr>'+
+      '<tr><td>'+T('The gap','الفرق')+'</td><td class="n">'+cm(Math.abs(gap),1)+'</td><td>'+(Math.abs(gap)<=3?T('the two agree, so the estimate is steady','التقديرين متفقين، فالتقدير ثابت'):T('the two disagree, worth asking a doctor','التقديرين مختلفين، يستاهل تسأل دكتور'))+'</td></tr>'+
+      '</tbody></table>'+
+      '<p class="note">'+T('Averaged growth for a '+(d.sex==='boy'?'boy':'girl')+' from '+ageStr(d.age)+' years to '+num(cfg.stop,0)+'. Real children follow their own curve, and a growth chart tracks that better than any average.','متوسط النمو لـ'+(d.sex==='boy'?'ولد':'بنت')+' من '+ageStr(d.age)+' سنة لحد '+num(cfg.stop,0)+'. الأطفال الحقيقيين بيمشوا على منحناهم، ومنحنى النمو بيتابع ده أحسن من أي متوسط.')+'</p>';
+  }
+
+  function renderSleep(){
+    var d=readInputs(), b=band(d.age);
+    var nap=parseFloat(napEl.value); if(!(nap>=0)) nap=0;
+    var w=wakeEl.value||'07:00';
+    var parts=w.split(':'), wakeMin=parseInt(parts[0],10)*60+parseInt(parts[1]||'0',10);
+    if(!isFinite(wakeMin)) wakeMin=420;
+    var midH=(b.min+b.max)/2;
+    var bedMax=wakeMin-(b.min*60-nap);
+    var bedMid=wakeMin-(midH*60-nap);
+    var bedMin=wakeMin-(b.max*60-nap);
+    var nightH=midH-nap/60;
+    var cls = 'v-ok';
+    var head=T('Bedtime between '+hhmm(bedMin)+' and '+hhmm(bedMax)+', best around '+hhmm(bedMid)+'.',
+                'ميعاد النوم بين '+hhmm(bedMin)+' و'+hhmm(bedMax)+'، والأفضل حوالي '+hhmm(bedMid)+'.');
+    var sub=T('An average child of '+ageStr(d.age)+' needs '+num(b.min,0)+' to '+num(b.max,0)+' hours of sleep in a day. Waking at '+hhmm(wakeMin)+' with '+num(nap,0)+' minutes of naps, the night has to cover '+num(nightH,1)+' hours.',
+              'طفل عنده '+q(ageStr(d.age),0)+' سنة محتاج من '+q(b.min,0)+' لـ'+q(b.max,0)+' ساعة نوم في اليوم. لو بيصحى '+clockStr(wakeMin)+' وبينام '+q(nap,0)+' دقيقة نهارًا، الليل لازم يغطي '+q(nightH,1)+' ساعة.');
+    outS.innerHTML=verdict(cls, T('SLEEP','النوم'), head, sub)+
+      kpis([
+        [T('Hours needed','الساعات المطلوبة'), iso(num(b.min,0)+'–'+num(b.max,0)+(L()==='ar'?' ساعة':' h'))],
+        [T('Sleep at night','نوم الليل'), iso(num(nightH,1)+(L()==='ar'?' ساعة':' h'))],
+        [T('Earliest bedtime','أبكر ميعاد نوم'), clockStr(bedMin)],
+        [T('Latest bedtime','آخر ميعاد نوم'), clockStr(bedMax)],
+        [T('Middle of the window','نص النافذة'), clockStr(bedMid)]
+      ]);
+    noteS.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? 'الصحيان '+clockStr(wakeMin)+' ناقص '+q(midH,1)+' ساعة = '+clockStr(bedMid)+'. وبنفس الطريقة: '+clockStr(bedMax)+' لو نام '+q(b.min,0)+' ساعة، و'+clockStr(bedMin)+' لو نام '+q(b.max,0)+'.'
+        : 'Wake-up at '+hhmm(wakeMin)+' minus '+num(midH,1)+' hours is '+hhmm(bedMid)+'. The same sum gives '+hhmm(bedMax)+' at '+num(b.min,0)+' hours and '+hhmm(bedMin)+' at '+num(b.max,0)+' hours.');
+    wrapS.innerHTML='<table class="tbl"><thead><tr><th>'+T('Age','السن')+'</th><th>'+T('Sleep in 24 hours','النوم في 24 ساعة')+'</th><th>'+T('Bedtime for your morning','ميعاد النوم لصحيانك')+'</th></tr></thead><tbody>'+
+      BANDS.map(function(r){
+        var mark=(r===b);
+        var t1=hhmm(wakeMin-(r.max*60-nap)), t2=hhmm(wakeMin-(r.min*60-nap));
+        return '<tr'+(mark?' style="font-weight:700"':'')+'><td>'+(r.lo===0?T('under 1 year','أقل من سنة'):(iso(num(r.lo,0)+'–'+num(r.hi-1,0))+(L()==='ar'?' سنة':' years')))+'</td><td class="n">'+iso(num(r.min,0)+'–'+num(r.max,0)+(L()==='ar'?' ساعة':' h'))+'</td><td class="n">'+iso(t1+'–'+t2)+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('Your child\'s band is the bold row. Naps are taken off the total, so a napping toddler goes to bed later than the hours alone suggest.','سطر طفلك هو السطر العريض. نوم النهار بيتخصم من الإجمالي، فالطفل اللي بينام نهارًا بينام بالليل متأخر أكتر من اللي الساعات لوحدها بتقوله.')+'</p>';
+  }
+
+  function renderYears(){
+    var d=readInputs(), cfg=d.cfg;
+    var rows=[], h=d.ht, a0=Math.floor(d.age);
+    for(var a=a0;a<cfg.stop;a++){
+      var w=(a===a0)?(1-(d.age-a0)):1;
+      var gain=cfg.gains[a]*w;
+      h+=gain;
+      var showAge=a+1;
+      if(showAge>=Math.ceil(d.age)) rows.push({age:showAge,h:h,gain:gain});
+    }
+    var finalH=d.ht+growthLeft(d.age,cfg);
+    var mid=(d.dad+d.mom+cfg.shift)/2;
+    var cls = Math.abs(finalH-mid)<=3?'v-ok':(Math.abs(finalH-mid)<=6?'v-warn':'v-bad');
+    var head=T('About '+num(finalH,1)+' cm by '+num(cfg.stop,0)+', if growth follows the average.',
+                'حوالي '+q(finalH,1)+' سم عند '+q(cfg.stop,0)+' سنة، لو النمو ماشي على المتوسط.');
+    var leftYears=Math.max(0,cfg.stop-d.age);
+    var sub=T('That is '+num(finalH-d.ht,1)+' cm more over '+ageStr(leftYears)+' years, in '+num(rows.length,0)+' steps. The parents\' target was '+num(mid,1)+' cm.',
+              'يعني '+q(finalH-d.ht,1)+' سم كمان على '+q(ageStr(leftYears),0)+' سنة، في '+q(rows.length,0)+' خطوة. هدف الأب والأم كان '+q(mid,1)+' سم.');
+    outY.innerHTML=verdict(cls, T('AHEAD','قادم'), head, sub)+
+      kpis([
+        [T('Height today','الطول النهاردة'), cm(d.ht,1)],
+        [T('Height at '+num(cfg.stop,0),'الطول عند '+num(cfg.stop,0)), cm(finalH,1)],
+        [T('Still to grow','الفاضل'), cm(finalH-d.ht,1)],
+        [T('Biggest year','أكبر سنة'), iso(num(biggest(rows).gain,1)+(L()==='ar'?' سم':' cm')), T('age '+num(biggest(rows).age,0),'عند '+num(biggest(rows).age,0)+' سنة')]
+      ]);
+    noteY.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? 'من '+q(d.ht,1)+' سم، جمع متوسط النمو لـ'+q(rows.length,0)+' سنة = '+q(finalH-d.ht,1)+' سم، فالطول النهائي '+q(finalH,1)+' سم.'
+        : 'From '+num(d.ht,1)+' cm, adding the average gain for '+num(rows.length,0)+' more years gives '+num(finalH-d.ht,1)+' cm, so '+num(finalH,1)+' cm in the end.');
+    wrapY.innerHTML='<table class="tbl"><thead><tr><th>'+T('Age','السن')+'</th><th>'+T('Height then','الطول وقتها')+'</th><th>'+T('Gain that year','الزيادة في السنة')+'</th></tr></thead><tbody>'+
+      rows.map(function(r){
+        return '<tr><td class="n">'+q(r.age,0)+'</td><td class="n">'+cm(r.h,1)+'</td><td class="n">'+iso('+'+num(r.gain,1)+(L()==='ar'?' سم':' cm'))+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('The last row is where growth stops. Puberty is the fast stretch in the middle of the table, and it comes earlier for girls.','آخر سطر هو وقفة النمو. البلوغ هو الجزء السريع في نص الجدول، وبييجي أبدر عند البنات.')+'</p>';
+  }
+  function biggest(rows){
+    var b=rows[0]||{age:0,gain:0};
+    rows.forEach(function(r){ if(r.gain>b.gain) b=r; });
+    return b;
+  }
+
+  function render(){
+    if(state.tab==='height') renderHeight();
+    if(state.tab==='sleep') renderSleep();
+    if(state.tab==='years') renderYears();
+  }
+  function show(tab){
+    state.tab=tab;
+    ['height','sleep','years'].forEach(function(k){ document.getElementById('pane-'+k).hidden=(k!==tab); });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-tab')===tab?'true':'false');
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.addEventListener('click',function(){ show(b.getAttribute('data-tab')); });
+  });
+  [sexEl,ageEl,htEl,dadEl,momEl,wakeEl,napEl].forEach(function(el){
+    el.addEventListener('input',render); el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ render(); });
+
+  var wanted=new URLSearchParams(location.search).get('tab');
+  show(wanted==='sleep'||wanted==='years'?wanted:'height');
+})();
+</script>
+</body>
+</html>
