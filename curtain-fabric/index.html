@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curtain fabric · how many widths, how many metres, what the pattern costs</title>
+<meta name="title-en" data-title-en="Curtain fabric · how many widths, how many metres, what the pattern costs" data-title-ar="قماش الستاير · كام عرض وكام متر والرسمة بتكلفك قد إيه">
+<meta name="description" content="Free curtain fabric calculator: the widths a window needs at your fullness, the cut length with hems, the metres of fabric, what a pattern repeat adds, and the cost.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/">
+<meta property="og:title" content="Curtain fabric">
+<meta property="og:description" content="The widths, the cut length, the metres and what the pattern repeat costs you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/curtain-fabric/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Curtain fabric","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The widths and metres of fabric a window needs at a given fullness, with hems, pattern repeats and cost.","url":"https://ehabgmagency-del.github.io/projects/curtain-fabric/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much fabric do I need for curtains?","acceptedAnswer":{"@type":"Answer","text":"Multiply the window width by the fullness you want, divide by the usable width of the fabric, and round up to whole widths. Each width is cut at the drop plus a top hem and a bottom hem, and the metres are the widths times that cut length."}},
+{"@type":"Question","name":"Why does a patterned fabric need more metres?","acceptedAnswer":{"@type":"Answer","text":"Because every width has to be cut on a whole number of pattern repeats so the pattern lines up across the seams. A 275 cm cut on a 32 cm repeat becomes 288 cm, which is nine repeats, and on four widths that is half a metre extra."}},
+{"@type":"Question","name":"What fullness should curtains have?","acceptedAnswer":{"@type":"Answer","text":"Two to two and a half times the window width is the usual answer for a pencil pleat or a wave, and three times for a deep gathered heading. Less than one and a half and the curtain hangs flat like a sheet, which is why a cheap quote is often a quote for a flat curtain."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="The fabric a window needs, and what the pattern adds to the bill" data-ar="القماش اللي الشباك محتاجه، والرسمة بتزوّد على الفاتورة قد إيه">The fabric a window needs, and what the pattern adds to the bill</h1>
+  <p class="sub" data-en="A curtain is bought by the metre but cut by the width: the fabric comes in a fixed width, so the window is covered by a number of whole widths, and each width is cut at the drop plus its hems. That is why the answer is not the window's area, and why a pattern quietly adds fabric nobody counted." data-ar="الستارة بتتشتري بالمتر بس بتتقص بالعرض: القماش بييجي بعرض ثابت، فالشباك بيتغطى بعدد عروض كاملة، وكل عرض بيتقص بطول الستارة زائد الهدمات. وعشان كده الإجابة مش مساحة الشباك، وعشان كده الرسمة بتزوّد قماش محدش حسبه.">A curtain is bought by the metre but cut by the width: the fabric comes in a fixed width, so the window is covered by a number of whole widths, and each width is cut at the drop plus its hems. That is why the answer is not the window's area, and why a pattern quietly adds fabric nobody counted.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="ww" data-en="Window width (cm)" data-ar="عرض الشباك (سم)">Window width (cm)</label><input type="number" id="ww" value="200" min="40" max="600" step="5"></div>
+      <div class="field"><label for="drop" data-en="Drop, rail to floor (cm)" data-ar="الطول من البسكت للأرض (سم)">Drop, rail to floor (cm)</label><input type="number" id="drop" value="240" min="40" max="400" step="5"></div>
+      <div class="field"><label for="full" data-en="Fullness (times the width)" data-ar="الكرمشة (ضعف العرض)">Fullness (times the width)</label><input type="number" id="full" value="2.5" min="1" max="4" step="0.1"></div>
+      <div class="field"><label for="fw" data-en="Fabric width (cm)" data-ar="عرض القماش (سم)">Fabric width (cm)</label><input type="number" id="fw" value="140" min="80" max="320" step="5"></div>
+      <div class="field"><label for="rep" data-en="Pattern repeat (cm)" data-ar="تكرار الرسمة (سم)">Pattern repeat (cm)</label><input type="number" id="rep" value="32" min="0" max="120" step="1"></div>
+      <div class="field"><label for="price" data-en="Price a metre" data-ar="سعر المتر">Price a metre</label><input type="number" id="price" value="250" min="10" max="5000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="fabric" aria-pressed="true" data-en="Fabric needed" data-ar="القماش المطلوب">Fabric needed</button>
+      <button data-tab="pattern" aria-pressed="false" data-en="The pattern" data-ar="الرسمة">The pattern</button>
+      <button data-tab="full" aria-pressed="false" data-en="Fullness" data-ar="الكرمشة">Fullness</button>
+    </div>
+
+    <div id="pane-fabric">
+      <p class="hint" data-en="Take the window width times the fullness, divide by the fabric width after the side seams, and round up: a window covered by three and a bit widths is covered by four. Then cut each width at the drop plus a top hem and a bottom hem." data-ar="خد عرض الشباك × الكرمشة، اقسم على عرض القماش بعد خياطة الجناب، وقرّب لفوق: شباك محتاج تلات عرض وشوية بيتغطى بأربعة. وبعدها كل عرض بيتقص بطول الستارة زائد هدمة فوق وهدمة تحت.">Take the window width times the fullness, divide by the fabric width after the side seams, and round up: a window covered by three and a bit widths is covered by four. Then cut each width at the drop plus a top hem and a bottom hem.</p>
+      <div class="out" id="out-fabric"></div>
+      <p class="note" id="note-fabric"></p>
+      <div class="tbl-wrap" id="wrap-fabric"></div>
+    </div>
+
+    <div id="pane-pattern" hidden>
+      <p class="hint" data-en="A pattern has to line up where two widths are joined, so every width is cut on a whole number of repeats. That means the cut is the drop rounded up to the next repeat, and on a big repeat it can be a whole extra metre over four widths." data-ar="الرسمة لازم تتطابق عند خياطة عرضين، فكل عرض بيتقص على عدد صحيح من التكرارات. يعني القص هو الطول مقرّب لفوق لأول تكرار كامل، وعلى رسمة كبيرة ممكن يبقى متر كامل زيادة على أربع عروض.">A pattern has to line up where two widths are joined, so every width is cut on a whole number of repeats. That means the cut is the drop rounded up to the next repeat, and on a big repeat it can be a whole extra metre over four widths.</p>
+      <div class="out" id="out-pattern"></div>
+      <p class="note" id="note-pattern"></p>
+      <div class="tbl-wrap" id="wrap-pattern"></div>
+    </div>
+
+    <div id="pane-full" hidden>
+      <p class="hint" data-en="Fullness is the argument on every curtain quote. At one and a half the curtain hangs almost flat, at two and a half it folds like a curtain, and at three it is a deep gather that eats fabric and floor space. The same window, five choices." data-ar="الكرمشة هي الخلاف في كل عرض سعر ستاير. على 1.5 الستارة بتبقى شبه مفرودة، وعلى 2.5 بتتطبق زي ستارة، وعلى 3 بتبقى كرمشة عميقة بتاكل قماش ومساحة. نفس الشباك، خمس اختيارات.">Fullness is the argument on every curtain quote. At one and a half the curtain hangs almost flat, at two and a half it folds like a curtain, and at three it is a deep gather that eats fabric and floor space. The same window, five choices.</p>
+      <div class="out" id="out-full"></div>
+      <p class="note" id="note-full"></p>
+      <div class="tbl-wrap" id="wrap-full"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Fabric comes off the roll at a fixed width, usually 140 or 280 centimetres, and a curtain is assembled from widths joined side to side. The seams eat about three centimetres, the top hem for a tape or a wave is ten to fifteen, and the bottom hem is fifteen to twenty, which is why a 240 centimetre drop is cut at 275 and not at 240. Buying by area, the way people buy paint, is the mistake that leaves a curtain ten centimetres off the floor." data-ar="القماش بييجي من البكرة بعرض ثابت، غالبًا 140 أو 280 سم، والستارة بتتجمّع من عروض متخيطة جنب بعض. الخياطة بتاخد حوالي 3 سم، وهدمة الفوق للتيلة أو الموجة 10 لـ15، وهدمة التحت 15 لـ20، وعشان كده ستارة طولها 240 بتتقص على 275 مش 240. إنك تشتري بالمساحة، زي ما الناس بتشتري البوية، هو الغلط اللي بيسيب الستارة عشرة سنتي عن الأرض.">Fabric comes off the roll at a fixed width, usually 140 or 280 centimetres, and a curtain is assembled from widths joined side to side. The seams eat about three centimetres, the top hem for a tape or a wave is ten to fifteen, and the bottom hem is fifteen to twenty, which is why a 240 centimetre drop is cut at 275 and not at 240. Buying by area, the way people buy paint, is the mistake that leaves a curtain ten centimetres off the floor.</p>
+    <p data-en="Fullness is a choice, not a measurement. Two to two and a half times the window width gives the fold people picture when they say curtain, and a gathered heading on a pole can take three. Below one and a half the fabric hangs flat and shows every wrinkle in the wall behind it, which is what a suspiciously cheap quote is usually selling." data-ar="الكرمشة اختيار مش قياس. مرتين لمرتين ونص عرض الشباك بيدّي التطبيق اللي الناس بتتخيله لما تقول ستارة، والتيلة المجمّعة على ماسورة تقدر تشيل تلاتة. تحت 1.5 القماش بيبقى مفرود وبيبين كل تعريجة في الحيطة وراه، وده اللي عرض السعر الرخيص بشكل مريب بيبيعه عادة.">Fullness is a choice, not a measurement. Two to two and a half times the window width gives the fold people picture when they say curtain, and a gathered heading on a pole can take three. Below one and a half the fabric hangs flat and shows every wrinkle in the wall behind it, which is what a suspiciously cheap quote is usually selling.</p>
+    <p data-en="The pattern repeat is the quiet line on the invoice. A fabric with a 32 centimetre repeat that has to line up across four widths needs each width cut on a whole repeat, so the shop sells the metre it has to throw away. A plain fabric has a repeat of zero and no such cost, which is why two fabrics at the same price a metre can differ by fifteen percent at the till." data-ar="تكرار الرسمة هو البند الهادي في الفاتورة. قماش رسمته 32 سم ولازم تتطابق على أربع عروض، كل عرض بيتقص على تكرار كامل، فالمحل بيبيع المتر اللي بيرميه. القماش السادة تكراره صفر ومفيهوش التكلفة دي، وعشان كده قماشين بنفس سعر المتر بيفرقوا 15% عند الكاشير.">The pattern repeat is the quiet line on the invoice. A fabric with a 32 centimetre repeat that has to line up across four widths needs each width cut on a whole repeat, so the shop sells the metre it has to throw away. A plain fabric has a repeat of zero and no such cost, which is why two fabrics at the same price a metre can differ by fifteen percent at the till.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
