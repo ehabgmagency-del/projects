@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete for a slab · cement bags, sand, gravel and cost</title>
+<meta name="title-en" data-title-en="Concrete for a slab · cement bags, sand, gravel and cost" data-title-ar="خرسانة السقف أو الأرضية · شكاير الأسمنت والرمل والزلط والتكلفة">
+<meta name="description" content="Free concrete calculator: the cubic metres of a slab, the cement bags, sand and gravel for a 1:2:4 mix, the water, and what it all costs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/concrete-slab/">
+<meta property="og:title" content="Concrete for a slab">
+<meta property="og:description" content="The cement bags, sand, gravel, water and cost of a slab.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/concrete-slab/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Concrete for a slab","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The cubic metres of a slab, the cement bags, sand and gravel for a nominal mix, the water and the cost.","url":"https://ehabgmagency-del.github.io/projects/concrete-slab/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many cement bags for one cubic metre of concrete?","acceptedAnswer":{"@type":"Answer","text":"On a 1:2:4 mix, a cubic metre of wet concrete needs about 1.54 cubic metres of dry material, of which one seventh is cement. That is 0.22 of a cubic metre, and a 50 kilogram bag is 0.035 of a cubic metre, so six to seven bags a cubic metre."}},
+{"@type":"Question","name":"Why does the dry volume come out bigger than the wet volume?","acceptedAnswer":{"@type":"Answer","text":"Because sand and gravel are bought loose and settle when they are mixed with water and compacted. The 1.54 factor is the allowance for that settling, and leaving it out is how a slab ends up a fifth short of concrete."}},
+{"@type":"Question","name":"How much water does a concrete mix take?","acceptedAnswer":{"@type":"Answer","text":"About half the weight of the cement, so a 50 kilogram bag takes 25 litres. More water makes it easier to pour and weaker when it sets: every extra litre costs strength, which is why the mix is measured rather than poured by eye."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="The cement, sand and gravel a slab eats, and what it costs" data-ar="الأسمنت والرمل والزلط اللي السقف بياكلهم، وتكلفتهم">The cement, sand and gravel a slab eats, and what it costs</h1>
+  <p class="sub" data-en="Concrete is bought as a volume and made from three materials sold three different ways: cement by the bag, sand and gravel by the cubic metre. One number connects them, the dry volume, which is the wet volume plus about half again for the way loose sand settles when it is mixed and compacted." data-ar="الخرسانة بتتشتري بالحجم وبتتعمل من تلات مواد بتتباع بتلات طرق: الأسمنت بالشكارة، والرمل والزلط بالمتر المكعب. رقم واحد بيربطهم، وهو الحجم الجاف، اللي هو الحجم الطري زائد حوالي نصه بسبب إن الرمل السايب بيستقر لما يتخلط ويتدمك.">Concrete is bought as a volume and made from three materials sold three different ways: cement by the bag, sand and gravel by the cubic metre. One number connects them, the dry volume, which is the wet volume plus about half again for the way loose sand settles when it is mixed and compacted.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="len" data-en="Length (m)" data-ar="الطول (م)">Length (m)</label><input type="number" id="len" value="4" min="0.5" max="40" step="0.1"></div>
+      <div class="field"><label for="wid" data-en="Width (m)" data-ar="العرض (م)">Width (m)</label><input type="number" id="wid" value="3" min="0.5" max="40" step="0.1"></div>
+      <div class="field"><label for="thick" data-en="Thickness (cm)" data-ar="السماكة (سم)">Thickness (cm)</label><input type="number" id="thick" value="15" min="3" max="60" step="1"></div>
+      <div class="field"><label for="cement" data-en="Cement a bag" data-ar="سعر شكارة الأسمنت">Cement a bag</label><input type="number" id="cement" value="4200" min="50" max="30000" step="50"></div>
+      <div class="field"><label for="sand" data-en="Sand a cubic metre" data-ar="سعر متر الرمل">Sand a cubic metre</label><input type="number" id="sand" value="600" min="20" max="20000" step="10"></div>
+      <div class="field"><label for="gravel" data-en="Gravel a cubic metre" data-ar="سعر متر الزلط">Gravel a cubic metre</label><input type="number" id="gravel" value="800" min="20" max="20000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="mat" aria-pressed="true" data-en="Materials" data-ar="المواد">Materials</button>
+      <button data-tab="mix" aria-pressed="false" data-en="The mix" data-ar="الخلطة">The mix</button>
+      <button data-tab="cost" aria-pressed="false" data-en="Cost" data-ar="التكلفة">Cost</button>
+    </div>
+
+    <div id="pane-mat">
+      <p class="hint" data-en="Volume is length times width times thickness, and everything else follows from it. The dry volume is that volume times 1.54, and the mix splits it: on 1:2:4 the cement is one seventh, the sand two and the gravel four. Cement is then turned into bags, and a 50 kilogram bag is 0.035 of a cubic metre." data-ar="الحجم = الطول × العرض × السماكة، وكل حاجة بعد كده بتتبع. الحجم الجاف = الحجم × 1.54، والخلطة بتقسمه: على 1:2:4 الأسمنت سُبع، والرمل سبعين، والزلط أربع أسباع. وبعدها الأسمنت بيتحول لشكاير، والشكارة 50 كيلو = 0.035 متر مكعب.">Volume is length times width times thickness, and everything else follows from it. The dry volume is that volume times 1.54, and the mix splits it: on 1:2:4 the cement is one seventh, the sand two and the gravel four. Cement is then turned into bags, and a 50 kilogram bag is 0.035 of a cubic metre.</p>
+      <div class="out" id="out-mat"></div>
+      <p class="note" id="note-mat"></p>
+      <div class="tbl-wrap" id="wrap-mat"></div>
+    </div>
+
+    <div id="pane-mix" hidden>
+      <p class="hint" data-en="The mix is the strength. More cement and less sand makes a stronger, dearer concrete: 1:1.5:3 for columns and beams, 1:2:4 for a slab, 1:3:6 for mass concrete under a floor, and 1:4:8 for the blinding layer nobody sees. The same slab, four mixes." data-ar="الخلطة هي القوة. أسمنت أكتر ورمل أقل بيعمل خرسانة أقوى وأغلى: 1:1.5:3 للأعمدة والكمرات، و1:2:4 للسقف، و1:3:6 للخرسانة العادية تحت الأرضية، و1:4:8 لطبقة النظافة اللي محدش بيشوفها. نفس السقف، أربع خلطات.">The mix is the strength. More cement and less sand makes a stronger, dearer concrete: 1:1.5:3 for columns and beams, 1:2:4 for a slab, 1:3:6 for mass concrete under a floor, and 1:4:8 for the blinding layer nobody sees. The same slab, four mixes.</p>
+      <div class="out" id="out-mix"></div>
+      <p class="note" id="note-mix"></p>
+      <div class="tbl-wrap" id="wrap-mix"></div>
+    </div>
+
+    <div id="pane-cost" hidden>
+      <p class="hint" data-en="The cost is the bags times the price of a bag plus the sand and gravel by the cubic metre. Cement is most of it, which is why the price a cubic metre moves so much between a 1:2:4 slab and a 1:3:6 one that carries less." data-ar="التكلفة = الشكاير × سعر الشكارة + الرمل والزلط بالمتر المكعب. الأسمنت هو معظمها، وعشان كده سعر المتر بيفرق كتير بين سقف 1:2:4 وخرسانة 1:3:6 بتشيل أقل.">The cost is the bags times the price of a bag plus the sand and gravel by the cubic metre. Cement is most of it, which is why the price a cubic metre moves so much between a 1:2:4 slab and a 1:3:6 one that carries less.</p>
+      <div class="out" id="out-cost"></div>
+      <p class="note" id="note-cost"></p>
+      <div class="tbl-wrap" id="wrap-cost"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="The 1.54 factor is the difference between the concrete you pour and the materials you buy. A cubic metre of finished concrete is made from about 1.5 cubic metres of loose sand and gravel, because the voids between the stones get filled by sand, water and cement, and the whole thing shrinks as it is compacted. Skip the factor and you order two thirds of the concrete you need, which is the kind of mistake that gets discovered with the mixer already turning." data-ar="معامل 1.54 هو الفرق بين الخرسانة اللي بتصبها والمواد اللي بتشتريها. المتر المكعب خرسانة جاهزة بيتعمل من حوالي 1.5 متر مكعب رمل وزلط سايبين، لأن الفراغات بين الزلط بيملاها الرمل والمية والأسمنت، والحاجة كلها بتقل لما تتدمك. لو نسيت المعامل هتطلب تلثين الخرسانة اللي محتاجها، وده غلط بيتكشف والخلاطة بترف.">The 1.54 factor is the difference between the concrete you pour and the materials you buy. A cubic metre of finished concrete is made from about 1.5 cubic metres of loose sand and gravel, because the voids between the stones get filled by sand, water and cement, and the whole thing shrinks as it is compacted. Skip the factor and you order two thirds of the concrete you need, which is the kind of mistake that gets discovered with the mixer already turning.</p>
+    <p data-en="The ratio is by volume, not by weight, and it is written cement : sand : gravel. A 1:2:4 mix means one part cement to two of sand to four of gravel, and its seven parts are what the dry volume is divided by. Stronger mixes have more cement in the same volume, so they cost more per cubic metre: on these prices a 1:1.5:3 slab costs about a quarter more than a 1:2:4 one, which is why a beam is not made of the same mix as a floor." data-ar="النسبة بالحجم مش بالوزن، وبتتكتب أسمنت : رمل : زلط. خلطة 1:2:4 يعني جزء أسمنت على جزئين رمل على أربعة زلط، وأجزاءها السبعة هي اللي الحجم الجاف بيتقسم عليها. الخلطات الأقوى فيها أسمنت أكتر في نفس الحجم، فبتغلى في المتر: على الأسعار دي سقف 1:1.5:3 بيكلف حوالي الربع زيادة عن 1:2:4، وعشان كده الكمرة مش بتتعمل بنفس خلطة الأرضية.">The ratio is by volume, not by weight, and it is written cement : sand : gravel. A 1:2:4 mix means one part cement to two of sand to four of gravel, and its seven parts are what the dry volume is divided by. Stronger mixes have more cement in the same volume, so they cost more per cubic metre: on these prices a 1:1.5:3 slab costs about a quarter more than a 1:2:4 one, which is why a beam is not made of the same mix as a floor.</p>
+    <p data-en="Water is the part nobody measures. Half the weight of the cement is the usual figure, so a fifty kilogram bag takes twenty five litres, and that includes the water already in the sand. A mix that is easy to shovel is a mix with too much water in it: it pours beautifully and sets weak, and the strength lost that way cannot be bought back with more cement afterwards." data-ar="المية هي الجزء اللي محدش بيقيسه. نص وزن الأسمنت هو الرقم المعتاد، فشكارة الخمسين كيلو بتاخد 25 لتر، وده شامل المية اللي في الرمل أصلًا. الخلطة اللي بتتقلب بسهولة هي خلطة فيها مية زيادة: بتصب حلو وبتقوى ضعيف، والقوة اللي ضاعت كده مفيش أسمنت بيجيبها تاني.">Water is the part nobody measures. Half the weight of the cement is the usual figure, so a fifty kilogram bag takes twenty five litres, and that includes the water already in the sand. A mix that is easy to shovel is a mix with too much water in it: it pours beautifully and sets weak, and the strength lost that way cannot be bought back with more cement afterwards.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
