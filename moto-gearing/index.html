@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moto gearing · speed from rpm, sprockets and tyre size</title>
+<meta name="title-en" data-title-en="Moto gearing · speed from rpm, sprockets and tyre size" data-title-ar="نقل حركة الموتوسيكل · السرعة من اللفات والتروس ومقاس العجلة">
+<meta name="description" content="Free motorcycle gearing calculator: the speed at any rpm from the primary drive, the gearbox and the sprockets, what one tooth on the front or the rear is worth, and how a different tyre size changes the true speed.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/moto-gearing/">
+<meta property="og:title" content="Moto gearing and true speed">
+<meta property="og:description" content="Rpm to speed, one tooth at a time, and what a tyre change really does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/moto-gearing/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Moto gearing","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The speed at any rpm from primary drive, gearbox and sprockets, what a sprocket tooth changes, and how a tyre size changes the true speed.","url":"https://ehabgmagency-del.github.io/projects/moto-gearing/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How do I work out the speed at a given rpm?","acceptedAnswer":{"@type":"Answer","text":"Divide the rpm by the overall ratio to get wheel turns a minute, then multiply by the distance the tyre rolls in one turn. Overall ratio is the primary drive times the gearbox gear times the rear sprocket divided by the front."}},
+{"@type":"Question","name":"Is one tooth on the front the same as one at the back?","acceptedAnswer":{"@type":"Answer","text":"No. A front tooth is worth about three at the back: on 15/45, one front tooth is 6.7 per cent and one rear tooth is 2.2 per cent, because the change is one divided by the teeth on that sprocket."}},
+{"@type":"Question","name":"Does a bigger rear tyre make the speedo read wrong?","acceptedAnswer":{"@type":"Answer","text":"Yes. The speedo counts wheel turns, so a tyre that is longer round covers more ground per turn. A 160/60-17 against a 150/60-17 is 1.96 per cent longer, so an indicated 100 is about 102 true."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a bike does at any rpm, and what one tooth costs you" data-ar="الموتوسيكل بيمشي كام على أي لفات، والسنة بتكلفك إيه">What a bike does at any rpm, and what one tooth costs you</h1>
+  <p class="sub" data-en="Speed is not a feeling, it is arithmetic: the engine turns, the gearbox and the sprockets divide that down, and the tyre turns what is left into metres. Change one tooth and you can say exactly what it did before you buy the part. This tool does that chain in both directions, including the part most riders miss, which is that the tyre is part of the gearing." data-ar="السرعة مش إحساس، هي حساب: الموتور بيلف، والفتيس والتروس بيقسموا اللفات، والعجلة بتحول اللي فاضل لمترات. غيّر سنة واحدة وتقدر تقول بالظبط عملت إيه قبل ما تشتري القطعة. والحاسبة بتمشي السلسلة دي في الاتجاهين، ومعاها الحاجة اللي أكتر الناس بتنساها: إن العجلة نفسها جزء من النقل.">Speed is not a feeling, it is arithmetic: the engine turns, the gearbox and the sprockets divide that down, and the tyre turns what is left into metres. Change one tooth and you can say exactly what it did before you buy the part. This tool does that chain in both directions, including the part most riders miss, which is that the tyre is part of the gearing.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="rpm" data-en="Engine rpm" data-ar="لفات الموتور">Engine rpm</label><input type="number" id="rpm" value="7000" min="1000" max="16000" step="100"></div>
+      <div class="field"><label for="prim" data-en="Primary drive ratio" data-ar="نسبة نقل الحركة الأساسي">Primary drive ratio</label><input type="number" id="prim" value="3.2" min="1" max="6" step="0.05"></div>
+      <div class="field"><label for="gear" data-en="Gearbox ratio" data-ar="نسبة الغيار">Gearbox ratio</label><input type="number" id="gear" value="1.05" min="0.5" max="3" step="0.01"></div>
+      <div class="field"><label for="front" data-en="Front sprocket teeth" data-ar="سنة الترس القدام">Front sprocket teeth</label><input type="number" id="front" value="15" min="10" max="20" step="1"></div>
+      <div class="field"><label for="rear" data-en="Rear sprocket teeth" data-ar="سنة الترس الورا">Rear sprocket teeth</label><input type="number" id="rear" value="45" min="25" max="80" step="1"></div>
+      <div class="field"><label for="tw" data-en="Tyre width (mm)" data-ar="عرض العجلة (مم)">Tyre width (mm)</label><input type="number" id="tw" value="150" min="80" max="240" step="10"></div>
+      <div class="field"><label for="ta" data-en="Tyre aspect (%)" data-ar="نسبة الارتفاع (%)">Tyre aspect (%)</label><input type="number" id="ta" value="60" min="30" max="90" step="5"></div>
+      <div class="field"><label for="tr" data-en="Rim (inches)" data-ar="الجنط (بوصة)">Rim (inches)</label><input type="number" id="tr" value="17" min="10" max="23" step="1"></div>
+      <div class="field"><label for="nw" data-en="New tyre width (mm)" data-ar="عرض العجلة الجديدة (مم)">New tyre width (mm)</label><input type="number" id="nw" value="160" min="80" max="240" step="10"></div>
+      <div class="field"><label for="na" data-en="New tyre aspect (%)" data-ar="نسبة ارتفاع الجديدة (%)">New tyre aspect (%)</label><input type="number" id="na" value="60" min="30" max="90" step="5"></div>
+      <div class="field"><label for="nr" data-en="New rim (inches)" data-ar="الجنط الجديد (بوصة)">New rim (inches)</label><input type="number" id="nr" value="17" min="10" max="23" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="gearing" aria-pressed="true" data-en="The gearing" data-ar="النقل">The gearing</button>
+      <button data-tab="sprockets" aria-pressed="false" data-en="The sprockets" data-ar="التروس">The sprockets</button>
+      <button data-tab="tyre" aria-pressed="false" data-en="The tyre" data-ar="العجلة">The tyre</button>
+    </div>
+
+    <div id="pane-gearing">
+      <p class="hint" data-en="The overall ratio is the primary drive times the gearbox gear times the rear sprocket over the front. That is how many times the engine turns for one turn of the wheel. The wheel rolls the circumference of the tyre each turn, and the tyre's diameter is the rim in millimetres plus two sidewalls, which is why 150/60-17 means 17 inches of rim and a sidewall 60 per cent of 150 mm." data-ar="النسبة الكلية هي نقل الحركة الأساسي × نسبة الغيار × الترس الورا ÷ القدام. وده عدد لفات الموتور لكل لفة عجلة. والعجلة بتمشي محيط العجلة في كل لفة، وقطر العجلة هو الجنط بالمليمتر + ضلعين، وعشان كده 150/60-17 يعني جنط 17 بوصة وضلع 60% من 150 مم.">The overall ratio is the primary drive times the gearbox gear times the rear sprocket over the front. That is how many times the engine turns for one turn of the wheel. The wheel rolls the circumference of the tyre each turn, and the tyre's diameter is the rim in millimetres plus two sidewalls, which is why 150/60-17 means 17 inches of rim and a sidewall 60 per cent of 150 mm.</p>
+      <div class="out" id="out-gearing"></div>
+      <p class="note" id="note-gearing"></p>
+      <div class="tbl-wrap" id="wrap-gearing"></div>
+    </div>
+
+    <div id="pane-sprockets" hidden>
+      <p class="hint" data-en="A sprocket change moves the ratio by one divided by the teeth on that sprocket, so the smaller sprocket always has the bigger effect. More teeth at the front or fewer at the back is taller gearing: more speed at the same rpm, less pull. Fewer at the front or more at the back is shorter: less top speed, more acceleration, and a chain that wears faster because it turns a tighter radius." data-ar="تغيير الترس بيحرك النسبة بواحد ÷ عدد سنانه، فالترس الأصغر دايماً تأثيره أكبر. سنة زيادة قدام أو سنة أقل ورا معناها نقل أطول: سرعة أكتر على نفس اللفات وسحب أقل. وسنة أقل قدام أو زيادة ورا معناها نقل أقصر: سرعة أقل وتسارع أكتر وسلسلة بتستهلك أسرع لأنها بتلف على نصف قطر أصغر.">A sprocket change moves the ratio by one divided by the teeth on that sprocket, so the smaller sprocket always has the bigger effect. More teeth at the front or fewer at the back is taller gearing: more speed at the same rpm, less pull. Fewer at the front or more at the back is shorter: less top speed, more acceleration, and a chain that wears faster because it turns a tighter radius.</p>
+      <div class="out" id="out-sprockets"></div>
+      <p class="note" id="note-sprockets"></p>
+      <div class="tbl-wrap" id="wrap-sprockets"></div>
+    </div>
+
+    <div id="pane-tyre" hidden>
+      <p class="hint" data-en="The speedo counts wheel turns, not ground covered, so a tyre that is longer round makes the bike go further than the clocks think. Fit a taller tyre and the true speed is the indicated speed times the new circumference over the old one. The odometer loses the same share, and the gearing gets taller without a spanner touching a sprocket." data-ar="العداد بيعد لفات العجلة مش المسافة، فعجلة أطول بتخلي الموتوسيكل يمشي أكتر من اللي العدادات فاكراه. ركّب عجلة أطول والسرعة الحقيقية = اللي العداد بيقوله × المحيط الجديد ÷ القديم. والعداد بيسجل أقل بنفس النسبة، والنقل بيطول من غير ما تلمس ترس بمفتاح.">The speedo counts wheel turns, not ground covered, so a tyre that is longer round makes the bike go further than the clocks think. Fit a taller tyre and the true speed is the indicated speed times the new circumference over the old one. The odometer loses the same share, and the gearing gets taller without a spanner touching a sprocket.</p>
+      <div class="out" id="out-tyre"></div>
+      <p class="note" id="note-tyre"></p>
+      <div class="tbl-wrap" id="wrap-tyre"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="With a 3.2 primary, a 1.05 top gear and 15/45 sprockets the overall ratio is 3.2 times 1.05 times 3, which is 10.08: the engine turns about ten times for every turn of the wheel. A 150/60-17 is 17 times 25.4 plus two sidewalls of 90 mm, so 611.8 mm across, and it rolls 1.922 metres a turn. At 7,000 rpm the wheel does 694 turns a minute, which is 1,334 metres a minute, which is 80.08 km/h. At a true 100 the engine is at 8,741 rpm." data-ar="بنقل أساسي 3.2 وغيار أخير 1.05 وتروس 15/45 النسبة الكلية 3.2 × 1.05 × 3 = 10.08: الموتور بيلف حوالي عشر مرات لكل لفة عجلة. وعجلة 150/60-17 قطرها 17 × 25.4 + ضلعين 90 مم = 611.8 مم، وبتمشي 1.922 متر في اللفة. وعلى 7,000 لفة العجلة بتلف 694 لفة في الدقيقة، يعني 1,334 متر في الدقيقة، يعني 80.08 كم/س. وعلى 100 حقيقية الموتور على 8,741 لفة.">With a 3.2 primary, a 1.05 top gear and 15/45 sprockets the overall ratio is 3.2 times 1.05 times 3, which is 10.08: the engine turns about ten times for every turn of the wheel. A 150/60-17 is 17 times 25.4 plus two sidewalls of 90 mm, so 611.8 mm across, and it rolls 1.922 metres a turn. At 7,000 rpm the wheel does 694 turns a minute, which is 1,334 metres a minute, which is 80.08 km/h. At a true 100 the engine is at 8,741 rpm.</p>
+    <p data-en="A front tooth is worth about three at the back, because the change is one divided by the teeth on that sprocket: 1 over 15 is 6.7 per cent and 1 over 45 is 2.2. Drop the front to 14 and the ratio goes to 10.8 and the speed at 7,000 to 74.75; go to 16 and it is 85.42. At the back, 42 teeth gives 85.80 and 48 gives 75.08, so three teeth at the back are worth about one at the front. Taller gearing only makes a bike faster if the engine can pull it: below the power peak you are just accelerating more slowly and slipping the clutch more." data-ar="سنة القدام بتساوي حوالي تلاتة ورا، لأن التغيير هو واحد ÷ عدد السنون: 1 على 15 يعني 6.7% و1 على 45 يعني 2.2%. نزّل القدام لـ14 والنسبة تبقى 10.8 والسرعة على 7,000 تبقى 74.75؛ وطلّعه لـ16 تبقى 85.42. والورا، 42 سنة بتدي 85.80 و48 بتدي 75.08، يعني تلات سنون ورا بتساوي حوالي سنة قدام. والنقل الأطول مبيخليش الموتوسيكل أسرع إلا لو الموتور يقدر يسحبه: تحت قمة القدرة إنت بس بتتسارع أبطأ وبتزحلق الدبرياج أكتر.">A front tooth is worth about three at the back, because the change is one divided by the teeth on that sprocket: 1 over 15 is 6.7 per cent and 1 over 45 is 2.2. Drop the front to 14 and the ratio goes to 10.8 and the speed at 7,000 to 74.75; go to 16 and it is 85.42. At the back, 42 teeth gives 85.80 and 48 gives 75.08, so three teeth at the back are worth about one at the front. Taller gearing only makes a bike faster if the engine can pull it: below the power peak you are just accelerating more slowly and slipping the clutch more.</p>
+    <p data-en="The tyre is gearing too. A 160/60-17 is 12 mm taller than a 150/60-17 and 1.96 per cent longer round, so an indicated 100 is 101.96 true and the odometer loses the same 1.96 per cent. What it leaves out: the tyre's real rolling circumference under load, which runs a per cent or two under the geometric figure and shrinks as the tyre wears; clutch and drivetrain losses, which do not change the ratio but do change what the engine can pull; speedo error the bike already had before you touched it, which is usually a few per cent optimistic from the factory; and the practical side of a front sprocket change, which is chain length, chain wear and clearance at the swingarm." data-ar="العجلة نفسها نقل. عجلة 160/60-17 أطول من 150/60-17 بـ12 مم و1.96% أطول في المحيط، فالعداد على 100 يعني 101.96 حقيقية والعداد بيسجل أقل بنفس الـ1.96%. واللي بتسيبه: محيط العجلة الحقيقي تحت الحمل، وهو أقل من الحساب الهندسي بـ1-2% وبيقل كل ما العجلة تتأكل؛ وفقد الدبرياج ونقل الحركة، وهو مش بيغير النسبة بس بيغير اللي الموتور يقدر يسحبه؛ وخطأ العداد اللي كان أصلاً في الموتوسيكل قبل ما تلمسه، وهو عادةً كام في المية متفائل من المصنع؛ والجانب العملي لتغيير ترس القدام، وهو طول السلسلة واستهلاكها والمسافة عند ذراع العجل.">The tyre is gearing too. A 160/60-17 is 12 mm taller than a 150/60-17 and 1.96 per cent longer round, so an indicated 100 is 101.96 true and the odometer loses the same 1.96 per cent. What it leaves out: the tyre's real rolling circumference under load, which runs a per cent or two under the geometric figure and shrinks as the tyre wears; clutch and drivetrain losses, which do not change the ratio but do change what the engine can pull; speedo error the bike already had before you touched it, which is usually a few per cent optimistic from the factory; and the practical side of a front sprocket change, which is chain length, chain wear and clearance at the swingarm.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
