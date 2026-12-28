@@ -282,7 +282,7 @@
       daySame:'نفس اليوم', dayNext:'اليوم اللي بعده', dayPlus:'بعد {n} يوم', dayPrev:'قبلها بـ{n} يوم',
       bodyLine:'الوصول الساعة {t} محلي حاسس بيه {b}، لأن ساعتك لسه على توقيت {city}.',
       badArrive:'اختار مدينتين وتاريخ ووقت إقلاع.',
-      vLag:'ساعتك متأخرة {d}',
+      vLag:'فرق الساعة {d}',
       vLagSame:'مفيش فارق توقيت، الساعات متطابقة',
       subLag:'من {fromCity} لـ{toCity} الفرق {diff} {dir}. المتوقع حوالي {days} ترجع طبيعي.',
       subLagSame:'{fromCity} و{toCity} على نفس الساعة في التاريخ ده، فمفيش حاجة تتزحزح.',
@@ -352,6 +352,11 @@
     if(m) parts.push(q(m,0)+' min');
     if(!parts.length) parts.push('0');
     return parts.join(' ');
+  }
+  function daysLabel(n){
+    if(n===1) return t('daysWordOne');
+    if(n===2) return L()==='ar' ? 'يومين' : '2 days';
+    return t('daysWord',{n:q(n,0)});
   }
   function diffWords(min){
     var a=Math.abs(min);
@@ -423,15 +428,15 @@
     var kp=[
       [t('kShift'), diffWords(r.diffMin)],
       [t('kDir'), dir],
-      [t('kDays'), days===1? t('daysWordOne') : t('daysWord',{n:q(days,0)})],
+      [t('kDays'), daysLabel(days)],
       [t('kBed'), iso(hhmm(Math.round(bed*60)))]
     ];
     out.innerHTML='<div class="verdict '+(days>=3?'v-warn':'v-ok')+'"><span class="badge">'+t('badgeLag')+'</span><div><h3>'+
-      t('vLag',{d:diffWords(r.diffMin)})+'</h3><p>'+t('subLag',{fromCity:cityName(r.depZ),toCity:cityName(r.arrZ),diff:diffWords(r.diffMin),dir:dir,days:(days===1?t('daysWordOne'):t('daysWord',{n:q(days,0)}))})+'</p></div></div>'+
+      t('vLag',{d:diffWords(r.diffMin)})+'</h3><p>'+t('subLag',{fromCity:cityName(r.depZ),toCity:cityName(r.arrZ),diff:diffWords(r.diffMin),dir:dir,days:daysLabel(days)})+'</p></div></div>'+
       '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>'+
       '<h3 style="font-size:17px;margin:26px 0 4px">'+t('planH')+'</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+t('colDay')+'</th><th>'+t('colBed')+'</th><th>'+t('colWake')+'</th><th>'+t('colShift')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
     lagNote.innerHTML='<b>'+(L()==='ar'?'بأرقامك: ':'With your numbers: ')+'</b>'+
-      t('lagNote2',{hours:diffWords(r.diffMin),dir:dir,days:(days===1?t('daysWordOne'):t('daysWord',{n:q(days,0)})),step:iso(num(stepH,1)+(L()==='ar'?' ساعة':' h')),when:(later?(L()==='ar'?'متأخر':'later'):(L()==='ar'?'بدري':'earlier'))});
+      t('lagNote2',{hours:diffWords(r.diffMin),dir:dir,days:daysLabel(days),step:iso(num(stepH,1)+(L()==='ar'?' ساعة':' h')),when:(later?(L()==='ar'?'متأخر':'later'):(L()==='ar'?'بدري':'earlier'))});
   }
 
   function renderCall(){
