@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print job cost · paper, ink, labour and a price that holds</title>
+<meta name="title-en" data-title-en="Print job cost · paper, ink, labour and a price that holds" data-title-ar="تكلفة الطباعة · الورق والحبر والمصنعية وسعر يغطي">
+<meta name="description" content="Free print shop calculator: the sheets a job really needs with waste, the paper, ink and labour cost per copy, and the selling price that leaves the margin you asked for rather than the markup you confused it with.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/print-cost/">
+<meta property="og:title" content="Print job cost">
+<meta property="og:description" content="Sheets, paper, ink, labour, cost per copy and the price that leaves your margin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/print-cost/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Print job cost","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Print shop cost calculator: sheets with waste, paper, ink and labour cost, cost per copy, and the selling price for a target margin.","url":"https://ehabgmagency-del.github.io/projects/print-cost/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I work out the cost of a print job?","acceptedAnswer":{"@type":"Answer","text":"Three costs add up: paper, which is the ream price divided by the sheets in the ream times the sheets the job really uses including waste; ink, which is the cost per printed sheet times the same sheets; and labour, which is the minutes the job takes at your hourly rate. Divide the total by the copies and you have the cost per copy."}},
+{"@type":"Question","name":"What is the difference between markup and margin?","acceptedAnswer":{"@type":"Answer","text":"A 30 percent markup adds 30 percent of the cost to the cost, so 100 becomes 130. A 30 percent margin means 30 percent of the price is profit, so the price is 100 divided by 0.7, which is 143. Mixing them up quietly eats a third of the profit you thought you had."}},
+{"@type":"Question","name":"Why does a print job need waste?","acceptedAnswer":{"@type":"Answer","text":"Because every run spoils sheets: the first few while the machine settles, the ones with a mark or a misregistration, and the sheets the customer rejects. Five percent is a normal allowance on a short run, and it has to be in the price or it comes out of the profit."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What the job costs, and what to charge for it" data-ar="الشغل بيكلفك كام، وتاخد عليه كام">What the job costs, and what to charge for it</h1>
+  <p class="sub" data-en="Enter the job once and the three numbers follow: the sheets it really eats once waste is counted, the paper, ink and labour inside every copy, and the price that leaves the margin you meant rather than the markup people confuse it with." data-ar="دخّل الشغل مرة والتلات أرقام دول بيتبعوه: الفرايط اللي بياخدها فعلاً بعد الوَست، والورق والحبر والمصنعية اللي جوه كل نسخة، والسعر اللي بيسيب الهامش اللي انت قصده مش الماركب اللي الناس بتلخبطه بيه.">Enter the job once and the three numbers follow: the sheets it really eats once waste is counted, the paper, ink and labour inside every copy, and the price that leaves the margin you meant rather than the markup people confuse it with.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="copies" data-en="Copies" data-ar="عدد النسخ">Copies</label><input type="number" id="copies" value="500" min="1" max="100000" step="1"></div>
+      <div class="field"><label for="pages" data-en="Pages per copy" data-ar="صفحات في النسخة">Pages per copy</label><input type="number" id="pages" value="8" min="1" max="400" step="1"></div>
+      <div class="field"><label for="pps" data-en="Sides printed" data-ar="الطباعة على كام وش">Sides printed</label>
+        <select id="pps"><option value="1" data-en="One side (a sheet per page)" data-ar="وش واحد (فرخ لكل صفحة)">One side (a sheet per page)</option><option value="2" selected data-en="Both sides (duplex)" data-ar="وشين (دوبلكس)">Both sides (duplex)</option></select></div>
+      <div class="field"><label for="ream" data-en="Paper price per ream" data-ar="سعر رزمة الورق">Paper price per ream</label><input type="number" id="ream" value="180" min="1" max="5000" step="5"></div>
+      <div class="field"><label for="ink" data-en="Ink cost per sheet" data-ar="تكلفة الحبر للفرخ">Ink cost per sheet</label><input type="number" id="ink" value="0.35" min="0" max="50" step="0.05"></div>
+      <div class="field"><label for="waste" data-en="Waste (%)" data-ar="الوَست (%)">Waste (%)</label><input type="number" id="waste" value="5" min="0" max="40" step="1"></div>
+      <div class="field"><label for="rate" data-en="Labour per hour" data-ar="أجر الساعة">Labour per hour</label><input type="number" id="rate" value="60" min="0" max="2000" step="5"></div>
+      <div class="field"><label for="mins" data-en="Minutes per 100 sheets" data-ar="دقايق لكل 100 فرخ">Minutes per 100 sheets</label><input type="number" id="mins" value="6" min="0" max="120" step="1"></div>
+      <div class="field"><label for="margin" data-en="Margin you want (%)" data-ar="الهامش اللي عايزه (%)">Margin you want (%)</label><input type="number" id="margin" value="30" min="1" max="90" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="paper" aria-pressed="true" data-en="Sheets and paper" data-ar="الفرايط والورق">Sheets and paper</button>
+      <button data-tab="cost" aria-pressed="false" data-en="Cost per copy" data-ar="التكلفة للنسخة">Cost per copy</button>
+      <button data-tab="price" aria-pressed="false" data-en="Price and margin" data-ar="السعر والهامش">Price and margin</button>
+    </div>
+
+    <div id="pane-paper">
+      <p class="hint" data-en="A sheet carries two pages when you print both sides, so the sheet count is the page count divided by two and rounded up per copy. Waste is a percentage on top, because a run without waste does not exist." data-ar="الفرخ بيشيل صفحتين لو طبعت على الوشين، فعدد الفرايط = الصفحات ÷ 2 ومقرّب لفوق لكل نسخة. الوَست نسبة فوقهم، لأن شغل من غير وَست مش موجود.">A sheet carries two pages when you print both sides, so the sheet count is the page count divided by two and rounded up per copy. Waste is a percentage on top, because a run without waste does not exist.</p>
+      <div class="out" id="out-paper"></div>
+      <p class="note" id="note-paper"></p>
+      <div class="tbl-wrap" id="wrap-paper"></div>
+    </div>
+
+    <div id="pane-cost" hidden>
+      <p class="hint" data-en="Paper is a fraction of a piastre per sheet; ink and time are what people forget. Both are charged on the sheets that actually went through the machine, waste included." data-ar="الورق جزء من القرش للفرخ؛ الحبر والوقت هما اللي الناس بتنساهم. الاتنين بيتحسبوا على الفرايط اللي عدت في الماكينة فعلاً، بالوَست.">Paper is a fraction of a piastre per sheet; ink and time are what people forget. Both are charged on the sheets that actually went through the machine, waste included.</p>
+      <div class="out" id="out-cost"></div>
+      <p class="note" id="note-cost"></p>
+      <div class="tbl-wrap" id="wrap-cost"></div>
+    </div>
+
+    <div id="pane-price" hidden>
+      <p class="hint" data-en="Margin is a share of the price, markup is a share of the cost. They are not the same number, and the gap grows as the percentage rises." data-ar="الهامش نسبة من السعر، والماركب نسبة من التكلفة. مش نفس الرقم، والفرق بيكبر كل ما النسبة تعلى.">Margin is a share of the price, markup is a share of the cost. They are not the same number, and the gap grows as the percentage rises.</p>
+      <div class="out" id="out-price"></div>
+      <p class="note" id="note-price"></p>
+      <div class="tbl-wrap" id="wrap-price"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A print job is three costs, and shops usually price only the first two. Paper is the ream price divided by the five hundred sheets in it: a 180 pound ream is 0.36 per sheet, which sounds like nothing until a 2,000 sheet job turns it into 756. Ink is a per-sheet figure that depends on coverage, and it is the line that separates a shop that makes money from one that works for free, because a solid background costs twenty times a page of text." data-ar="الشغل الطباعة تلات تكاليف، والمطابع عادة بتسعّر أول اتنين بس. الورق = سعر الرزمة ÷ 500 فرخ: رزمة بـ180 جنيه يعني 0.36 للفرخ، وده يبان مفيش لحد ما شغل 2000 فرخ يحوّله 756. الحبر رقم للفرخ بيعتمد على التغطية، وهو السطر اللي بيفرّق بين مطبعة بتكسب ومطبعة بتشتغل ببلاش، لأن خلفية مليانة لون بتكلف عشرين ضعف صفحة نص.">A print job is three costs, and shops usually price only the first two. Paper is the ream price divided by the five hundred sheets in it: a 180 pound ream is 0.36 per sheet, which sounds like nothing until a 2,000 sheet job turns it into 756. Ink is a per-sheet figure that depends on coverage, and it is the line that separates a shop that makes money from one that works for free, because a solid background costs twenty times a page of text.</p>
+    <p data-en="Labour is the cost nobody puts on the quote. Six minutes per hundred sheets sounds small until the job is two thousand sheets: 126 minutes, two hours of somebody's day, and at 60 an hour that is 126 on a job whose paper cost 756. A quote that ignores it pays the worker out of the profit and calls the difference a good month." data-ar="المصنعية هي التكلفة اللي محدش بيحطها في العرض. ست دقايق لكل 100 فرخ تبان قليلة لحد ما الشغل يبقى 2000 فرخ: 126 دقيقة، ساعتين من يوم حد، وعلى 60 في الساعة يبقى 126 على شغل ورقه بـ756. العرض اللي بيسيبها بيدفع للعامل من الربح ويسمي الفرق شهر كويس.">Labour is the cost nobody puts on the quote. Six minutes per hundred sheets sounds small until the job is two thousand sheets: 126 minutes, two hours of somebody's day, and at 60 an hour that is 126 on a job whose paper cost 756. A quote that ignores it pays the worker out of the profit and calls the difference a good month.</p>
+    <p data-en="Then the trap. A 30 percent markup takes the cost and adds 30 percent of it: 100 becomes 130, and the profit is 23 percent of the price, not 30. A 30 percent margin divides the cost by 0.7 and gives 143, and only then is 30 percent of what the customer pays actually profit. The difference is 13 on every 100 of cost, which on a month of jobs is the difference between a business and a hobby. The table in the third tab shows both columns side by side so the gap is visible before you send the quote." data-ar="وبعدين الفخ. الماركب 30% بياخد التكلفة ويزوّد عليها 30% منها: 100 تبقى 130، والربح 23% من السعر مش 30. الهامش 30% بيقسم التكلفة على 0.7 ويدّي 143، وساعتها بس الـ30% من اللي العميل بيدفعه يبقى ربح فعلاً. الفرق 13 على كل 100 تكلفة، وعلى شهر شغل ده الفرق بين بيزنس وهواية. جدول التاب التالت بيوريك العمودين جانب بعض عشان الفرق يبان قبل ما تبعت العرض.">Then the trap. A 30 percent markup takes the cost and adds 30 percent of it: 100 becomes 130, and the profit is 23 percent of the price, not 30. A 30 percent margin divides the cost by 0.7 and gives 143, and only then is 30 percent of what the customer pays actually profit. The difference is 13 on every 100 of cost, which on a month of jobs is the difference between a business and a hobby. The table in the third tab shows both columns side by side so the gap is visible before you send the quote.</p>
+    <p data-en="Two things this calculator does not know: your machine's click charge if you print digital, and the VAT you have to add on top if you are registered. Both go in before the margin, not after, or the margin is calculated on a number that was never your cost." data-ar="حاجتين الحاسبة دي مش عارفاها: تكلفة الكليك بتاعة الماكينة لو بتطبع ديجيتال، والضريبة اللي لازم تضيفها فوق لو انت مسجل. الاتنين بيدخلوا قبل الهامش مش بعده، وإلا الهامش بيتحسب على رقم مش تكلفتك أصلاً.">Two things this calculator does not know: your machine's click charge if you print digital, and the VAT you have to add on top if you are registered. Both go in before the margin, not after, or the margin is calculated on a number that was never your cost.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
