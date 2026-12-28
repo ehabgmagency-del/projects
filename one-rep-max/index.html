@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-rep max &amp; plate loading · estimate, percentages, plates</title>
+<meta name="title-en" data-title-en="One-rep max &amp; plate loading · estimate, percentages, plates" data-title-ar="حاسبة أقصى وزن وترتيب الأثقال · التقدير والنسب والأقراص">
+<meta name="description" content="Free gym calculator: estimate your one-rep max from a set you already did, turn it into training percentages, and see exactly which plates go on each side of the bar.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/one-rep-max/">
+<meta property="og:title" content="One-rep max &amp; plate loading">
+<meta property="og:description" content="Estimate your 1RM from a working set, get the percentage table, and load the bar without arithmetic mid-set.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/one-rep-max/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:34px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .plates{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .plate{background:var(--acc-soft);color:var(--acc);border:1px solid #cfd8f8;border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  .plate.small{background:var(--soft);color:var(--ink2);border-color:var(--line)}
+  .barbar{font-size:13px;color:var(--mut);margin:10px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"One-rep max & plate loading","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate a one-rep max from a working set, get training percentages, and see the plates for each side of the bar.","url":"https://ehabgmagency-del.github.io/projects/one-rep-max/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is the one-rep max estimated?","acceptedAnswer":{"@type":"Answer","text":"From a set you already did: the weight multiplied by one plus the reps over thirty (Epley), or the weight times thirty-six over thirty-seven minus the reps (Brzycki). Both are fits to data from real lifters, not physiology, and both are least reliable above ten reps."}},
+{"@type":"Question","name":"Should I test a real one-rep max?","acceptedAnswer":{"@type":"Answer","text":"Only with a spotter, a rack and a warm-up that earns it. For training purposes the estimate from a hard set of three to six is close enough, and it carries none of the risk of a true single."}},
+{"@type":"Question","name":"Why are the percentages rounded?","acceptedAnswer":{"@type":"Answer","text":"Because a bar can only be loaded in steps of the smallest plate you have, usually 2.5 kg or 5 lb per side. Rounding to the nearest loadable weight keeps you within half a percent of the target percentage."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What is your one-rep max, and what goes on the bar?" data-ar="أقصى وزن ليك كام، وإيه اللي يتحط على البار؟">What is your one-rep max, and what goes on the bar?</h1>
+  <p class="sub" data-en="Put in a set you have already done and this estimates your one-rep max, turns it into training percentages, and tells you which plates go on each side. No testing a true single to find out." data-ar="اكتب مجموعة عملتها فعلًا، والأداة تقدّر أقصى وزن ليك، وتحوّله لنسب تدريب، وتقولك أنهي أقراص تتحط على كل ناحية. من غير ما تجرب أقصى وزن فعلي عشان تعرف.">Put in a set you have already done and this estimates your one-rep max, turns it into training percentages, and tells you which plates go on each side. No testing a true single to find out.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-unit">
+        <label for="unit" data-en="Units" data-ar="الوحدات">Units</label>
+        <select id="unit">
+          <option value="kg" data-en="Kilograms" data-ar="كيلوجرام">Kilograms</option>
+          <option value="lb" data-en="Pounds" data-ar="رطل">Pounds</option>
+        </select>
+      </div>
+      <div class="field" id="f-w">
+        <label for="w" data-en="Weight lifted" data-ar="الوزن اللي رفعته">Weight lifted</label>
+        <input type="number" id="w" min="1" step="2.5" value="80" inputmode="decimal">
+      </div>
+      <div class="field" id="f-r">
+        <label for="r" data-en="Reps you did" data-ar="عدد التكرارات">Reps you did</label>
+        <input type="number" id="r" min="1" max="30" step="1" value="5" inputmode="numeric">
+      </div>
+      <div class="field" id="f-m" hidden>
+        <label for="m" data-en="Your one-rep max" data-ar="أقصى وزن ليك">Your one-rep max</label>
+        <input type="number" id="m" min="1" step="2.5" value="100" inputmode="decimal">
+      </div>
+      <div class="field" id="f-t" hidden>
+        <label for="t" data-en="Weight you want to load" data-ar="الوزن اللي عايز تحمله">Weight you want to load</label>
+        <input type="number" id="t" min="1" step="2.5" value="100" inputmode="decimal">
+      </div>
+      <div class="field" id="f-bar" hidden>
+        <label for="bar" data-en="Bar weight" data-ar="وزن البار">Bar weight</label>
+        <input type="number" id="bar" min="0" step="2.5" value="20" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="The two formulas meet at ten reps" data-ar="المعادلتين بيتقابلوا عند 10 تكرارات">The two formulas meet at ten reps</h2>
+    <p data-en="Epley is the weight times one plus the reps over thirty. Brzycki is the weight times thirty-six over thirty-seven minus the reps. Neither is a law of nature: both are curves fitted to what real lifters lifted, which is why they disagree at all. What is worth knowing is that they cross exactly at ten reps, where both say the weight is 1.333 times what you lifted. Below ten reps Epley reads higher; above ten Brzycki does. At your numbers:" data-ar="إيبلي: الوزن × (1 + التكرارات ÷ 30). برزيكي: الوزن × 36 ÷ (37 − التكرارات). مفيش واحدة فيهم قانون طبيعة: الاتنين منحنى معمول على أساس أرقام رافعين حقيقيين، وعشان كده بيختلفوا. اللي يستاهل تعرفه إنهم بيتقابلوا بالظبط عند 10 تكرارات، وساعتها الاتنين بيقولوا الوزن = 1.333 اللي رفعته. تحت 10 تكرارات إيبلي بيطلع أعلى، وفوق 10 برزيكي. بأرقامك:">Epley is the weight times one plus the reps over thirty. Brzycki is the weight times thirty-six over thirty-seven minus the reps. Neither is a law of nature: both are curves fitted to what real lifters lifted, which is why they disagree at all. What is worth knowing is that they cross exactly at ten reps, where both say the weight is 1.333 times what you lifted. Below ten reps Epley reads higher; above ten Brzycki does. At your numbers:</p>
+    <p id="formulaNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why the percentages get rounded to plates" data-ar="ليه النسب بتتقرّب لأقراص">Why the percentages get rounded to plates</h2>
+    <p data-en="80% of 93.3 is 74.6, and no bar takes 74.6. The smallest pair in a normal gym is 2.5 kg or 5 lb, so the honest target is the nearest weight you can actually load. That rounding moves the percentage by under half a percent, which is smaller than the day-to-day noise in how you feel, so it costs nothing." data-ar="80% من 93.3 يبقى 74.6، ومفيش بار بياخد 74.6. أصغر زوج في الجيم العادي 2.5 كجم أو 5 رطل، فالهدف الحقيقي هو أقرب وزن تقدر تحمله فعلًا. التقريب ده بيحرك النسبة أقل من نص في المية، وده أقل من تقلّب إحساسك من يوم ليوم، يعني مش خسران حاجة.">80% of 93.3 is 74.6, and no bar takes 74.6. The smallest pair in a normal gym is 2.5 kg or 5 lb, so the honest target is the nearest weight you can actually load. That rounding moves the percentage by under half a percent, which is smaller than the day-to-day noise in how you feel, so it costs nothing.</p>
+
+    <h2 style="margin-top:26px" data-en="What the estimate is not" data-ar="التقدير ده مش إيه">What the estimate is not</h2>
+    <ul>
+      <li data-en="It is not a max attempt. Do not load it and try a single without a spotter and a rack; the number exists to set training weights, not to be tested." data-ar="ده مش تجربة أقصى وزن. متحمّله وتجرب تكرار واحد من غير حد يأمّن عليك ومن غير حامل؛ الرقم موجود عشان تحدد أوزان التدريب، مش عشان تجربه.">It is not a max attempt. Do not load it and try a single without a spotter and a rack; the number exists to set training weights, not to be tested.</li>
+      <li data-en="It says nothing about which lift it is. Squat, bench, deadlift and press each have their own max, so keep a separate number for each." data-ar="مش بيقول أي تمرين. السكوات والبنش والرفعة الميتة والضغط كل واحد ليه رقمه، فخلي لكل تمرين رقم لوحده.">It says nothing about which lift it is. Squat, bench, deadlift and press each have their own max, so keep a separate number for each.</li>
+      <li data-en="It drifts when the set is long. Above ten reps the formulas lean on endurance as much as strength, so a set of fifteen estimates a max you may not be able to lift at all." data-ar="بيتزحلق لما المجموعة تطول. فوق 10 تكرارات المعادلات بتعتمد على التحمّل زي القوة، فمجموعة 15 بتقدّر وزن ممكن متقدرش ترفعه أصلًا.">It drifts when the set is long. Above ten reps the formulas lean on endurance as much as strength, so a set of fifteen estimates a max you may not be able to lift at all.</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Which formula should I trust?" data-ar="أثق في أنهي معادلة؟">Which formula should I trust?</b><br>
+      <span data-en="The average of the two, which is what the headline number here is. Between three and eight reps they are close; if you want one number to plan with, that average is it." data-ar="متوسط الاتنين، وهو الرقم الكبير اللي فوق. بين 3 و8 تكرارات الفرق بينهم صغير؛ لو عايز رقم واحد تخطط بيه، خد المتوسط.">The average of the two, which is what the headline number here is. Between three and eight reps they are close; if you want one number to plan with, that average is it.</span></p>
+    <p><b data-en="How many reps does a percentage give me?" data-ar="النسبة دي تطلع كام تكرار؟">How many reps does a percentage give me?</b><br>
+      <span data-en="The table in the second tab inverts Epley, so 80% works out to about 8 reps and 90% to about 3. Treat it as a target for a hard set, not a guarantee on the day." data-ar="الجدول في التاب التاني بيعكس معادلة إيبلي، فـ80% تطلع حوالي 8 تكرارات و90% حوالي 3. اعتبرها هدف لمجموعة صعبة، مش ضمان في اليوم نفسه.">The table in the second tab inverts Epley, so 80% works out to about 8 reps and 90% to about 3. Treat it as a target for a hard set, not a guarantee on the day.</span></p>
+    <p><b data-en="What if the weight is not achievable with my plates?" data-ar="لو الوزن مش ممكن بأقراصي؟">What if the weight is not achievable with my plates?</b><br>
+      <span data-en="The plate tab says so and shows the closest weight the plates can make, plus what is left over. It only uses plates a normal gym has: 25, 20, 15, 10, 5, 2.5 and 1.25 kg, or 45, 35, 25, 10, 5 and 2.5 lb." data-ar="تاب الأقراص بيقولك كده وبيوري أقرب وزن الأقراص تقدر تعمله، والفاضل كام. بيستخدم بس الأقراص الموجودة في الجيم العادي: 25 و20 و15 و10 و5 و2.5 و1.25 كجم، أو 45 و35 و25 و10 و5 و2.5 رطل.">The plate tab says so and shows the closest weight the plates can make, plus what is left over. It only uses plates a normal gym has: 25, 20, 15, 10, 5, 2.5 and 1.25 kg, or 45, 35, 25, 10, 5 and 2.5 lb.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), tabsEl=document.getElementById('tabs'), hintEl=document.getElementById('hint');
+  var elUnit=document.getElementById('unit'), elW=document.getElementById('w'), elR=document.getElementById('r'),
+      elM=document.getElementById('m'), elT=document.getElementById('t'), elBar=document.getElementById('bar');
+  var fW=document.getElementById('f-w'), fR=document.getElementById('f-r'), fM=document.getElementById('f-m'),
+      fT=document.getElementById('f-t'), fBar=document.getElementById('f-bar');
+  var formulaNote=document.getElementById('formulaNote');
+  var state={tab:'est'};
+
+  var PLATES={kg:[25,20,15,10,5,2.5,1.25], lb:[45,35,25,10,5,2.5]};
+  var BAR={kg:20, lb:45};
+  var INC={kg:2.5, lb:5};
+
+  var T={
+    en:{
+      tabEst:'Estimate 1RM', tabPct:'Training percentages', tabPlates:'Load the bar',
+      badgeEst:'Estimate', badgePct:'Percentages', badgePlates:'Plates',
+      hintEst:'Use a hard set of three to eight reps. The set should have been close to failure, not a warm-up.',
+      hintPct:'Put in your one-rep max, or the estimate from the first tab, and read the weights off the table.',
+      hintPlates:'Bar weight is the empty bar: 20 kg or 45 lb in most gyms. Plates are shown per side.',
+      estV:'Your one-rep max is about {m}',
+      estSub:'From {w} for {r} reps: Epley says {a}, Brzycki says {b}. The number above is the average of the two.',
+      estWarn:'Above ten reps the estimate drifts: the set measures endurance as much as strength, so treat this as a rough ceiling.',
+      kEst:'Estimated 1RM', kEpley:'Epley', kBrzycki:'Brzycki', kSet:'Your set',
+      pctV:'{p} of {m} is {w}',
+      pctSub:'Which is about {reps} reps at that weight, and needs {plates} per side.',
+      pctSubNone:'Which is about {reps} reps at that weight, and is lighter than the empty bar.',
+      pctTableH:'Every percentage, and the weight you can actually load', colPct:'Percent', colWeight:'Weight', colReps:'About reps', colPlate:'Per side',
+      plateV:'{t} is {plates} on each side',
+      plateSub:'On a {bar} bar that comes to {total}, within {off} of the weight you asked for.',
+      plateSubExact:'On a {bar} bar that comes to exactly {total}.',
+      kTotal:'Total on the bar',
+      plateVBar:'{t} is the empty bar, no plates',
+      plateSubBar:'A {bar} bar with nothing on it.',
+      plateVBad:'That weight is below the bar',
+      plateVBadSub:'A {bar} bar already weighs more than {t}. Load more or use a lighter bar.',
+      plateVNone:'Those plates cannot make {t}',
+      plateVNoneSub:'The closest loadable weight is {best}, which is {off} away. Add smaller plates or pick another weight.',
+      plateEmpty:'no plates',
+      perSide:'per side',
+      barLabel:'Bar',
+      leftover:'{x} left over',
+      note:'Weights are rounded to {inc}, the smallest pair most gyms have. Percentages use Epley inverted for the rep count.',
+      bad:'Enter a weight and a rep count above zero.',
+      badM:'Enter a one-rep max above zero.',
+      badT:'Enter a weight above zero.',
+      unitKg:'kg', unitLb:'lb',
+      formula:'Epley gives {a} and Brzycki {b}, a gap of {g} ({pct} of the estimate). At ten reps both would say {ten} for the same set, which is where the two curves cross.'
+    },
+    ar:{
+      tabEst:'تقدير أقصى وزن', tabPct:'نسب التدريب', tabPlates:'حمّل البار',
+      badgeEst:'تقدير', badgePct:'نسب', badgePlates:'أقراص',
+      hintEst:'استخدم مجموعة صعبة من 3 لـ8 تكرارات، قريبة من الإجهاد مش تسخين.',
+      hintPct:'اكتب أقصى وزن ليك، أو التقدير من التاب الأول، واقرا الأوزان من الجدول.',
+      hintPlates:'وزن البار هو البار الفاضي: 20 كجم أو 45 رطل في أغلب الجيمات. الأقراص بتتحسب لكل ناحية.',
+      estV:'أقصى وزن ليك حوالي {m}',
+      estSub:'من {w} في {r} تكرار: إيبلي بيقول {a}، وبرزيكي بيقول {b}. الرقم اللي فوق متوسط الاتنين.',
+      estWarn:'فوق 10 تكرارات التقدير بيتزحلق: المجموعة بتبقى بتقيس التحمّل زي القوة، فخد الرقم كسقف تقريبي.',
+      kEst:'أقصى وزن مقدّر', kEpley:'إيبلي', kBrzycki:'برزيكي', kSet:'مجموعتك',
+      pctV:'{p} من {m} يبقى {w}',
+      pctSub:'يعني حوالي {reps} تكرار بالوزن ده، ومحتاج {plates} لكل ناحية.',
+      pctSubNone:'يعني حوالي {reps} تكرار بالوزن ده، وأقل من البار الفاضي.',
+      pctTableH:'كل نسبة، والوزن اللي تقدر تحمله فعلًا', colPct:'النسبة', colWeight:'الوزن', colReps:'تكرارات تقريبًا', colPlate:'لكل ناحية',
+      plateV:'{t} يبقى {plates} على كل ناحية',
+      plateSub:'على بار {bar} الإجمالي {total}، بفرق {off} عن الوزن اللي طلبته.',
+      plateSubExact:'على بار {bar} الإجمالي {total} بالظبط.',
+      kTotal:'الإجمالي على البار',
+      plateVBar:'{t} يبقى البار الفاضي، من غير أقراص',
+      plateSubBar:'بار {bar} ومفيش عليه حاجة.',
+      plateVBad:'الوزن ده أقل من البار',
+      plateVBadSub:'بار {bar} لوحده وزنه أكتر من {t}. زوّد الوزن أو استخدم بار أخف.',
+      plateVNone:'الأقراص دي مش هتعمل {t}',
+      plateVNoneSub:'أقرب وزن ممكن {best}، بفرق {off}. زوّد أقراص أصغر أو اختار وزن تاني.',
+      plateEmpty:'مفيش أقراص',
+      perSide:'لكل ناحية',
+      barLabel:'البار',
+      leftover:'فاضل {x}',
+      note:'الأوزان مقرّبة لـ{inc}، أصغر زوج في أغلب الجيمات. النسب محسوبة بعكس معادلة إيبلي لعدد التكرارات.',
+      bad:'اكتب وزن وعدد تكرارات أكبر من صفر.',
+      badM:'اكتب أقصى وزن أكبر من صفر.',
+      badT:'اكتب وزن أكبر من صفر.',
+      unitKg:'كجم', unitLb:'رطل',
+      formula:'إيبلي بيطلع {a} وبرزيكي {b}، بفرق {g} ({pct} من التقدير). عند 10 تكرارات الاتنين هيقولوا {ten} لنفس المجموعة، وهناك بيتقابلوا.'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function t(k){ return T[lang()][k]; }
+  function iso(s){ return '\u2066'+s+'\u2069'; }
+  function fill(s,map){ return s.replace(/\{(\w+)\}/g,function(m,k){ return (k in map)?map[k]:m; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function nf(x,d){ if(!isFinite(x)) return '—';
+    return new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x); }
+  function n0(x){ return nf(x,0); } function n1(x){ return nf(x,1); }
+  function unit(){ return elUnit.value; }
+  function u(){ return lang()==='ar' ? (unit()==='kg'?t('unitKg'):t('unitLb')) : unit(); }
+  function wt(x,d){ return iso(nf(x,d===undefined?1:d)+' '+u()); }
+  function num(el){ var v=parseFloat(String(el.value).replace(',','.')); return isFinite(v)?v:NaN; }
+  function roundTo(x,inc){ return Math.round(x/inc)*inc; }
+
+  function loadPlates(total, bar, un){
+    var per=(total-bar)/2, list=[], left=per;
+    if(per<0) return {error:'below', per:per};
+    var avail=PLATES[un];
+    for(var i=0;i<avail.length;i++){
+      while(left>=avail[i]-1e-9){ list.push(avail[i]); left-=avail[i]; }
+    }
+    return {list:list, left:left, per:per, made:bar+2*(per-left)};
+  }
+
+  function buildTabs(){
+    tabsEl.innerHTML='';
+    [['est',t('tabEst')],['pct',t('tabPct')],['plates',t('tabPlates')]].forEach(function(p){
+      var b=document.createElement('button');
+      b.textContent=p[1];
+      b.setAttribute('aria-pressed', state.tab===p[0]);
+      b.onclick=function(){ state.tab=p[0]; buildTabs(); render(); };
+      tabsEl.appendChild(b);
+    });
+    var e=state.tab==='est', p=state.tab==='pct', pl=state.tab==='plates';
+    fW.hidden=!e; fR.hidden=!e; fM.hidden=!p; fT.hidden=!pl; fBar.hidden=!pl;
+    hintEl.textContent = e?t('hintEst'):(p?t('hintPct'):t('hintPlates'));
+  }
+
+  function badge(){
+    var bd = state.tab==='est'?t('badgeEst'):(state.tab==='pct'?t('badgePct'):t('badgePlates'));
+    return '<span class="badge">'+esc(bd)+'</span>';
+  }
+  function box(cls,h,p){ return '<div class="verdict v-'+cls+'">'+badge()+'<div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div>'; }
+  function kpi(label,val){ return '<div class="kpi"><span>'+esc(label)+'</span><strong>'+val+'</strong></div>'; }
+
+  function render(){
+    var un=unit(), inc=INC[un], html='';
+
+    if(state.tab==='est'){
+      var w=num(elW), r=num(elR);
+      if(!(w>0) || !(r>0)){ out.innerHTML=box('bad',esc(t('bad'))); formulaNote.innerHTML=''; return; }
+      var ep=w*(1+r/30), br=w*36/(37-r), avg=(ep+br)/2;
+      html+=box(r>10?'warn':'ok',
+        fill(t('estV'),{m:'<b>'+wt(avg)+'</b>'}),
+        fill(t('estSub'),{w:wt(w), r:iso(n0(r)), a:wt(ep), b:wt(br)}) + (r>10?' '+esc(t('estWarn')):''));
+      html+='<div class="kpis">'
+        + kpi(t('kEst'), wt(avg))
+        + kpi(t('kEpley'), wt(ep))
+        + kpi(t('kBrzycki'), wt(br))
+        + kpi(t('kSet'), iso(n0(r)+' × '+nf(w,1)+' '+u()))
+        + '</div>';
+      out.innerHTML=html;
+      var gap=Math.abs(ep-br), ten=w*(1+10/30);
+      formulaNote.innerHTML='<b>'+esc(fill(t('formula'),{
+        a:wt(ep), b:wt(br), g:wt(gap), pct:iso(n1(gap/avg*100)+'%'), ten:wt(ten)
+      }))+'</b>';
+      return;
+    }
+
+    if(state.tab==='pct'){
+      var m=num(elM);
+      if(!(m>0)){ out.innerHTML=box('bad',esc(t('badM'))); return; }
+      var pcts=[95,90,85,80,75,70,65,60,55,50];
+      var p0=80, w80=roundTo(m*p0/100, inc), reps80=Math.max(1,Math.round(30*(m/w80-1)));
+      var lp80=loadPlates(w80, num(elBar)||BAR[un], un);
+      var platesTxt = (lp80.error==='below') ? t('plateEmpty') : (lp80.list.length? lp80.list.join(' + ') : t('plateEmpty'));
+      html+=box('ok', fill(t('pctV'),{p:iso(p0+'%'), m:wt(m), w:'<b>'+wt(w80)+'</b>'}),
+        fill(lp80.error==='below'?t('pctSubNone'):t('pctSub'),{reps:iso(n0(reps80)), plates:esc(platesTxt)}));
+      html+='<h3 class="sec-h">'+esc(t('pctTableH'))+'</h3>';
+      html+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('colPct'))+'</th><th>'+esc(t('colWeight'))+'</th><th>'+esc(t('colReps'))+'</th><th>'+esc(t('colPlate'))+'</th></tr></thead><tbody>';
+      for(var i=0;i<pcts.length;i++){
+        var pc=pcts[i], raw=m*pc/100, wl=roundTo(raw, inc);
+        var reps=Math.max(1, Math.round(30*(m/wl-1)));
+        var lp=loadPlates(wl, num(elBar)||BAR[un], un);
+        var ptxt = (lp.error==='below') ? t('plateEmpty') : (lp.list.length? lp.list.join(' + ') : t('plateEmpty'));
+        var own=(pc===p0);
+        html+='<tr'+(own?' class="own"':'')+'><td class="n">'+iso(pc+'%')+'</td><td class="n">'+wt(wl)+'</td><td class="n">'+iso(n0(reps))+'</td><td class="n">'+esc(ptxt)+'</td></tr>';
+      }
+      html+='</tbody></table></div>';
+      html+='<p class="note">'+esc(fill(t('note'),{inc:iso(n1(inc)+' '+u())}))+'</p>';
+      out.innerHTML=html;
+      return;
+    }
+
+    if(state.tab==='plates'){
+      var tg=num(elT), bar=num(elBar);
+      if(!(tg>0)){ out.innerHTML=box('bad',esc(t('badT'))); return; }
+      if(!(bar>=0)) bar=BAR[un];
+      var res=loadPlates(tg, bar, un);
+      if(res.error==='below'){
+        html+=box('bad', esc(t('plateVBad')), fill(t('plateVBadSub'),{bar:wt(bar), t:wt(tg)}));
+        out.innerHTML=html; return;
+      }
+      var achievable = res.left < 1e-9;
+      var platesHtml='';
+      if(res.list.length){
+        platesHtml='<div class="plates">'+res.list.map(function(p,idx){
+          return '<span class="plate'+(idx>2?' small':'')+'">'+iso(n1(p)+' '+u())+'</span>';
+        }).join('')+'</div>';
+      }
+      if(achievable){
+        html+=box('ok', fill(t('plateV'),{t:'<b>'+wt(tg)+'</b>', plates:'<b>'+esc(res.list.length?res.list.join(' + '):t('plateEmpty'))+'</b>'}),
+          fill(t('plateSubExact'),{bar:wt(bar), total:'<b>'+wt(res.made)+'</b>'}));
+      } else {
+        var best=res.made;
+        html+=box('warn', fill(t('plateVNone'),{t:wt(tg)}),
+          fill(t('plateVNoneSub'),{best:'<b>'+wt(best)+'</b>', off:wt(tg-best)}));
+      }
+      html+=platesHtml;
+      html+='<p class="barbar">'+esc(t('barLabel'))+': '+wt(bar)+' · '+esc(t('perSide'))+': '+(res.list.length?esc(res.list.join(' + ')):esc(t('plateEmpty')))+'</p>';
+      html+='<div class="kpis">'
+        + kpi(t('barLabel'), wt(bar))
+        + kpi(t('perSide'), res.list.length?iso(n1(res.list.reduce(function(a,b){return a+b;},0))+' '+u()):t('plateEmpty'))
+        + kpi(t('kTotal'), wt(res.made))
+        + '</div>';
+      if(!achievable && res.left>1e-9){
+        html+='<p class="note">'+esc(fill(t('leftover'),{x:iso(n1(res.left*2)+' '+u())}))+'</p>';
+      }
+      out.innerHTML=html;
+      return;
+    }
+  }
+
+  [elW,elR,elM,elT,elBar].forEach(function(el){ el.addEventListener('input',render); });
+  elUnit.addEventListener('change',function(){
+    elBar.value = BAR[unit()];
+    render();
+  });
+  document.addEventListener('langchange',function(){ buildTabs(); render(); });
+
+  var q=new URLSearchParams(location.search);
+  if(['est','pct','plates'].indexOf(q.get('tab'))>=0) state.tab=q.get('tab');
+  if(q.get('unit')==='lb'){ elUnit.value='lb'; elBar.value=BAR.lb; elW.value=175; elM.value=225; elT.value=225; }
+  if(q.get('w')) elW.value=q.get('w');
+  if(q.get('r')) elR.value=q.get('r');
+  if(q.get('m')) elM.value=q.get('m');
+  if(q.get('t')) elT.value=q.get('t');
+
+  buildTabs();
+  render();
+})();
+</script>
+</body></html>
