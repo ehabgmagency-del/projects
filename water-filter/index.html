@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water filter · cartridge life, waste water and what a litre costs</title>
+<meta name="title-en" data-title-en="Water filter · cartridge life, waste water and what a litre costs" data-title-ar="فلتر المية · عمر الشمعة والمية اللي بتترمي وتكلفة اللتر">
+<meta name="description" content="Free water filter calculator: how long a cartridge lasts at your daily litres, the water the filter rejects, the cost of a litre, and what you save against bottled.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/water-filter/">
+<meta property="og:title" content="Water filter">
+<meta property="og:description" content="Cartridge life, the water it rejects, and the cost of a litre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/water-filter/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Water filter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How long a filter cartridge lasts, the water it rejects, the cost of a litre and the saving against bottled water.","url":"https://ehabgmagency-del.github.io/projects/water-filter/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How long does a 6,000 litre filter cartridge last?","acceptedAnswer":{"@type":"Answer","text":"At ten litres a day it lasts six hundred days, which is twenty months. At thirty litres a day it is two hundred days, under seven months."}},
+{"@type":"Question","name":"How much water does a reverse osmosis filter waste?","acceptedAnswer":{"@type":"Answer","text":"Three to four litres for every litre of drinking water, so ten litres a day of drinking water can send thirty litres down the drain."}},
+{"@type":"Question","name":"Is filtered water cheaper than bottled?","acceptedAnswer":{"@type":"Answer","text":"Several times cheaper. A cartridge works out around ten piastres a litre including the water it wastes, while a nineteen litre bottle of drinking water at twenty five pounds is about one pound thirty a litre."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a litre of filtered water costs, and when the cartridge runs out" data-ar="اللتر المفلتر بيتكلف كام، وامتى الشمعة تخلص">What a litre of filtered water costs, and when the cartridge runs out</h1>
+  <p class="sub" data-en="A filter is sold as a cartridge with a number of litres written on it, and that number is the whole calculation: your daily litres turn it into months, the water it rejects turns it into a water bill, and both together turn it into the price of a litre you can compare with a bottle." data-ar="الفلتر بيتباع كشمعة مكتوب عليها عدد لترات، والرقم ده هو الحسبة كلها: استهلاكك اليومي بيحوله لشهور، والمية اللي بيرفضها بتحوله لفاتورة مية، والاتنين مع بعض بيدوا سعر اللتر اللي تقدر تقارنه بالزجاجة.">A filter is sold as a cartridge with a number of litres written on it, and that number is the whole calculation: your daily litres turn it into months, the water it rejects turns it into a water bill, and both together turn it into the price of a litre you can compare with a bottle.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="lit" data-en="Litres a day" data-ar="لتر في اليوم">Litres a day</label><input type="number" id="lit" value="10" min="1" max="200" step="1"></div>
+      <div class="field"><label for="cap" data-en="Cartridge (litres)" data-ar="الشمعة (لتر)">Cartridge (litres)</label><input type="number" id="cap" value="6000" min="200" max="60000" step="100"></div>
+      <div class="field"><label for="price" data-en="Cartridge price" data-ar="سعر الشمعة">Cartridge price</label><input type="number" id="price" value="450" min="20" max="20000" step="10"></div>
+      <div class="field"><label for="waste" data-en="Litres rejected a litre" data-ar="لتر بيروح لكل لتر">Litres rejected a litre</label><input type="number" id="waste" value="3" min="0" max="10" step="0.5"></div>
+      <div class="field"><label for="m3" data-en="Water and sewer a m³" data-ar="سعر المتر مية وصرف">Water and sewer a m³</label><input type="number" id="m3" value="8" min="0.5" max="100" step="0.5"></div>
+      <div class="field"><label for="jug" data-en="Bottled water a 19 L jug" data-ar="زجاجة 19 لتر">Bottled water a 19 L jug</label><input type="number" id="jug" value="25" min="2" max="500" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="cart" aria-pressed="true" data-en="The cartridge" data-ar="الشمعة">The cartridge</button>
+      <button data-tab="waste" aria-pressed="false" data-en="The waste" data-ar="الهدر">The waste</button>
+      <button data-tab="bottle" aria-pressed="false" data-en="Against bottles" data-ar="ضد المعبأة">Against bottles</button>
+    </div>
+
+    <div id="pane-cart">
+      <p class="hint" data-en="Divide the cartridge's litres by your daily litres and you get days; divide by thirty and you get months. The cost of a litre is the cartridge divided by its litres, plus the water it draws to make them." data-ar="اقسم لترات الشمعة على استهلاكك اليومي تطلع الأيام؛ واقسم على 30 تطلع الشهور. وتكلفة اللتر = سعر الشمعة ÷ لتراتها، زائد المية اللي بتسحبها عشان تعملها.">Divide the cartridge's litres by your daily litres and you get days; divide by thirty and you get months. The cost of a litre is the cartridge divided by its litres, plus the water it draws to make them.</p>
+      <div class="out" id="out-cart"></div>
+      <p class="note" id="note-cart"></p>
+      <div class="tbl-wrap" id="wrap-cart"></div>
+    </div>
+
+    <div id="pane-waste" hidden>
+      <p class="hint" data-en="A reverse osmosis filter pushes water through a membrane and sends the concentrated rest down the drain to keep the membrane clean. Three or four litres per litre is normal, one is a good modern unit, and every one of them is water you pay for twice: once in and once out." data-ar="فلتر التناضح العكسي بيدفع المية عبر الغشاء ويرمي الباقي المركّز في الصرف عشان الغشاء يفضل نضيف. تلاتة أو أربعة لتر لكل لتر عادي، وواحد معناه جهاز حديث كويس، وكل لتر منهم مية بتدفع تمنها مرتين: مرة داخل ومرة خارج.">A reverse osmosis filter pushes water through a membrane and sends the concentrated rest down the drain to keep the membrane clean. Three or four litres per litre is normal, one is a good modern unit, and every one of them is water you pay for twice: once in and once out.</p>
+      <div class="out" id="out-waste"></div>
+      <p class="note" id="note-waste"></p>
+      <div class="tbl-wrap" id="wrap-waste"></div>
+    </div>
+
+    <div id="pane-bottle" hidden>
+      <p class="hint" data-en="A nineteen litre jug is the usual comparison, and it is the easiest number to check: divide its price by nineteen and you have the price of a litre at home. The filter's litre is a cartridge and a water bill, and the gap between them is what the filter is for." data-ar="زجاجة الـ 19 لتر هي المقارنة المعتادة، وأسهل رقم تتأكد منه: اقسم سعرها على 19 يطلع سعر اللتر في البيت. ولتر الفلتر شمعة وفاتورة مية، والفرق بينهم هو سبب الفلتر.">A nineteen litre jug is the usual comparison, and it is the easiest number to check: divide its price by nineteen and you have the price of a litre at home. The filter's litre is a cartridge and a water bill, and the gap between them is what the filter is for.</p>
+      <div class="out" id="out-bottle"></div>
+      <p class="note" id="note-bottle"></p>
+      <div class="tbl-wrap" id="wrap-bottle"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="The litres on a cartridge are a promise about a membrane, not about your kitchen. They assume a certain quality of incoming water, a certain pressure and a certain temperature, and they are spent faster by hard water and slow by cold water. That is why the honest way to use the number is as a schedule rather than a law: ten litres a day spends six thousand litres in twenty months, and the cartridge that still tastes fine at eighteen months is not necessarily still filtering what it was bought to filter." data-ar="اللترات المكتوبة على الشمعة وعد عن الغشاء، مش عن مطبخك. هي مبنية على جودة مية معينة، وضغط معين، وحرارة معينة، والمية القاسية بتستهلكها أسرع والمية الساقعة أبطأ. وعشان كده الاستخدام الأمين للرقم إنه جدول مش قانون: 10 لتر في اليوم بيصرفوا 6,000 لتر في عشرين شهر، والشمعة اللي لسه طعمها حلو بعد 18 شهر مش بالضرورة لسه بتفلتر اللي اتجابت عشانه.">The litres on a cartridge are a promise about a membrane, not about your kitchen. They assume a certain quality of incoming water, a certain pressure and a certain temperature, and they are spent faster by hard water and slow by cold water. That is why the honest way to use the number is as a schedule rather than a law: ten litres a day spends six thousand litres in twenty months, and the cartridge that still tastes fine at eighteen months is not necessarily still filtering what it was bought to filter.</p>
+    <p data-en="The rejected water is the part nobody counts and everybody pays for. A membrane cannot pass the dissolved salts without carrying some water past them to wash them away, so a filter that rejects three litres for every one delivered is drawing four litres from the mains to put one in your glass. At ten litres a day that is thirty litres down the drain, nearly a cubic metre a month, and it appears on the water bill at the same rate as the water you drink." data-ar="المية المرفوضة هي الجزء اللي محدش بيحسبه والكل بيدفع تمنه. الغشاء مش بيعدّي الأملاح الذايبة غير وهو شايل معاه مية تغسلها، فالفلتر اللي بيرفض 3 لتر لكل لتر بياخد 4 لتر من الشبكة عشان يحط واحد في كوبتك. على 10 لتر في اليوم ده 30 لتر في الصرف، يعني تقريبًا متر مكعب في الشهر، وبيظهر في فاتورة المية بنفس سعر اللي بتشربه.">The rejected water is the part nobody counts and everybody pays for. A membrane cannot pass the dissolved salts without carrying some water past them to wash them away, so a filter that rejects three litres for every one delivered is drawing four litres from the mains to put one in your glass. At ten litres a day that is thirty litres down the drain, nearly a cubic metre a month, and it appears on the water bill at the same rate as the water you drink.</p>
+    <p data-en="Against a bottle the comparison is not close, and the reason is that a bottle is mostly a bottle. Nineteen litres for twenty five pounds is about one pound thirty a litre, while the same litre through a cartridge is a few piastres of membrane and a fraction of a piastre of water. The filter wins on the arithmetic long before it wins on taste, and the only thing that closes the gap is a filter nobody changes, which is the one case where the bottle is the better buy." data-ar="قدام الزجاجة المقارنة مش قريبة، والسبب إن الزجاجة أغلبها زجاجة. 19 لتر بـ 25 جنيه يعني حوالي جنيه وثلاثين للتر، ونفس اللتر من شمعة الفلتر بيكلف كام قرش غشاء وجزء من قرش مية. الفلتر بيكسب في الحساب قبل ما يكسب في الطعم بكتير، والحاجة الوحيدة اللي بتقفل الفرق هي فلتر محدش بيغيره، ودي الحالة الوحيدة اللي الزجاجة فيها أحسن.">Against a bottle the comparison is not close, and the reason is that a bottle is mostly a bottle. Nineteen litres for twenty five pounds is about one pound thirty a litre, while the same litre through a cartridge is a few piastres of membrane and a fraction of a piastre of water. The filter wins on the arithmetic long before it wins on taste, and the only thing that closes the gap is a filter nobody changes, which is the one case where the bottle is the better buy.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
