@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music practice planner · tempo ladder, capo and delay times</title>
+<meta name="title-en" data-title-en="Music practice planner · tempo ladder, capo and delay times" data-title-ar="حاسبة التمرين الموسيقي · سلّم السرعة والكابو وأوقات التأخير">
+<meta name="description" content="Free music calculator: how many steps and minutes to take a piece from one tempo to another, the capo fret and the chords you actually hear when you change key, and the milliseconds behind every note value at your tempo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/music-practice/">
+<meta property="og:title" content="Music practice planner">
+<meta property="og:description" content="Tempo ladder in steps and minutes, capo fret with the chords you hear, and delay times at your tempo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/music-practice/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Music practice planner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A tempo ladder from one bpm to another with the steps and minutes it takes, the capo fret and the chords that actually sound when you change key, and the milliseconds of every note value and delay setting at your tempo.","url":"https://ehabgmagency-del.github.io/projects/music-practice/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long does it take to speed a piece up?","acceptedAnswer":{"@type":"Answer","text":"Split the difference into steps of a few bpm and give each step its own short block. From 60 to 120 bpm in steps of 4 there are 15 steps, and at 5 minutes each that is 75 minutes of playing, spread over as many days as you practise. Small steps work because the hands never have to jump to a speed they have not played yet."}},
+{"@type":"Question","name":"What capo do I need to change key?","acceptedAnswer":{"@type":"Answer","text":"A capo raises every string by the number of frets it sits on, so the shapes you play sound that many semitones higher. Playing C shapes with a capo on 3 sounds in Eb. The tool works out the fret from the two keys and lists every chord of the progression twice, once as the shape you finger and once as the chord that comes out."}},
+{"@type":"Question","name":"What delay time matches my tempo?","acceptedAnswer":{"@type":"Answer","text":"One beat is 60000 divided by the bpm in milliseconds. At 100 bpm a beat is 600 ms, an eighth note 300 ms, a dotted eighth 450 ms and a sixteenth 150 ms. A dotted eighth is the classic rhythmic delay because it falls between the beats instead of on them."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How fast can you get there, and what comes out the other side?" data-ar="توصل للسرعة دي إمتى، وبيطلع إيه في الآخر؟">How fast can you get there, and what comes out the other side?</h1>
+  <p class="sub" data-en="Three bits of music maths that come up every week. The first turns a target tempo into a ladder of small steps with the minutes each one takes. The second says which fret the capo goes on and which chords you actually hear. The third turns a tempo into milliseconds, for a metronome, a delay pedal or a click track." data-ar="تلات حسابات موسيقية بتتكرر كل أسبوع. الأولى بتحوّل السرعة اللي عايز توصلها لسلّم خطوات صغيرة مع دقايق كل خطوة. التانية بتقول الكابو على أي fret والكوردات اللي هتسمعها فعلًا. التالتة بتحوّل السرعة لملي ثانية، للمترونوم أو بيدال الدلي أو الكليك.">Three bits of music maths that come up every week. The first turns a target tempo into a ladder of small steps with the minutes each one takes. The second says which fret the capo goes on and which chords you actually hear. The third turns a tempo into milliseconds, for a metronome, a delay pedal or a click track.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button data-tab="tempo" aria-pressed="true" data-en="Tempo ladder" data-ar="سلّم السرعة">Tempo ladder</button>
+      <button data-tab="capo" aria-pressed="false" data-en="Key and capo" data-ar="المقام والكابو">Key and capo</button>
+      <button data-tab="time" aria-pressed="false" data-en="Timing and delay" data-ar="التوقيت والدلي">Timing and delay</button>
+    </div>
+
+    <div id="pane-tempo">
+      <div class="grid g3">
+        <div class="field"><label for="b0" data-en="You play it at (bpm)" data-ar="بتعزفها على (bpm)">You play it at (bpm)</label><input type="number" id="b0" value="60" min="20" max="300" step="1"></div>
+        <div class="field"><label for="b1" data-en="You want it at (bpm)" data-ar="عايز توصل لـ (bpm)">You want it at (bpm)</label><input type="number" id="b1" value="120" min="20" max="300" step="1"></div>
+        <div class="field"><label for="step" data-en="Step size (bpm)" data-ar="حجم الخطوة (bpm)">Step size (bpm)</label><input type="number" id="step" value="4" min="1" max="40" step="1"></div>
+        <div class="field"><label for="mp" data-en="Minutes per step" data-ar="دقايق لكل خطوة">Minutes per step</label><input type="number" id="mp" value="5" min="1" max="120" step="1"></div>
+        <div class="field"><label for="day" data-en="Practice minutes a day" data-ar="دقايق التمرين في اليوم">Practice minutes a day</label><input type="number" id="day" value="20" min="5" max="300" step="5"></div>
+      </div>
+      <p class="hint" data-en="A step should be small enough that the hands never notice the change: 4 to 6 bpm is normal, and the top of the ladder is only reached once the one below it is clean." data-ar="الخطوة لازم تكون صغيرة كفاية إن الإيد ما تحسش بالتغيير: 4 لـ6 bpm عادي، وآخر درجة في السلّم بتتجاب بعد ما اللي تحتها يطلع نضيف.">A step should be small enough that the hands never notice the change: 4 to 6 bpm is normal, and the top of the ladder is only reached once the one below it is clean.</p>
+      <div class="out" id="out-tempo"></div>
+      <p class="note" id="tempoNote"></p>
+      <div class="tbl-wrap" id="tempoWrap"></div>
+    </div>
+
+    <div id="pane-capo" hidden>
+      <div class="grid g3">
+        <div class="field"><label for="shape" data-en="Shapes you play" data-ar="الكوردات اللي بتعزفها">Shapes you play</label><select id="shape"></select></div>
+        <div class="field"><label for="hear" data-en="Key you want to hear" data-ar="المقام اللي عايز تسمعه">Key you want to hear</label><select id="hear"></select></div>
+      </div>
+      <p class="hint" data-en="A capo lifts every string, so the same shapes come out higher. The fret is the distance between the two keys: play C shapes with the capo on 3 and you hear Eb." data-ar="الكابو بيرفع كل الأوتار، فبتطلع نفس الأشكال أعلى. الـfret هو المسافة بين المقامين: اعزف أشكال C والكابو على 3، وهتسمع Eb.">A capo lifts every string, so the same shapes come out higher. The fret is the distance between the two keys: play C shapes with the capo on 3 and you hear Eb.</p>
+      <div class="out" id="out-capo"></div>
+      <p class="note" id="capoNote"></p>
+      <div class="tbl-wrap" id="capoWrap"></div>
+    </div>
+
+    <div id="pane-time" hidden>
+      <div class="grid g3">
+        <div class="field"><label for="bpm" data-en="Tempo (bpm)" data-ar="السرعة (bpm)">Tempo (bpm)</label><input type="number" id="bpm" value="100" min="20" max="300" step="1"></div>
+        <div class="field"><label for="beats" data-en="Beats per bar" data-ar="النوارات في المازورة">Beats per bar</label><input type="number" id="beats" value="4" min="1" max="12" step="1"></div>
+        <div class="field"><label for="bars" data-en="Bars in the section" data-ar="المازورات في الجزء">Bars in the section</label><input type="number" id="bars" value="16" min="1" max="200" step="1"></div>
+      </div>
+      <p class="hint" data-en="One beat is 60000 divided by the bpm, in milliseconds. Everything else is that number cut into pieces, which is why a delay set to a dotted eighth stays locked to the track." data-ar="النوارة الواحدة = 60000 ÷ السرعة، بالملي ثانية. كل حاجة تانية هي الرقم ده مقسوم، وعشان كده الدلي المضبوط على dotted eighth بيفضل ماشي مع التراك.">One beat is 60000 divided by the bpm, in milliseconds. Everything else is that number cut into pieces, which is why a delay set to a dotted eighth stays locked to the track.</p>
+      <div class="out" id="out-time"></div>
+      <p class="note" id="timeNote"></p>
+      <div class="tbl-wrap" id="timeWrap"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A tempo ladder is division and patience. The gap between where you play and where you want to be, divided by the step size, is the number of rungs, and each rung costs the minutes you give it. From 60 to 120 bpm in steps of 4 there are 15 rungs, and at 5 minutes each the whole climb is 75 minutes of playing, which at 20 minutes a day is four days of practice. The rungs matter more than the total: a jump of 20 bpm is a different piece of music to the hands, while a jump of 4 is barely noticeable." data-ar="سلّم السرعة قسمة وصبر. الفرق بين السرعة اللي بتعزفها واللي عايز توصلها، مقسوم على حجم الخطوة، هو عدد الدرجات، وكل درجة بتاخد الدقايق اللي بتديها. من 60 لـ120 bpm بخطوات 4 فيه 15 درجة، وبـ5 دقايق لكل واحدة السلّم كله 75 دقيقة عزف، واللي على 20 دقيقة في اليوم يعني أربع أيام تمرين. الدرجات أهم من الإجمالي: نقلة 20 bpm بتبان للإيد حاجة تانية خالص، ونقلة 4 مش محسوسة.">A tempo ladder is division and patience. The gap between where you play and where you want to be, divided by the step size, is the number of rungs, and each rung costs the minutes you give it. From 60 to 120 bpm in steps of 4 there are 15 rungs, and at 5 minutes each the whole climb is 75 minutes of playing, which at 20 minutes a day is four days of practice. The rungs matter more than the total: a jump of 20 bpm is a different piece of music to the hands, while a jump of 4 is barely noticeable.</p>
+    <p data-en="The capo is semitone arithmetic. Twelve semitones make an octave, so the distance between two keys is a number from 0 to 11, and that number is the fret. C to Eb is three semitones, so the capo goes on 3. The progression moves with it: the chord you finger as C comes out as Eb, the Dm shape comes out as Fm, and the whole set of seven chords shifts by the same three semitones, which is why the shapes still fit the song." data-ar="الكابو حساب نصّات. 12 نصّة بتعمل أوكتاف، فالمسافة بين مقامين رقم من 0 لـ11، والرقم ده هو الـfret. من C لـEb تلات نصّات، فالكابو على 3. التتابع بيتحرك معاه: الكورد اللي بتعمله C بيطلع Eb، وشكل Dm بيطلع Fm، والسبع كوردات كلها بتتحرك نفس التلات نصّات، وعشان كده الأشكال لسه مناسبة للأغنية.">The capo is semitone arithmetic. Twelve semitones make an octave, so the distance between two keys is a number from 0 to 11, and that number is the fret. C to Eb is three semitones, so the capo goes on 3. The progression moves with it: the chord you finger as C comes out as Eb, the Dm shape comes out as Fm, and the whole set of seven chords shifts by the same three semitones, which is why the shapes still fit the song.</p>
+    <p data-en="Timing is the same division again. A minute holds 60000 milliseconds, so a beat at 100 bpm is 600 ms, an eighth note 300, a sixteenth 150, and a triplet eighth a third of the beat at 200. A bar of four beats is 2400 ms, and sixteen bars of it take 38.4 seconds. Dotted values are one and a half times the plain note, which is why a dotted eighth at 100 bpm lands on 450 ms and sits off the beat in a way the ear hears as rhythm rather than echo." data-ar="التوقيت نفس القسمة تاني. الدقيقة فيها 60000 ملي ثانية، فالنوارة على 100 bpm = 600 ملي، والتامنة 300، والسادسة عشر 150، وتريبلت التامنة تلث النوارة = 200. مازورة أربع نوارات = 2400 ملي، و16 مازورة منها بتاخد 38.4 ثانية. القيم المنقوطة بتساوي مرة ونص القيمة العادية، وعشان كده dotted eighth على 100 bpm بتقع على 450 ملي وبتقعد بين النوارات، والأدن بتسمعها إيقاع مش صدى.">Timing is the same division again. A minute holds 60000 milliseconds, so a beat at 100 bpm is 600 ms, an eighth note 300, a sixteenth 150, and a triplet eighth a third of the beat at 200. A bar of four beats is 2400 ms, and sixteen bars of it take 38.4 seconds. Dotted values are one and a half times the plain note, which is why a dotted eighth at 100 bpm lands on 450 ms and sits off the beat in a way the ear hears as rhythm rather than echo.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
