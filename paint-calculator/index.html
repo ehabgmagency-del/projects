@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint calculator · how many litres and cans a room needs</title>
+<meta name="title-en" data-title-en="Paint calculator · how many litres and cans a room needs" data-title-ar="حاسبة الدهان · كام لتر وكام علبة محتاج للأوضة">
+<meta name="description" content="Free paint calculator: wall and ceiling area for a room, doors and windows removed, litres per coat, total litres, and the can sizes that waste the least paint. Runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/paint-calculator/">
+<meta property="og:title" content="Paint calculator · how many litres and cans a room needs">
+<meta property="og:description" content="Wall and ceiling area, litres per coat, and the can sizes that waste the least paint.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/paint-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:34px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .mix{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+  .mix span{background:var(--acc-soft);color:var(--acc);border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  .chk{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--ink2);margin:2px 0 0}
+  .chk input{width:17px;height:17px;accent-color:var(--acc)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Paint calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Wall and ceiling area for a room, doors and windows removed, litres per coat, total litres, and the can sizes that waste the least paint.","url":"https://ehabgmagency-del.github.io/projects/paint-calculator/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much area does one litre of paint cover?","acceptedAnswer":{"@type":"Answer","text":"Most wall paints state a spreading rate of about 10 to 14 square metres per litre for one coat on a smooth, sealed surface. Rough or new plaster absorbs more, and a strong colour change can need a third coat. The calculator uses the figure you type, so enter the number printed on the tin you are buying."}},
+{"@type":"Question","name":"Why subtract doors and windows?","acceptedAnswer":{"@type":"Answer","text":"You do not paint them, and together they can remove several square metres from a room. The calculator subtracts a standard door of 0.8 by 2.0 metres and a standard window of 1.2 by 1.4 metres for each one you count."}},
+{"@type":"Question","name":"Do two coats need double the paint?","acceptedAnswer":{"@type":"Answer","text":"Nearly. The second coat usually spreads slightly further because the surface is already sealed, but the difference is small, so the calculator multiplies the first coat by the number of coats you choose."}},
+{"@type":"Question","name":"Why does the can size change how much paint is left over?","acceptedAnswer":{"@type":"Answer","text":"Paint is sold in whole cans, so the litres you buy are rounded up. A mix of a large can and a small one often lands closer to the litres you need than a single large can, and the calculator searches every combination of the common sizes to find the one with the least paint left over."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How much paint does the room need?" data-ar="الأوضة محتاجة كام دهان؟">How much paint does the room need?</h1>
+  <p class="sub" data-en="Measure the room once. This works out the wall and ceiling area, takes the doors and windows off, and turns it into litres per coat and the cans you actually have to buy, with the least paint left over." data-ar="قيس الأوضة مرة واحدة. الحاسبة بتطلع مساحة الحوائط والسقف، بتشيل الأبواب والشبابيك، وبتقولك كام لتر لكل وش وكام علبة هتشتري فعلاً، بأقل دهان فايض.">Measure the room once. This works out the wall and ceiling area, takes the doors and windows off, and turns it into litres per coat and the cans you actually have to buy, with the least paint left over.</p>
+
+  <div class="panel">
+    <div class="grid g3">
+      <div class="field">
+        <label for="len" data-en="Room length (m)" data-ar="طول الأوضة (م)">Room length (m)</label>
+        <input type="number" id="len" min="0.5" step="0.1" value="4" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="wid" data-en="Room width (m)" data-ar="عرض الأوضة (م)">Room width (m)</label>
+        <input type="number" id="wid" min="0.5" step="0.1" value="3.5" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="hgt" data-en="Wall height (m)" data-ar="ارتفاع الحوائط (م)">Wall height (m)</label>
+        <input type="number" id="hgt" min="0.5" step="0.1" value="2.8" inputmode="decimal">
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="field">
+        <label for="doors" data-en="Doors in the room" data-ar="عدد الأبواب">Doors in the room</label>
+        <input type="number" id="doors" min="0" max="10" step="1" value="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="windows" data-en="Windows in the room" data-ar="عدد الشبابيك">Windows in the room</label>
+        <input type="number" id="windows" min="0" max="10" step="1" value="2" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="coats" data-en="Coats" data-ar="عدد الأوشية">Coats</label>
+        <select id="coats">
+          <option value="1" data-en="1 coat" data-ar="وش واحد">1 coat</option>
+          <option value="2" selected data-en="2 coats" data-ar="وشين">2 coats</option>
+          <option value="3" data-en="3 coats" data-ar="3 أوشية">3 coats</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="field">
+        <label for="cov" data-en="Coverage (m² per litre, per coat)" data-ar="التغطية (م² لكل لتر، لكل وش)">Coverage (m² per litre, per coat)</label>
+        <input type="number" id="cov" min="2" max="30" step="0.5" value="12" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label data-en="Ceiling" data-ar="السقف">Ceiling</label>
+        <div class="chk"><input type="checkbox" id="ceil" checked><span data-en="Paint the ceiling too" data-ar="نضيف السقف كمان">Paint the ceiling too</span></div>
+      </div>
+    </div>
+    <p class="hint" data-en="A door counts as 0.8 × 2.0 m (1.6 m²) and a window as 1.2 × 1.4 m (1.68 m²). Your paint tin states the coverage; most wall paints are 10 to 14 m² per litre per coat." data-ar="الباب بيتحسب 0.8 × 2.0 م (1.6 م²) والشباك 1.2 × 1.4 م (1.68 م²). التغطية مكتوبة على علبة الدهان؛ أغلب دهانات الحوائط 10 لـ14 م² لكل لتر لكل وش.">A door counts as 0.8 × 2.0 m (1.6 m²) and a window as 1.2 × 1.4 m (1.68 m²). Your paint tin states the coverage; most wall paints are 10 to 14 m² per litre per coat.</p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="Why the litres are not the area" data-ar="ليه اللترات مش هي المساحة">Why the litres are not the area</h2>
+    <p data-en="Paint is sold by volume, but it covers area. Every tin states a spreading rate: the square metres one litre covers in a single coat on a smooth, sealed wall. Divide the area you are painting by that rate and you have the litres for one coat; multiply by the number of coats and you have the litres you need. A rough, new or very porous wall absorbs more, which is why the rate on the tin is a starting point and not a promise." data-ar="الدهان بيتهاب بالحجم، لكنه بيغطي مساحة. كل علبة مكتوب عليها معدل الفرش: كام متر مربع بيغطيهم اللتر في وش واحد على حيطة ناعمة متأسسة. اقسم المساحة اللي هتدهنها على الرقم ده تطلع لترات الوش الواحد، واضربها في عدد الأوشية تطلع اللترات المطلوبة. الحيطة الخشنة أو الجديدة أو المسامية بتمتص أكتر، عشان كده الرقم اللي على العلبة نقطة بداية مش وعد.">Paint is sold by volume, but it covers area. Every tin states a spreading rate: the square metres one litre covers in a single coat on a smooth, sealed wall. Divide the area you are painting by that rate and you have the litres for one coat; multiply by the number of coats and you have the litres you need. A rough, new or very porous wall absorbs more, which is why the rate on the tin is a starting point and not a promise.</p>
+
+    <h2 style="margin-top:26px" data-en="Why the last can is the expensive one" data-ar="ليه آخر علبة هي الغالية">Why the last can is the expensive one</h2>
+    <p data-en="Paint comes in whole cans, so what you buy is always rounded up. Needing 8.5 litres and buying one 18 litre can leaves more than half of it in the store room for years. Mixing sizes gets closer: for 13 litres, a 9 and a 4 leave nothing behind while an 18 leaves five litres in the tin. The calculator tries every combination of the common sizes and picks the one that wastes the least, because the cheapest litres are the ones you actually use." data-ar="الدهان بيتهاب في علب كاملة، فاللي بتشتريه دايمًا بيتقرّب لفوق. لو محتاج 8.5 لتر واشتريت علبة 18 لتر، أكتر من نصها هيقعد في المخزن سنين. خلط المقاسات بيقربك أكتر: لو محتاج 13 لتر، علبة 9 وعلبة 4 بيخلصوا بالظبط، بينما علبة 18 هتسيب 5 لتر في العلبة. الحاسبة بتجرب كل تركيبة من المقاسات المعروفة وتختار الأقل فايض، لأن أرخص لتر هو اللي بتستخدمه فعلاً.">Paint comes in whole cans, so what you buy is always rounded up. Needing 8.5 litres and buying one 18 litre can leaves more than half of it in the store room for years. Mixing sizes gets closer: for 13 litres, a 9 and a 4 leave nothing behind while an 18 leaves five litres in the tin. The calculator tries every combination of the common sizes and picks the one that wastes the least, because the cheapest litres are the ones you actually use.</p>
+
+    <h2 style="margin-top:26px" data-en="What the calculation leaves out" data-ar="الحساب مش بيشمل إيه">What the calculation leaves out</h2>
+    <ul>
+      <li data-en="Primer and sealer, which go on before the paint and have their own coverage." data-ar="السيلر والأساس، وده بيتحط قبل الدهان وله تغطيته الخاصة.">Primer and sealer, which go on before the paint and have their own coverage.</li>
+      <li data-en="Ceilings painted a different colour, edges and trim, which are usually measured separately." data-ar="السقف لو بلون مختلف، والأطر والحواف، ودي بتتقاس لوحدها عادةً.">Ceilings painted a different colour, edges and trim, which are usually measured separately.</li>
+      <li data-en="The third coat a strong colour change often needs over a dark wall." data-ar="الوش التالت اللي التغيير القوي في اللون بيحتاجه فوق حيطة غامقة.">The third coat a strong colour change often needs over a dark wall.</li>
+      <li data-en="Roller and brush losses, which is why a small spare can is worth keeping." data-ar="الفقد في الرولة والفرشة، عشان كده سيب علبة صغيرة احتياطي.">Roller and brush losses, which is why a small spare can is worth keeping.</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="How much does a litre cover?" data-ar="اللتر بيغطي كام؟">How much does a litre cover?</b><br>
+      <span data-en="About 10 to 14 m² in one coat on a sealed wall. The tin you buy states its own figure; type that one in." data-ar="حوالي 10 لـ14 م² في وش واحد على حيطة متأسسة. العلبة اللي هتشتريها مكتوب عليها رقمها، اكتبه هو.">About 10 to 14 m² in one coat on a sealed wall. The tin you buy states its own figure; type that one in.</span></p>
+    <p><b data-en="Do doors and windows matter?" data-ar="الأبواب والشبابيك بتفرق؟">Do doors and windows matter?</b><br>
+      <span data-en="Yes. Three doors and two windows take about 8 m² off a room, which is most of a small can." data-ar="أيوه. 3 أبواب وشباكين بيشيلوا حوالي 8 م² من الأوضة، وده معظم علبة صغيرة.">Yes. Three doors and two windows take about 8 m² off a room, which is most of a small can.</span></p>
+    <p><b data-en="Should I buy extra?" data-ar="أشتري زيادة؟">Should I buy extra?</b><br>
+      <span data-en="Keep a spare litre or two for touch-ups after furniture goes in. The mix below already shows the smallest sensible leftover." data-ar="سيب لتر أو اتنين للترميمات بعد ما العفش يدخل. التركيبة تحت بتوريك أقل فايض معقول.">Keep a spare litre or two for touch-ups after furniture goes in. The mix below already shows the smallest sensible leftover.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out');
+  var SIZES=[1,4,9,18];
+  var DOOR=0.8*2.0, WIN=1.2*1.4;
+  var state={len:4, wid:3.5, hgt:2.8, doors:1, windows:2, coats:2, cov:12, ceil:true};
+
+  var T={
+    en:{
+      areaCoat:'Area per coat', perCoat:'Litres for one coat', totalL:'Litres for all coats',
+      best:'Best buy', walls:'Walls', ceiling:'Ceiling', minus:'Doors and windows removed',
+      verdict:'You need {l} of paint',
+      verdictSub:'{c} over {a}. Buy {mix}.',
+      mixTitle:'The mix with the least left over', mixLeft:'{x} left over',
+      sizeH:'If you buy one size only', colSize:'Can size', colCans:'Cans', colTotal:'Litres bought', colSpare:'Left over',
+      breakH:'Where the area comes from', colSurface:'Surface', colFormula:'How it is worked out',
+      wallRow:'Walls: perimeter × height', wallF:'{p} m × {h} m',
+      ceilRow:'Ceiling: length × width', ceilF:'{l} m × {w} m',
+      doorRow:'Doors removed', doorF:'{n} × 1.6 m²',
+      winRow:'Windows removed', winF:'{n} × 1.68 m²',
+      netRow:'Net area per coat',
+      note:'Litres are rounded up to whole cans. Primer, trim and roller losses are not included; keep a small spare for touch-ups.',
+      bad:'Enter the room dimensions, at least 0.5 m on each side.',
+      l:'L', m2:'m²', cans:'cans', can:'can', coatsWord:'coats', coatWord:'coat',
+      mixes:'mix'
+    },
+    ar:{
+      areaCoat:'المساحة لكل وش', perCoat:'لترات الوش الواحد', totalL:'لترات كل الأوشية',
+      best:'أفضل شراء', walls:'الحوائط', ceiling:'السقف', minus:'الأبواب والشبابيك المشالة',
+      verdict:'محتاج {l} دهان',
+      verdictSub:'{c} على مساحة {a}. اشتري {mix}.',
+      mixTitle:'التركيبة الأقل فايض', mixLeft:'فايض {x}',
+      sizeH:'لو هتشتري مقاس واحد بس', colSize:'مقاس العلبة', colCans:'عدد العلب', colTotal:'اللترات المشتراة', colSpare:'الفايض',
+      breakH:'المساحة جاية من فين', colSurface:'السطح', colFormula:'طريقة الحساب',
+      wallRow:'الحوائط: المحيط × الارتفاع', wallF:'{p} م × {h} م',
+      ceilRow:'السقف: الطول × العرض', ceilF:'{l} م × {w} م',
+      doorRow:'أبواب مشالة', doorF:'{n} × 1.6 م²',
+      winRow:'شبابيك مشالة', winF:'{n} × 1.68 م²',
+      netRow:'المساحة الصافية لكل وش',
+      note:'اللترات بتتقرب لعلب كاملة. السيلر والأطر وفقد الرولة مش محسوبين؛ سيب شوية احتياطي للترميم.',
+      bad:'اكتب مقاسات الأوضة، 0.5 متر على الأقل لكل ضلع.',
+      l:'لتر', m2:'م²', cans:'علب', can:'علبة', coatsWord:'أوشية', coatWord:'وش',
+      mixes:'تركيبة'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function t(k){ return T[lang()][k]; }
+  function iso(s){ return '\u2066'+s+'\u2069'; }
+  function n1(x){ return new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).format(x); }
+  function n0(x){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(x); }
+  function fill(s,map){ return s.replace(/\{(\w+)\}/g,function(m,k){ return (k in map)?map[k]:m; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+  // smallest total litres >= need using whole cans of SIZES
+  function bestMix(need){
+    var target=Math.ceil(need), max=target+18, INF=1e9;
+    var cans=new Array(max+1), pick=new Array(max+1);
+    for(var k=0;k<=max;k++){ cans[k]=INF; pick[k]=0; }
+    cans[0]=0;
+    for(var v=0;v<=max;v++){
+      if(cans[v]===INF) continue;
+      for(var s=0;s<SIZES.length;s++){
+        var nv=v+SIZES[s];
+        if(nv<=max && cans[v]+1<cans[nv]){ cans[nv]=cans[v]+1; pick[nv]=SIZES[s]; }
+      }
+    }
+    var bestV=-1;
+    for(var w=target;w<=max;w++){ if(cans[w]<INF){ bestV=w; break; } }
+    if(bestV<0) return {litres:target, counts:{}, cans:0};
+    var counts={}, x=bestV;
+    while(x>0){ var s2=pick[x]; counts[s2]=(counts[s2]||0)+1; x-=s2; }
+    return {litres:bestV, counts:counts, cans:cans[bestV]};
+  }
+
+  function kpi(label,val,sub){
+    return '<div class="kpi"><span>'+esc(label)+'</span><strong>'+val+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</div>';
+  }
+  function render(){
+    var L=+state.len, W=+state.wid, H=+state.hgt, D=+state.doors, N=+state.windows;
+    var coats=+state.coats, cov=+state.cov;
+    if(!(L>=0.5)||!(W>=0.5)||!(H>=0.5)||!(cov>0)){ out.innerHTML='<p class="hint">'+esc(t('bad'))+'</p>'; return; }
+    if(D<0) D=0; if(N<0) N=0;
+
+    var perim=2*(L+W);
+    var gross=perim*H;
+    var openings=D*DOOR+N*WIN;
+    var netWall=Math.max(0, gross-openings);
+    var ceilArea=state.ceil?L*W:0;
+    var area=netWall+ceilArea;
+    var perL=area/cov;
+    var totalL=perL*coats;
+    var mix=bestMix(totalL);
+    var mixStr=Object.keys(mix.counts).map(Number).sort(function(a,b){return b-a;})
+      .map(function(sz){ return iso(mix.counts[sz]+' × '+sz+' '+t('l')); }).join(' + ');
+    if(!mixStr) mixStr='—';
+    var spare=mix.litres-totalL;
+
+    var html='';
+    html+='<div class="verdict v-ok"><span class="badge">'+esc(t('best'))+'</span><div>'
+        + '<h3>'+fill(t('verdict'),{l:'<bdi>'+iso(n1(totalL)+' '+t('l'))+'</bdi>'})+'</h3>'
+        + '<p>'+fill(t('verdictSub'),{c:iso(coats)+' '+esc(coats===1?t('coatWord'):t('coatsWord')),a:'<bdi>'+iso(n1(area)+' '+t('m2'))+'</bdi>',mix:mixStr})+'</p>'
+        + '</div></div>';
+
+    html+='<div class="kpis">'
+        + kpi(t('areaCoat'), iso(n1(area)+' '+t('m2')))
+        + kpi(t('perCoat'), iso(n1(perL)+' '+t('l')))
+        + kpi(t('totalL'), iso(n1(totalL)+' '+t('l')))
+        + kpi(t('best'), iso(n0(mix.cans))+' '+esc(mix.cans===1?t('can'):t('cans')), fill(t('mixLeft'),{x:iso(n1(spare)+' '+t('l'))}))
+        + '</div>';
+
+    html+='<h3 class="sec-h">'+esc(t('mixTitle'))+'</h3><div class="mix">'+mixStr.split(' + ').map(function(p){return '<span>'+p+'</span>';}).join('')+'</div>';
+    html+='<p class="note">'+fill(t('mixLeft'),{x:iso(n1(spare)+' '+t('l'))})+'</p>';
+
+    // single-size table
+    html+='<h3 class="sec-h">'+esc(t('sizeH'))+'</h3>';
+    html+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('colSize'))+'</th><th>'+esc(t('colCans'))+'</th><th>'+esc(t('colTotal'))+'</th><th>'+esc(t('colSpare'))+'</th></tr></thead><tbody>';
+    SIZES.forEach(function(sz){
+      var n=Math.max(1,Math.ceil(totalL/sz)), tot=n*sz, sp=tot-totalL;
+      var own=(mix.counts[sz]&&Object.keys(mix.counts).length===1);
+      html+='<tr'+(own?' class="own"':'')+'><td class="n">'+iso(sz+' '+t('l'))+'</td><td class="n">'+iso(n0(n))+'</td><td class="n">'+iso(n1(tot)+' '+t('l'))+'</td><td class="n">'+iso(n1(sp)+' '+t('l'))+'</td></tr>';
+    });
+    html+='</tbody></table></div>';
+
+    // area breakdown
+    html+='<h3 class="sec-h">'+esc(t('breakH'))+'</h3>';
+    html+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('colSurface'))+'</th><th>'+esc(t('colFormula'))+'</th><th>'+esc(t('areaCoat'))+'</th></tr></thead><tbody>';
+    html+='<tr><td>'+esc(t('wallRow'))+'</td><td class="n">'+fill(t('wallF'),{p:iso(n1(perim)),h:iso(n1(H))})+'</td><td class="n">'+iso(n1(gross)+' '+t('m2'))+'</td></tr>';
+    html+='<tr><td>'+esc(t('doorRow'))+'</td><td class="n">'+fill(t('doorF'),{n:iso(n0(D))})+'</td><td class="n">−'+iso(n1(D*DOOR)+' '+t('m2'))+'</td></tr>';
+    html+='<tr><td>'+esc(t('winRow'))+'</td><td class="n">'+fill(t('winF'),{n:iso(n0(N))})+'</td><td class="n">−'+iso(n1(N*WIN)+' '+t('m2'))+'</td></tr>';
+    if(state.ceil) html+='<tr><td>'+esc(t('ceilRow'))+'</td><td class="n">'+fill(t('ceilF'),{l:iso(n1(L)),w:iso(n1(W))})+'</td><td class="n">'+iso(n1(ceilArea)+' '+t('m2'))+'</td></tr>';
+    html+='<tr class="own"><td>'+esc(t('netRow'))+'</td><td></td><td class="n">'+iso(n1(area)+' '+t('m2'))+'</td></tr>';
+    html+='</tbody></table></div>';
+    html+='<p class="note">'+esc(t('note'))+'</p>';
+
+    out.innerHTML=html;
+  }
+
+  ['len','wid','hgt','doors','windows','cov'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',function(){ state[id]=el.value; render(); });
+  });
+  var cEl=document.getElementById('coats');
+  cEl.addEventListener('change',function(){ state.coats=cEl.value; render(); });
+  var ceilEl=document.getElementById('ceil');
+  ceilEl.addEventListener('change',function(){ state.ceil=ceilEl.checked; render(); });
+  document.addEventListener('langchange',render);
+
+  var q=new URLSearchParams(location.search);
+  ['len','wid','hgt','doors','windows','coats','cov'].forEach(function(k){
+    var v=q.get(k); if(v && +v>0){ state[k]=v; var el=document.getElementById(k); if(el) el.value=v; }
+  });
+  if(q.get('ceil')==='0'){ state.ceil=false; ceilEl.checked=false; }
+
+  render();
+})();
+</script>
+</body></html>
