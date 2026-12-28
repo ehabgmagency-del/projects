@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight arrival &amp; jet lag planner · landing time, body clock, call window</title>
+<meta name="title-en" data-title-en="Flight arrival &amp; jet lag planner · landing time, body clock, call window" data-title-ar="حاسبة وصول الرحلة وفارق التوقيت · وقت الوصول وساعة جسمك ووقت المكالمة">
+<meta name="description" content="Free travel calculator: the local time you actually land, what that time feels like to your body, how many days the jet lag needs, and the hours two cities can actually call.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/flight-arrival/">
+<meta property="og:title" content="Flight arrival &amp; jet lag planner">
+<meta property="og:description" content="When you land in local time, what your body clock says, and when two cities can call each other.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/flight-arrival/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 0}
+  .date{background:var(--soft);border-radius:12px;padding:14px}
+  .date span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+  .date strong{display:block;font-size:17px;line-height:1.35}
+  .date small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Flight arrival & jet lag planner","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The local time a flight lands, what that time feels like to your body clock, the days needed to adjust, and the hours two cities can call.","url":"https://ehabgmagency-del.github.io/projects/flight-arrival/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does a five hour flight land only three hours later?","acceptedAnswer":{"@type":"Answer","text":"Because the clock moves with you. A five hour flight from Cairo to London lands at the departure time plus five, minus the two hours the two clocks differ, so the local arrival reads three hours after take-off. The flight still took five hours of your life."}},
+{"@type":"Question","name":"Why is flying east worse than flying west?","acceptedAnswer":{"@type":"Answer","text":"The body clock runs a little longer than 24 hours, so it is easier to delay sleep than to bring it forward. Going east you have to fall asleep earlier than your body wants, which is why the usual estimate is about one day per hour east and about one day per hour and a half west."}},
+{"@type":"Question","name":"Does the calculator handle daylight saving?","acceptedAnswer":{"@type":"Answer","text":"Yes. The offsets come from the browser's own time zone database for the date you enter, so a January flight and a July flight between the same two cities give different answers."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="When do you land, and what time does your body think it is?" data-ar="هتوصل الساعة كام، وجسمك هيفتكر الساعة كام؟">When do you land, and what time does your body think it is?</h1>
+  <p class="sub" data-en="Put in the departure city, the take-off time and the hours in the air, and this gives the local time you land, what that hour feels like on your own clock, how many days the jet lag needs, and when two cities can actually call each other." data-ar="اكتب مدينة السفر ووقت الإقلاع وعدد ساعات الطيران، والأداة تقولك هتوصل الساعة كام بالتوقيت المحلي، والساعة دي حاسس بيها إيه بساعة جسمك، وفارق التوقيت محتاج كام يوم، وإمتى المدينتين يقدروا يتكلموا فعلًا.">Put in the departure city, the take-off time and the hours in the air, and this gives the local time you land, what that hour feels like on your own clock, how many days the jet lag needs, and when two cities can actually call each other.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-dep">
+        <label for="dep" data-en="Flying from" data-ar="مسافر من">Flying from</label>
+        <select id="dep"></select>
+      </div>
+      <div class="field" id="f-arr">
+        <label for="arr" data-en="Flying to" data-ar="مسافر إلى">Flying to</label>
+        <select id="arr"></select>
+      </div>
+      <div class="field" id="f-date">
+        <label for="date" data-en="Departure date" data-ar="تاريخ السفر">Departure date</label>
+        <input type="date" id="date">
+      </div>
+      <div class="field" id="f-time">
+        <label for="time" data-en="Take-off time (local)" data-ar="وقت الإقلاع (بالتوقيت المحلي)">Take-off time (local)</label>
+        <input type="time" id="time" value="10:00">
+      </div>
+      <div class="field" id="f-dh">
+        <label for="dh" data-en="Hours in the air" data-ar="ساعات الطيران">Hours in the air</label>
+        <input type="number" id="dh" min="0" max="30" step="1" value="5" inputmode="numeric">
+      </div>
+      <div class="field" id="f-dm">
+        <label for="dm" data-en="Minutes" data-ar="دقايق">Minutes</label>
+        <input type="number" id="dm" min="0" max="59" step="5" value="0" inputmode="numeric">
+      </div>
+      <div class="field" id="f-bed" hidden>
+        <label for="bed" data-en="Your usual bedtime at home" data-ar="ميعاد نومك المعتاد في بلدك">Your usual bedtime at home</label>
+        <input type="number" id="bed" min="18" max="26" step="1" value="23" inputmode="numeric">
+      </div>
+      <div class="field" id="f-ws" hidden>
+        <label for="ws" data-en="Working hours start" data-ar="بداية ساعات العمل">Working hours start</label>
+        <input type="number" id="ws" min="0" max="23" step="1" value="9" inputmode="numeric">
+      </div>
+      <div class="field" id="f-we" hidden>
+        <label for="we" data-en="Working hours end" data-ar="نهاية ساعات العمل">Working hours end</label>
+        <input type="number" id="we" min="1" max="24" step="1" value="18" inputmode="numeric">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="A five hour flight that lands three hours later" data-ar="رحلة خمس ساعات بتوصل بعد تلاتة">A five hour flight that lands three hours later</h2>
+    <p data-en="The arrival time is the departure time plus the hours in the air, then moved by the difference between the two clocks. Cairo to London in January is two hours apart, so a five hour flight leaves at ten and lands at one in the afternoon: five hours of your life, three hours on the clock. That is also why a flight east can land tomorrow, and why the date on your ticket is the date you take off, not the date you arrive." data-ar="وقت الوصول = وقت الإقلاع + ساعات الطيران، وبعدين يتزحزح بفرق الساعتين بين البلدين. القاهرة ولندن في يناير بينهم ساعتين، فرحلة خمس ساعات بتقلع الساعة عشرة وتوصل الساعة واحدة بعد الظهر: خمس ساعات من عمرك، وتلاتة على الساعة. وده كمان اللي بيخلي الرحلة شرق توصل بكرة، واللي بيخلي التاريخ على التذكرة هو تاريخ الإقلاع مش تاريخ الوصول.">The arrival time is the departure time plus the hours in the air, then moved by the difference between the two clocks. Cairo to London in January is two hours apart, so a five hour flight leaves at ten and lands at one in the afternoon: five hours of your life, three hours on the clock. That is also why a flight east can land tomorrow, and why the date on your ticket is the date you take off, not the date you arrive.</p>
+    <p id="arrNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why east is harder than west" data-ar="ليه الشرق أصعب من الغرب">Why east is harder than west</h2>
+    <p data-en="Your body clock runs a little longer than a day, close to 24 and a quarter hours, so it drifts later on its own. Delaying it, which is what flying west asks for, goes with that drift. Advancing it, which is what flying east asks for, fights it. The working estimate from sleep medicine is about one day to adjust per hour travelling east, and about one day per hour and a half travelling west. The plan below spreads the shift evenly over those days instead of asking for it all at once." data-ar="ساعة جسمك أطول من اليوم شوية، قريبة من 24 وربع ساعة، فبتميل تتأخر لوحدها. تأخيرها، وهو اللي السفر غرب بيطلبه، بيمشي مع الميل ده. تقديمها، وهو اللي السفر شرق بيطلبه، بيعاند الميل. التقدير الشائع في طب النوم: حوالي يوم لكل ساعة سفر شرق، وحوالي يوم لكل ساعة ونص غرب. الخطة تحت بتوزّع الفرق بالتساوي على الأيام دي بدل ما تطلبها مرة واحدة.">Your body clock runs a little longer than a day, close to 24 and a quarter hours, so it drifts later on its own. Delaying it, which is what flying west asks for, goes with that drift. Advancing it, which is what flying east asks for, fights it. The working estimate from sleep medicine is about one day to adjust per hour travelling east, and about one day per hour and a half travelling west. The plan below spreads the shift evenly over those days instead of asking for it all at once.</p>
+    <p id="lagNote"></p>
+
+    <h2 style="margin-top:26px" data-en="Why the call window is not the middle of the day" data-ar="ليه وقت المكالمة مش نص اليوم">Why the call window is not the middle of the day</h2>
+    <p data-en="Two cities share a window only where both are inside working hours at the same moment. Nine to six in Cairo and nine to six in London overlap for seven hours, because Cairo is two hours ahead: Cairo's working day ends at four in London's afternoon, and London's day starts at eleven in Cairo. Push the cities further apart and the window shrinks, then disappears; when it disappears the tool tells you how far apart the two working days are so you know whose morning to give up." data-ar="المدينتين بيتشاركوا وقت واحد بس لما الاتنين يكونوا في ساعات العمل في نفس اللحظة. من 9 لـ6 في القاهرة ومن 9 لـ6 في لندن بيتقاطعوا سبع ساعات، لأن القاهرة قبل لندن بساعتين: يوم عمل القاهرة بيخلص الساعة 4 بعد الظهر في لندن، ويوم لندن بيبدأ الساعة 11 في القاهرة. كل ما تبعد المدينتين الوقت بيضيق وبعدين يختفي؛ ولما يختفي الأداة بتقولك الفرق بين يومي العمل عشان تعرف مين اللي يتنازل عن صباحه.">Two cities share a window only where both are inside working hours at the same moment. Nine to six in Cairo and nine to six in London overlap for seven hours, because Cairo is two hours ahead: Cairo's working day ends at four in London's afternoon, and London's day starts at eleven in Cairo. Push the cities further apart and the window shrinks, then disappears; when it disappears the tool tells you how far apart the two working days are so you know whose morning to give up.</p>
+    <p id="callNote"></p>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">Questions people ask</h2>
+    <p><b data-en="Does this include daylight saving?" data-ar="الحساب بيشمل التوقيت الصيفي؟">Does this include daylight saving?</b><br>
+      <span data-en="Yes. The offsets are read from the time zone database in your browser for the exact date you enter, so the same route in January and in July can differ by an hour." data-ar="أيوه. الفروق بتتقرأ من قاعدة بيانات التوقيت في المتصفح للتاريخ اللي بتكتبه بالظبط، فنفس الخط في يناير ويوليو ممكن يفرق ساعة.">Yes. The offsets are read from the time zone database in your browser for the exact date you enter, so the same route in January and in July can differ by an hour.</span></p>
+    <p><b data-en="Is the flight time door to door?" data-ar="وقت الطيران من الباب للباب؟">Is the flight time door to door?</b><br>
+      <span data-en="No, it is time in the air. Add the drive to the airport, the check-in, the connection and the wait for bags yourself; on a long trip they often add more than the flight time difference between two routes." data-ar="لأ، هو وقت في الجو. زوّد عليه المشوار للمطار والcheck-in والترانزيت واستلام الشنط بنفسك؛ في الرحلات الطويلة بيساووا أكتر من فرق وقت الطيران بين خطين.">No, it is time in the air. Add the drive to the airport, the check-in, the connection and the wait for bags yourself; on a long trip they often add more than the flight time difference between two routes.</span></p>
+    <p><b data-en="Should I book the flight that lands in the morning?" data-ar="أحجز الرحلة اللي توصل الصبح؟">Should I book the flight that lands in the morning?</b><br>
+      <span data-en="Flying east, a morning arrival usually helps: you stay awake through the local day and sleep at the local night. Flying west, an evening arrival is easier for the same reason. The arrival time here is the number you need to judge that, not the departure time." data-ar="في السفر شرق، الوصول الصبح بيساعد عادة: تفضل صاحي طول النهار المحلي وتنام في الليل المحلي. وفي السفر غرب، الوصول بالليل أسهل لنفس السبب. وقت الوصول اللي فوق هو الرقم اللي تحكم بيه، مش وقت الإقلاع.">Flying east, a morning arrival usually helps: you stay awake through the local day and sleep at the local night. Flying west, an evening arrival is easier for the same reason. The arrival time here is the number you need to judge that, not the departure time.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), tabsEl=document.getElementById('tabs'), hintEl=document.getElementById('hint');
+  var elDep=document.getElementById('dep'), elArr=document.getElementById('arr'), elDate=document.getElementById('date'),
+      elTime=document.getElementById('time'), elDh=document.getElementById('dh'), elDm=document.getElementById('dm'),
+      elBed=document.getElementById('bed'), elWs=document.getElementById('ws'), elWe=document.getElementById('we');
+  var F={dep:'f-dep',arr:'f-arr',date:'f-date',time:'f-time',dh:'f-dh',dm:'f-dm',bed:'f-bed',ws:'f-ws',we:'f-we'};
+  var arrNote=document.getElementById('arrNote'), lagNote=document.getElementById('lagNote'), callNote=document.getElementById('callNote');
+  var state={tab:'arrive'};
+
+  var CITIES=[
+    {z:'Africa/Cairo',en:'Cairo',ar:'القاهرة'},
+    {z:'Asia/Riyadh',en:'Riyadh',ar:'الرياض'},
+    {z:'Asia/Dubai',en:'Dubai',ar:'دبي'},
+    {z:'Asia/Qatar',en:'Doha',ar:'الدوحة'},
+    {z:'Asia/Kuwait',en:'Kuwait City',ar:'مدينة الكويت'},
+    {z:'Asia/Amman',en:'Amman',ar:'عمّان'},
+    {z:'Asia/Beirut',en:'Beirut',ar:'بيروت'},
+    {z:'Africa/Casablanca',en:'Casablanca',ar:'الدار البيضاء'},
+    {z:'Africa/Lagos',en:'Lagos',ar:'لاجوس'},
+    {z:'Africa/Nairobi',en:'Nairobi',ar:'نيروبي'},
+    {z:'Africa/Johannesburg',en:'Johannesburg',ar:'جوهانسبرغ'},
+    {z:'Europe/Istanbul',en:'Istanbul',ar:'إسطنبول'},
+    {z:'Europe/Moscow',en:'Moscow',ar:'موسكو'},
+    {z:'Europe/Athens',en:'Athens',ar:'أثينا'},
+    {z:'Europe/Berlin',en:'Berlin',ar:'برلين'},
+    {z:'Europe/Paris',en:'Paris',ar:'باريس'},
+    {z:'Europe/Madrid',en:'Madrid',ar:'مدريد'},
+    {z:'Europe/Rome',en:'Rome',ar:'روما'},
+    {z:'Europe/London',en:'London',ar:'لندن'},
+    {z:'America/New_York',en:'New York',ar:'نيويورك'},
+    {z:'America/Chicago',en:'Chicago',ar:'شيكاغو'},
+    {z:'America/Los_Angeles',en:'Los Angeles',ar:'لوس أنجلوس'},
+    {z:'America/Toronto',en:'Toronto',ar:'تورونتو'},
+    {z:'America/Sao_Paulo',en:'São Paulo',ar:'ساو باولو'},
+    {z:'Asia/Karachi',en:'Karachi',ar:'كراتشي'},
+    {z:'Asia/Kolkata',en:'Delhi',ar:'دلهي'},
+    {z:'Asia/Jakarta',en:'Jakarta',ar:'جاكرتا'},
+    {z:'Asia/Singapore',en:'Singapore',ar:'سنغافورة'},
+    {z:'Asia/Hong_Kong',en:'Hong Kong',ar:'هونغ كونغ'},
+    {z:'Asia/Shanghai',en:'Beijing',ar:'بكين'},
+    {z:'Asia/Tokyo',en:'Tokyo',ar:'طوكيو'},
+    {z:'Asia/Seoul',en:'Seoul',ar:'سيول'},
+    {z:'Australia/Sydney',en:'Sydney',ar:'سيدني'},
+    {z:'Australia/Melbourne',en:'Melbourne',ar:'ملبورن'},
+    {z:'Pacific/Auckland',en:'Auckland',ar:'أوكلاند'}
+  ];
+
+  function L(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function locale(){ return L()==='ar' ? 'ar-EG-u-nu-latn' : 'en-GB'; }
+  function iso(s){ return L()==='ar' ? '\u2066'+s+'\u2069' : s; }
+  function q(x,d){ return iso(num(x,d)); }
+  function num(x,d){
+    if(!isFinite(x)) return '—';
+    var n = d===0 ? Math.round(x) : Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var parts = String(n).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function cityName(z){
+    for(var i=0;i<CITIES.length;i++) if(CITIES[i].z===z) return L()==='ar'?CITIES[i].ar:CITIES[i].en;
+    return z;
+  }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function hhmm(mins){
+    var m=((mins%1440)+1440)%1440;
+    return pad(Math.floor(m/60))+':'+pad(m%60);
+  }
+
+  function offsetMin(zone, dateObj){
+    var dtf=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    var p={};
+    dtf.formatToParts(dateObj).forEach(function(x){ if(x.type!=='literal') p[x.type]=x.value; });
+    var asUTC=Date.UTC(+p.year, +p.month-1, +p.day, (+p.hour)%24, +p.minute, +p.second);
+    return Math.round((asUTC - dateObj.getTime())/60000);
+  }
+  function localToUTC(zone, y, mo, d, h, mi){
+    var guess=Date.UTC(y, mo-1, d, h, mi, 0);
+    var off=offsetMin(zone, new Date(guess));
+    var t=guess-off*60000;
+    var off2=offsetMin(zone, new Date(t));
+    if(off2!==off) t=guess-off2*60000;
+    return t;
+  }
+  function fmtLocal(zone, t, withTime){
+    var o={timeZone:zone, weekday:'short', day:'numeric', month:'short'};
+    if(withTime){ o.hour='2-digit'; o.minute='2-digit'; o.hour12=false; }
+    try{ return iso(new Intl.DateTimeFormat(locale(), o).format(new Date(t))); }catch(e){ return '—'; }
+  }
+  function parseDateVal(v){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+    if(!m) return null;
+    return {y:+m[1], mo:+m[2], d:+m[3]};
+  }
+  function parseTimeVal(v){
+    var m=/^(\d{1,2}):(\d{2})$/.exec(v||'');
+    if(!m) return null;
+    return {h:+m[1], mi:+m[2]};
+  }
+
+  var T={
+    en:{
+      tabArrive:'Arrival time', tabLag:'Jet lag plan', tabCall:'Call window',
+      badgeArrive:'Arrival', badgeLag:'Body clock', badgeCall:'Overlap',
+      hintArrive:'Times are local to each city. Hours in the air is the flight time, not the time you leave home.',
+      hintLag:'Your bedtime at home, in home time. The plan shifts it a little each day towards local time.',
+      hintCall:'Working hours in each city, in that city’s own local time. The window is where the two overlap.',
+      vArrive:'You land at {t} in {city}',
+      subArrive:'{flight} in the air, leaving {depCity} at {depTime} on {depDate}. The clock there is {diff}.',
+      subArriveSame:'{flight} in the air, leaving {depCity} at {depTime} on {depDate}. Both cities are on the same clock.',
+      kDep:'Departure (local)', kArr:'Arrival (local)', kAir:'In the air', kDiff:'Clock difference', kBody:'What your body reads',
+      kDayShift:'Days on the calendar',
+      daySame:'same day', dayNext:'next day', dayPlus:'{n} days later', dayPrev:'{n} days earlier',
+      bodyLine:'Landing at {t} local feels like {b} to you, because your clock is still on {city} time.',
+      badArrive:'Pick two cities, a date and a take-off time.',
+      vLag:'Your clock is {d} out',
+      vLagSame:'No jet lag, the clocks match',
+      subLag:'{fromCity} to {toCity} is {diff} {dir}. Expect about {days} to feel normal again.',
+      subLagSame:'{fromCity} and {toCity} are on the same clock on this date, so there is nothing to shift.',
+      dirEast:'eastward', dirWest:'westward',
+      kShift:'Clock shift', kDir:'Direction', kDays:'Days to adjust', kBed:'Your bedtime at home',
+      planH:'The plan: shift your bedtime a little each night',
+      colDay:'Day', colBed:'Bedtime (local)', colWake:'Wake (local)', colShift:'Clock still out',
+      dayN:'Day {n}',
+      daysWordOne:'1 day', daysWord:'{n} days',
+      lagNote2:'{hours} {dir} over {days}: the plan moves your bedtime {step} {when} each night, and the last column shows how far your body clock is still out. By the end of it you are going to bed at local time instead of fighting it.',
+      badLag:'Pick two cities and a bedtime between 18 and 26.',
+      vCall:'You can both talk {from}',
+      subCall:'{aCity} time, which is {b} in {bCity}. That is {n} of shared working hours.',
+      vCallNone:'The working days do not overlap',
+      subCallNone:'The closest the two working days get is {gap} apart: {aCity} finishes at {aEnd} when {bCity} is still at {bStart}. One side has to give up an early morning or a late evening.',
+      kWindowA:'Window in {aCity}', kWindowB:'Window in {bCity}', kShared:'Shared hours', kOverlapEnd:'Last shared hour',
+      kGap:'Gap between the working days',
+      badCall:'Pick two cities and working hours that end after they start.',
+      hoursWord:'{n} hours', hoursWordOne:'1 hour'
+    },
+    ar:{
+      tabArrive:'وقت الوصول', tabLag:'خطة فارق التوقيت', tabCall:'وقت المكالمة',
+      badgeArrive:'الوصول', badgeLag:'ساعة الجسم', badgeCall:'التقاطع',
+      hintArrive:'الأوقات بالتوقيت المحلي لكل مدينة. ساعات الطيران هي وقت الجو، مش الوقت من ساعة ما تخرج من البيت.',
+      hintLag:'ميعاد نومك في بلدك، بتوقيت بلدك. الخطة بتزحزحه شوية كل يوم ناحية التوقيت المحلي.',
+      hintCall:'ساعات العمل في كل مدينة، بتوقيت المدينة نفسها. الوقت المشترك هو اللي الاتنين فيه في الشغل.',
+      vArrive:'هتوصل {t} بتوقيت {city}',
+      subArrive:'{flight} في الجو، وإنت مسافر من {depCity} الساعة {depTime} يوم {depDate}. ساعة البلد هناك {diff}.',
+      subArriveSame:'{flight} في الجو، وإنت مسافر من {depCity} الساعة {depTime} يوم {depDate}. البلدين على نفس الساعة.',
+      kDep:'الإقلاع (محلي)', kArr:'الوصول (محلي)', kAir:'في الجو', kDiff:'فرق الساعات', kBody:'جسمك بيقراها',
+      kDayShift:'الأيام في التقويم',
+      daySame:'نفس اليوم', dayNext:'اليوم اللي بعده', dayPlus:'بعد {n} يوم', dayPrev:'قبلها بـ{n} يوم',
+      bodyLine:'الوصول الساعة {t} محلي حاسس بيه {b}، لأن ساعتك لسه على توقيت {city}.',
+      badArrive:'اختار مدينتين وتاريخ ووقت إقلاع.',
+      vLag:'ساعتك متأخرة {d}',
+      vLagSame:'مفيش فارق توقيت، الساعات متطابقة',
+      subLag:'من {fromCity} لـ{toCity} الفرق {diff} {dir}. المتوقع حوالي {days} ترجع طبيعي.',
+      subLagSame:'{fromCity} و{toCity} على نفس الساعة في التاريخ ده، فمفيش حاجة تتزحزح.',
+      dirEast:'شرق', dirWest:'غرب',
+      kShift:'فرق الساعة', kDir:'الاتجاه', kDays:'أيام التأقلم', kBed:'ميعاد نومك في بلدك',
+      planH:'الخطة: زحزح ميعاد نومك شوية كل ليلة',
+      colDay:'اليوم', colBed:'النوم (محلي)', colWake:'الصحيان (محلي)', colShift:'ساعتك لسه متأخرة',
+      dayN:'يوم {n}',
+      daysWordOne:'يوم واحد', daysWord:'{n} يوم',
+      lagNote2:'{hours} {dir} على {days}: الخطة بتزحزح ميعاد نومك {step} {when} كل ليلة، والعمود الأخير بيوري ساعتك لسه متأخرة قد إيه. آخرها بتنام بالتوقيت المحلي بدل ما تعانده.',
+      badLag:'اختار مدينتين وميعاد نوم بين 18 و26.',
+      vCall:'تقدروا تتكلموا {from}',
+      subCall:'بتوقيت {aCity}، يعني {b} في {bCity}. ده {n} من ساعات العمل المشتركة.',
+      vCallNone:'أيام العمل مش بتتقاطع',
+      subCallNone:'أقرب حاجة للتقاطع بين يومي العمل {gap}: {aCity} بتخلص {aEnd} و{aCity} لسه {bStart} في {bCity}. لازم طرف يتنازل عن صبح بدري أو ليلة متأخرة.',
+      kWindowA:'الوقت في {aCity}', kWindowB:'الوقت في {bCity}', kShared:'ساعات مشتركة', kOverlapEnd:'آخر ساعة للاتنين',
+      kGap:'الفرق بين يومي العمل',
+      badCall:'اختار مدينتين وساعات عمل نهايتها بعد بدايتها.',
+      hoursWord:'{n} ساعة', hoursWordOne:'ساعة واحدة'
+    }
+  };
+  function t(k,v){
+    var s=(T[L()]&&T[L()][k])||T.en[k]||k;
+    if(v) for(var key in v){ s=s.split('{'+key+'}').join(v[key]); }
+    return s;
+  }
+
+  function fillCities(){
+    [elDep,elArr].forEach(function(sel){
+      var keep=sel.value;
+      sel.innerHTML=CITIES.map(function(c){
+        return '<option value="'+c.z+'">'+(L()==='ar'?c.ar:c.en)+'</option>';
+      }).join('');
+      if(keep) sel.value=keep;
+    });
+  }
+
+  function readTrip(){
+    var depZ=elDep.value, arrZ=elArr.value;
+    var dv=parseDateVal(elDate.value), tv=parseTimeVal(elTime.value);
+    var dh=parseFloat(elDh.value), dm=parseFloat(elDm.value);
+    if(!depZ||!arrZ||!dv||!tv) return null;
+    if(!(dh>=0)) dh=0;
+    if(!(dm>=0)) dm=0;
+    var depUTC=localToUTC(depZ, dv.y, dv.mo, dv.d, tv.h, tv.mi);
+    var airMin=Math.round(dh*60+dm);
+    var arrUTC=depUTC+airMin*60000;
+    var offDep=offsetMin(depZ, new Date(depUTC));
+    var offArr=offsetMin(arrZ, new Date(arrUTC));
+    return {depZ:depZ,arrZ:arrZ,dv:dv,tv:tv,airMin:airMin,depUTC:depUTC,arrUTC:arrUTC,offDep:offDep,offArr:offArr,diffMin:offArr-offDep};
+  }
+
+  function airWords(min){
+    var h=Math.floor(min/60), m=min%60;
+    var parts=[];
+    if(L()==='ar'){
+      if(h===1) parts.push('ساعة');
+      else if(h===2) parts.push('ساعتين');
+      else if(h>2) parts.push(q(h,0)+' ساعات');
+      if(m===1) parts.push('دقيقة');
+      else if(m===2) parts.push('دقيقتين');
+      else if(m>2) parts.push(q(m,0)+' دقايق');
+      if(!parts.length) parts.push('صفر');
+      return parts.join(' و');
+    }
+    if(h) parts.push(q(h,0)+' h');
+    if(m) parts.push(q(m,0)+' min');
+    if(!parts.length) parts.push('0');
+    return parts.join(' ');
+  }
+  function diffWords(min){
+    var a=Math.abs(min);
+    var h=Math.floor(a/60), m=a%60;
+    if(L()==='ar'){
+      var hw = h===1?'ساعة':h===2?'ساعتين':(h? q(h,0)+' ساعات':'');
+      var mw = m===1?'دقيقة':m===2?'دقيقتين':(m? q(m,0)+' دقايق':'');
+      if(!hw) return mw||'صفر';
+      return mw ? hw+' و'+mw : hw;
+    }
+    var hp = h ? q(h,0)+(h===1?' hour':' hours') : '';
+    var mp = m ? q(m,0)+' min' : '';
+    if(!hp) return mp||'0';
+    return mp ? hp+' '+mp : hp;
+  }
+
+  function renderArrive(){
+    var r=readTrip();
+    if(!r){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badArrive')+'</h3></div></div>'; arrNote.textContent=''; return; }
+    var arrTime=new Intl.DateTimeFormat(locale(),{timeZone:r.arrZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(r.arrUTC));
+    var bodyTime=new Intl.DateTimeFormat(locale(),{timeZone:r.depZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(r.arrUTC));
+    var depLabel=new Intl.DateTimeFormat(locale(),{timeZone:r.depZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(r.depUTC));
+    var daysShift=Math.round(((r.arrUTC + r.offArr*60000) - (r.depUTC + r.offDep*60000))/86400000);
+    var dayWords = daysShift===0 ? t('daySame') : (daysShift===1 ? t('dayNext') : (daysShift>1 ? t('dayPlus',{n:q(daysShift,0)}) : t('dayPrev',{n:q(-daysShift,0)})));
+    var diffTxt = r.diffMin===0 ? (L()==='ar'?'نفس الساعة':'the same clock') : diffWords(r.diffMin)+(r.diffMin>0?(L()==='ar'?' قبل ساعتك':' ahead of yours'):(L()==='ar'?' ورا ساعتك':' behind yours'));
+    var sub = r.diffMin===0
+      ? t('subArriveSame',{flight:airWords(r.airMin),depCity:cityName(r.depZ),depTime:iso(depLabel),depDate:fmtLocal(r.depZ,r.depUTC,false)})
+      : t('subArrive',{flight:airWords(r.airMin),depCity:cityName(r.depZ),depTime:iso(depLabel),depDate:fmtLocal(r.depZ,r.depUTC,false),diff:diffTxt});
+    var kp=[
+      [t('kDep'), iso(depLabel)+' · '+cityName(r.depZ)],
+      [t('kArr'), iso(arrTime)+' · '+cityName(r.arrZ)],
+      [t('kAir'), airWords(r.airMin)],
+      [t('kDiff'), r.diffMin===0? (L()==='ar'?'صفر':'none') : diffWords(r.diffMin)],
+      [t('kBody'), iso(bodyTime)],
+      [t('kDayShift'), dayWords]
+    ];
+    out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeArrive')+'</span><div><h3>'+
+      t('vArrive',{t:iso(arrTime),city:cityName(r.arrZ)})+'</h3><p>'+sub+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+    arrNote.innerHTML='<b>'+(L()==='ar'?'بأرقامك: ':'With your numbers: ')+'</b>'+
+      t('bodyLine',{t:iso(arrTime),b:iso(bodyTime),city:cityName(r.depZ)});
+  }
+
+  function renderLag(){
+    var r=readTrip();
+    var bed=parseFloat(elBed.value);
+    if(!r || !(bed>=18) || bed>26){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badLag')+'</h3></div></div>'; lagNote.textContent=''; return; }
+    var diffH=r.diffMin/60;
+    var east=diffH>0;
+    var absH=Math.abs(diffH);
+    var days = absH===0 ? 0 : Math.max(1, Math.ceil(east ? absH/1 : absH/1.5));
+    var dir = east ? t('dirEast') : t('dirWest');
+    if(absH===0){
+      out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeLag')+'</span><div><h3>'+t('vLagSame')+'</h3><p>'+
+        t('subLagSame',{fromCity:cityName(r.depZ),toCity:cityName(r.arrZ)})+'</p></div></div>';
+      lagNote.textContent=''; return;
+    }
+    var stepH = Math.abs(diffH)/days;
+    var later = !east;
+    var rows='';
+    for(var i=0;i<=Math.min(days,5);i++){
+      var stillOut = diffH*(1 - i/days);
+      var b=((bed + stillOut)%24+24)%24;
+      var bedMin=Math.round(b*60);
+      var wakeMin=bedMin+Math.round(7.5*60);
+      rows+='<tr><td class="n">'+t('dayN',{n:q(i,0)})+'</td><td class="n">'+iso(hhmm(bedMin))+'</td><td class="n">'+iso(hhmm(wakeMin))+'</td><td class="n">'+
+        iso(num(Math.abs(stillOut),1)+(L()==='ar'?' ساعة':' h'))+'</td></tr>';
+    }
+    var kp=[
+      [t('kShift'), diffWords(r.diffMin)],
+      [t('kDir'), dir],
+      [t('kDays'), days===1? t('daysWordOne') : t('daysWord',{n:q(days,0)})],
+      [t('kBed'), iso(hhmm(Math.round(bed*60)))]
+    ];
+    out.innerHTML='<div class="verdict '+(days>=3?'v-warn':'v-ok')+'"><span class="badge">'+t('badgeLag')+'</span><div><h3>'+
+      t('vLag',{d:diffWords(r.diffMin)})+'</h3><p>'+t('subLag',{fromCity:cityName(r.depZ),toCity:cityName(r.arrZ),diff:diffWords(r.diffMin),dir:dir,days:(days===1?t('daysWordOne'):t('daysWord',{n:q(days,0)}))})+'</p></div></div>'+
+      '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>'+
+      '<h3 style="font-size:17px;margin:26px 0 4px">'+t('planH')+'</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+t('colDay')+'</th><th>'+t('colBed')+'</th><th>'+t('colWake')+'</th><th>'+t('colShift')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    lagNote.innerHTML='<b>'+(L()==='ar'?'بأرقامك: ':'With your numbers: ')+'</b>'+
+      t('lagNote2',{hours:diffWords(r.diffMin),dir:dir,days:(days===1?t('daysWordOne'):t('daysWord',{n:q(days,0)})),step:iso(num(stepH,1)+(L()==='ar'?' ساعة':' h')),when:(later?(L()==='ar'?'متأخر':'later'):(L()==='ar'?'بدري':'earlier'))});
+  }
+
+  function renderCall(){
+    var r=readTrip();
+    var ws=parseFloat(elWs.value), we=parseFloat(elWe.value);
+    if(!r||!(ws>=0)||!(we>ws)||we>24){ out.innerHTML='<div class="verdict v-bad"><span class="badge">!</span><div><h3>'+t('badCall')+'</h3></div></div>'; callNote.textContent=''; return; }
+    var dayStart=localToUTC(r.depZ, r.dv.y, r.dv.mo, r.dv.d, 0, 0);
+    var mid=dayStart+12*3600000;
+    var offA=offsetMin(r.depZ, new Date(mid));
+    var offB=offsetMin(r.arrZ, new Date(mid));
+    var aStart=ws*60-offA, aEnd=we*60-offA;
+    var bStart=ws*60-offB, bEnd=we*60-offB;
+    var s=Math.max(aStart,bStart), e=Math.min(aEnd,bEnd);
+    var shared=Math.max(0, e-s);
+    if(shared>0){
+      var aWin=hhmm(s+offA)+'–'+hhmm(e+offA);
+      var bWin=hhmm(s+offB)+'–'+hhmm(e+offB);
+      var kp=[
+        [t('kWindowA',{aCity:cityName(r.depZ)}), iso(aWin)],
+        [t('kWindowB',{bCity:cityName(r.arrZ)}), iso(bWin)],
+        [t('kShared'), shared===60? t('hoursWordOne') : t('hoursWord',{n:q(shared/60,1)})],
+        [t('kOverlapEnd'), iso(hhmm(e+offA))+' '+cityName(r.depZ)+' · '+iso(hhmm(e+offB))+' '+cityName(r.arrZ)]
+      ];
+      out.innerHTML='<div class="verdict v-ok"><span class="badge">'+t('badgeCall')+'</span><div><h3>'+
+        t('vCall',{from:iso(hhmm(s+offA)+'–'+hhmm(e+offA))})+'</h3><p>'+
+        t('subCall',{aCity:cityName(r.depZ),b:iso(bWin),bCity:cityName(r.arrZ),n:(shared===60?t('hoursWordOne'):t('hoursWord',{n:q(shared/60,1)}))})+'</p></div></div>'+
+        '<div class="kpis">'+kp.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+      callNote.innerHTML='<b>'+(L()==='ar'?'بأرقامك: ':'With your numbers: ')+'</b>'+
+        (L()==='ar'
+          ? 'من '+iso(hhmm(aStart+offA))+' لـ'+iso(hhmm(aEnd+offA))+' في '+cityName(r.depZ)+' هو '+iso(hhmm(aStart+offB))+'–'+iso(hhmm(aEnd+offB))+' في '+cityName(r.arrZ)+'، والتقاطع '+iso(hhmm(s+offA))+'–'+iso(hhmm(e+offA))+' بتوقيت '+cityName(r.depZ)+'.'
+          : cityName(r.depZ)+' works '+iso(hhmm(aStart+offA))+'–'+iso(hhmm(aEnd+offA))+', which is '+iso(hhmm(aStart+offB))+'–'+iso(hhmm(aEnd+offB))+' in '+cityName(r.arrZ)+'. The overlap is '+iso(hhmm(s+offA))+'–'+iso(hhmm(e+offA))+' in '+cityName(r.depZ)+'.');
+    } else {
+      var gap = bStart>aEnd ? bStart-aEnd : aStart-bEnd;
+      var kp2=[
+        [t('kWindowA',{aCity:cityName(r.depZ)}), iso(hhmm(ws*60)+'–'+hhmm(we*60))],
+        [t('kWindowB',{bCity:cityName(r.arrZ)}), iso(hhmm(ws*60-offB+offA)+'–'+hhmm(we*60-offB+offA))],
+        [t('kGap'), q(gap/60,1)+(L()==='ar'?' ساعة':' h')]
+      ];
+      out.innerHTML='<div class="verdict v-warn"><span class="badge">'+t('badgeCall')+'</span><div><h3>'+t('vCallNone')+'</h3><p>'+
+        t('subCallNone',{gap:q(gap/60,1)+(L()==='ar'?' ساعة':' h'),aCity:cityName(r.depZ),aEnd:iso(hhmm(we*60)),bCity:cityName(r.arrZ),bStart:iso(hhmm(ws*60-offB+offA))})+'</p></div></div>'+
+        '<div class="kpis">'+kp2.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>';
+      callNote.textContent='';
+    }
+  }
+
+  function showFields(){
+    var map={arrive:['dep','arr','date','time','dh','dm'], lag:['dep','arr','date','time','dh','dm','bed'], call:['dep','arr','date','ws','we']};
+    for(var k in F){
+      var el=document.getElementById(F[k]);
+      if(map[state.tab].indexOf(k)>=0) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
+    }
+  }
+  function renderTabs(){
+    var tabs=[['arrive','tabArrive'],['lag','tabLag'],['call','tabCall']];
+    tabsEl.innerHTML=tabs.map(function(x){
+      return '<button type="button" data-tab="'+x[0]+'" aria-pressed="'+(state.tab===x[0])+'">'+t(x[1])+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){ setTab(b.getAttribute('data-tab')); });
+    });
+  }
+  function setTab(tab){ state.tab=tab; showFields(); renderTabs(); render(); }
+
+  function render(){
+    if(state.tab==='arrive'){ renderArrive(); hintEl.textContent=t('hintArrive'); }
+    else if(state.tab==='lag'){ renderLag(); hintEl.textContent=t('hintLag'); }
+    else { renderCall(); hintEl.textContent=t('hintCall'); }
+  }
+
+  ['dep','arr','date','time','dh','dm','bed','ws','we'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ fillCities(); renderTabs(); render(); });
+
+  if(!elDate.value){
+    var n=new Date(); n.setDate(n.getDate()+7);
+    elDate.value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+  }
+  fillCities();
+  elDep.value='Africa/Cairo';
+  elArr.value='Europe/London';
+  var qp=new URLSearchParams(location.search).get('tab');
+  if(qp==='lag'||qp==='call'||qp==='arrive') state.tab=qp;
+  showFields(); renderTabs(); render();
+})();
+</script>
+</body>
+</html>
