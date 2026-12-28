@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain tank · how much rain your roof catches and what a tank holds</title>
+<meta name="title-en" data-title-en="Rain tank · how much rain your roof catches and what a tank holds" data-title-ar="تانك المطر · سطحك بيلم قد إيه والتانك بيشيل قد إيه">
+<meta name="description" content="Free rainwater calculator: the litres a roof catches from its area and the yearly rainfall, how many days of water that is, the tank size that fits, and what it saves on the bill.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/rain-tank/">
+<meta property="og:title" content="Rain tank and the roof">
+<meta property="og:description" content="The litres a roof catches, the days of water that is, the tank that fits and what it saves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/rain-tank/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Rain tank","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The litres a roof catches from its area and the yearly rainfall, the days of household water that is, the tank that fits, and the saving on the bill.","url":"https://ehabgmagency-del.github.io/projects/rain-tank/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much rain does a roof catch?","acceptedAnswer":{"@type":"Answer","text":"One millimetre of rain on one square metre is one litre, so a hundred and twenty square metres at twenty five millimetres a year catches three thousand litres, and about two thousand four hundred once you allow for what runs off and is lost."}},
+{"@type":"Question","name":"How big a rain tank do I need?","acceptedAnswer":{"@type":"Answer","text":"Size it to the dry gap between rains, not to the yearly total. A two thousand litre tank holds five days of four hundred litres, and if the roof only catches two thousand four hundred litres a year the tank is never full."}},
+{"@type":"Question","name":"Is a rain tank worth it in a dry country?","acceptedAnswer":{"@type":"Answer","text":"Rarely. Twenty five millimetres of rain on a hundred and twenty square metres is about nineteen pounds of water a year, so a six thousand pound tank would take three hundred years to pay back."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How much rain your roof catches, and how big a tank that needs" data-ar="سطحك بيلم قد إيه مطر، والتانك لازم يبقى كام">How much rain your roof catches, and how big a tank that needs</h1>
+  <p class="sub" data-en="A rain tank is one of the few home upgrades whose whole case is geometry: the roof area, the rainfall, and how much of the water actually runs off. No opinions, no brands. Put the three in and the answer is either a tank that fills or a tank that was never going to." data-ar="تانك المطر من الحاجات القليلة في البيت اللي قضيته كلها هندسة: مساحة السطح، وكمية المطر، وقد إيه من المية بيجري فعلاً. مفيش آراء ولا ماركات. حطّ التلاتة وتطلع الإجابة يا تانك بيتملا يا تانك مكانش هيتملا أصلاً.">A rain tank is one of the few home upgrades whose whole case is geometry: the roof area, the rainfall, and how much of the water actually runs off. No opinions, no brands. Put the three in and the answer is either a tank that fills or a tank that was never going to.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="area" data-en="Roof area (m²)" data-ar="مساحة السطح (م²)">Roof area (m²)</label><input type="number" id="area" value="120" min="10" max="5000" step="5"></div>
+      <div class="field"><label for="rain" data-en="Rain a year (mm)" data-ar="المطر في السنة (مم)">Rain a year (mm)</label><input type="number" id="rain" value="25" min="0" max="3000" step="5"></div>
+      <div class="field"><label for="coef" data-en="Runoff coefficient" data-ar="معامل الجريان">Runoff coefficient</label><input type="number" id="coef" value="0.8" min="0.2" max="1" step="0.05"></div>
+      <div class="field"><label for="use" data-en="Water used a day (L)" data-ar="استهلاك المية في اليوم (لتر)">Water used a day (L)</label><input type="number" id="use" value="400" min="10" max="20000" step="10"></div>
+      <div class="field"><label for="tank" data-en="Tank size (L)" data-ar="حجم التانك (لتر)">Tank size (L)</label><input type="number" id="tank" value="2000" min="50" max="100000" step="50"></div>
+      <div class="field"><label for="price" data-en="Water a m³" data-ar="سعر المتر المكعب">Water a m³</label><input type="number" id="price" value="8" min="0.5" max="100" step="0.5"></div>
+      <div class="field"><label for="cost" data-en="The tank costs" data-ar="سعر التانك">The tank costs</label><input type="number" id="cost" value="6000" min="100" max="500000" step="100"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="roof" aria-pressed="true" data-en="The roof" data-ar="السطح">The roof</button>
+      <button data-tab="tank" aria-pressed="false" data-en="The tank" data-ar="التانك">The tank</button>
+      <button data-tab="year" aria-pressed="false" data-en="The year" data-ar="السنة">The year</button>
+    </div>
+
+    <div id="pane-roof">
+      <p class="hint" data-en="One millimetre of rain falling on one square metre is one litre, which is the only conversion in the whole tool. The coefficient is the share that reaches the tank instead of splashing off, soaking into dust or running the wrong way: about 0.9 for a smooth roof, 0.8 for tiles, 0.6 for gravel. A good first flush of rain is thrown away on purpose, which is another tenth." data-ar="ملليمتر مطر على متر مربع = لتر، وده التحويل الوحيد في الأداة كلها. والمعامل هو النصيب اللي بيوصل التانك بدل ما يتنطر أو يتشربه التراب أو يجري في الاتجاه الغلط: حوالي 0.9 لسطح أملس، و0.8 للقرميد، و0.6 للزلط. وأول شوية مطر بيتنشالوا عن قصد عشان الغبار، وده عُشر كمان.">One millimetre of rain falling on one square metre is one litre, which is the only conversion in the whole tool. The coefficient is the share that reaches the tank instead of splashing off, soaking into dust or running the wrong way: about 0.9 for a smooth roof, 0.8 for tiles, 0.6 for gravel. A good first flush of rain is thrown away on purpose, which is another tenth.</p>
+      <div class="out" id="out-roof"></div>
+      <p class="note" id="note-roof"></p>
+      <div class="tbl-wrap" id="wrap-roof"></div>
+    </div>
+
+    <div id="pane-tank" hidden>
+      <p class="hint" data-en="A tank is sized to the dry gap between rains, not to the year: it only has to carry the house from one rain to the next. That is why a tank bigger than the whole year's catch is money asleep, and why a tank that fills twice a year can still be too small if the two fills are three months apart." data-ar="التانك بيتقاس على أطول فترة جفاف بين مطرتين، مش على السنة: هو بس لازم يشيل البيت من مطرة لمطرة. وعشان كده تانك أكبر من محصول السنة كلها فلوس نايمة، وتانك بيتملا مرتين في السنة ممكن يكون صغير لو المطرتين بينهم تلات شهور.">A tank is sized to the dry gap between rains, not to the year: it only has to carry the house from one rain to the next. That is why a tank bigger than the whole year's catch is money asleep, and why a tank that fills twice a year can still be too small if the two fills are three months apart.</p>
+      <div class="out" id="out-tank"></div>
+      <p class="note" id="note-tank"></p>
+      <div class="tbl-wrap" id="wrap-tank"></div>
+      <p class="note" data-en="The other tank sizes in the table are priced in proportion to the one you entered, which is how tank prices roughly go and not how any particular shop prices them. Ask for the real price of the size you land on." data-ar="باقي أحجام التانكات في الجدول مسعّرة بنسبة الحجم اللي دخلته، وده تقريب للأسعار مش سعر محل معين. اسأل على سعر الحجم اللي تستقر عليه.">The other tank sizes in the table are priced in proportion to the one you entered, which is how tank prices roughly go and not how any particular shop prices them. Ask for the real price of the size you land on.</p>
+    </div>
+
+    <div id="pane-year" hidden>
+      <p class="hint" data-en="The year is the honest frame: the house uses its litres every day, and the roof delivers its own in a few storms. The percentage covered is the only number that says whether a tank is a system or a hobby." data-ar="السنة هي الإطار الأمين: البيت بيستهلك لتراته كل يوم، والسطح بيوصّل لتراته في كام مطرة. والنسبة المغطاة هي الرقم الوحيد اللي يقولك التانك نظام ولا هواية.">The year is the honest frame: the house uses its litres every day, and the roof delivers its own in a few storms. The percentage covered is the only number that says whether a tank is a system or a hobby.</p>
+      <div class="out" id="out-year"></div>
+      <p class="note" id="note-year"></p>
+      <div class="tbl-wrap" id="wrap-year"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A hundred and twenty square metres of roof in a place with twenty five millimetres of rain a year catches three thousand litres before losses and two thousand four hundred after them, which is 2.4 cubic metres. A house using four hundred litres a day drinks that in six days, and at eight pounds a cubic metre it is worth nineteen pounds. Those three numbers, six days and nineteen pounds, are the whole case for a tank in a dry country, and they are not a case at all: a six thousand pound tank would take three hundred years to pay back, long after the plastic has gone brittle." data-ar="سطح 120 متر مربع في مكان مطره 25 مم في السنة بيلم 3,000 لتر قبل الفقد و2,400 بعده، يعني 2.4 متر مكعب. وبيت بيستهلك 400 لتر في اليوم بيشربهم في ستة أيام، وعلى 8 جنيه للمتر المكعب قيمتهم 19 جنيه. التلات أرقام دول، ستة أيام و19 جنيه، هما القضية كلها للتانك في بلد جاف، ومش قضية خالص: تانك بـ 6,000 جنيه محتاج 300 سنة يرجّع تمنه، بعد ما البلاستيك يبقى قصف.">A hundred and twenty square metres of roof in a place with twenty five millimetres of rain a year catches three thousand litres before losses and two thousand four hundred after them, which is 2.4 cubic metres. A house using four hundred litres a day drinks that in six days, and at eight pounds a cubic metre it is worth nineteen pounds. Those three numbers, six days and nineteen pounds, are the whole case for a tank in a dry country, and they are not a case at all: a six thousand pound tank would take three hundred years to pay back, long after the plastic has gone brittle.</p>
+    <p data-en="Move the rainfall and the same roof changes character. At a hundred millimetres it catches 9,600 litres and covers six per cent of the year; at four hundred it is 38,400 and a quarter; at a thousand, which is an ordinary year in a wet country, the roof covers two thirds of a careful household and the tank starts to make sense as equipment rather than sentiment. The tool does not argue about which of those you live in, it just puts the number where you can see it." data-ar="غيّر المطر ونفس السطح بيغيّر شخصيته. على 100 مم بيلم 9,600 لتر ويغطي 6% من السنة؛ وعلى 400 بيبقى 38,400 وربع السنة؛ وعلى 1,000، وده سنة عادية في بلد مطير، السطح بيغطي تلتي بيت مقتصد والتانك يبدأ يبقى معدّة مش عاطفة. الأداة مش بتجادل في انت ساكن فين، هي بس بتحط الرقم قدامك.">Move the rainfall and the same roof changes character. At a hundred millimetres it catches 9,600 litres and covers six per cent of the year; at four hundred it is 38,400 and a quarter; at a thousand, which is an ordinary year in a wet country, the roof covers two thirds of a careful household and the tank starts to make sense as equipment rather than sentiment. The tool does not argue about which of those you live in, it just puts the number where you can see it.</p>
+    <p data-en="What it leaves out: the first flush you throw away, overflow in a storm, the pump and the filter, and the fact that rain arrives in a few days and the house needs it in all of them, so a tank that is right on the yearly total is wrong on the weekly one. It also prices the water at the mains rate, which is the honest comparison for a household bill and a bad one if the alternative is a tanker." data-ar="اللي بتسيبه: أول شوية مطر بتتنشال، والفيضان في المطرة الكبيرة، والطلمبة والفلتر، وإن المطر بييجي في كام يوم والبيت محتاجه في كلهم، فتانك مظبوط على محصول السنة غلط على محصول الأسبوع. وكمان بتسعّر المية بسعر الشبكة، وده المقارنة الأمينة لفاتورة بيت ومقارنة غلط لو البديل عربية مية.">What it leaves out: the first flush you throw away, overflow in a storm, the pump and the filter, and the fact that rain arrives in a few days and the house needs it in all of them, so a tank that is right on the yearly total is wrong on the weekly one. It also prices the water at the mains rate, which is the honest comparison for a household bill and a bad one if the alternative is a tanker.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
