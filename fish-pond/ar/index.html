@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المزرعة السمكية · التزريع والعلف وتكلفة كيلو السمك</title>
+<meta name="title-en" data-title-en="Fish pond · stocking, feed conversion, and what a kilo of fish costs" data-title-ar="حاسبة المزرعة السمكية · التزريع والعلف وتكلفة كيلو السمك">
+<meta name="description" content="احسب المزرعة السمكية: الحوض بيشيل كام سمكة، كام بتوصل للحصاد، العلف المطلوب لمعامل التحويل بتاعك، وتكلفة كيلو السمك.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/fish-pond/ar/">
+<meta property="og:title" content="حاسبة المزرعة السمكية · التزريع والعلف وتكلفة كيلو السمك">
+<meta property="og:description" content="احسب المزرعة السمكية: الحوض بيشيل كام سمكة، كام بتوصل للحصاد، العلف المطلوب لمعامل التحويل بتاعك، وتكلفة كيلو السمك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/fish-pond/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .note .fx{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .note .fxl{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12.5px;line-height:1.9}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fish pond","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Fish a pond carries at your density, what survives to harvest, the feed an FCR of yours needs, and the cost of a kilo of fish.","url":"https://ehabgmagency-del.github.io/projects/fish-pond/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"Question","name":"How many fish can a 1,000 square metre pond carry?","acceptedAnswer":{"@type":"Answer","text":"At 1.5 metres deep that is 1,500 cubic metres, and at five fish a cubic metre it takes 7,500. At 80 per cent survival you harvest 6,000, and at 400 grams each that is 2,400 kilos, or 1.6 kilos of fish for every cubic metre of water."}},
+{"@type":"Question","name":"How much feed does a tonne of fish take?","acceptedAnswer":{"@type":"Answer","text":"At a feed conversion ratio of 1.6, a tonne of fish takes 1.6 tonnes of feed, so 2,400 kilos takes 3,840 kilos. At 30 a kilo that is 115,200, which is 78 per cent of what the crop costs."}},
+{"@type":"Question","name":"What does a kilo of farmed fish cost?","acceptedAnswer":{"@type":"Answer","text":"With 115,200 of feed, 22,500 of fingerlings and 10,000 of running costs, 2,400 kilos cost 147,700, which is 61.54 a kilo. At 70 a kilo the crop brings 168,000 and leaves 20,300, about 12 per cent."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/fish-pond/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/fish-pond/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/fish-pond/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a pond carries, what it takes to grow, and what a kilo costs" data-ar="الحوض بيشيل كام، والكيلو بيكلف كام عشان يطلع">الحوض بيشيل كام، والكيلو بيكلف كام عشان يطلع</h1>
+  <p class="sub" data-en="A fish farm is three numbers stacked: how many fish the water carries, how many of them reach harvest, and how much feed it takes to add a kilo. The first is a limit, the second is a loss you plan for, and the third is where almost all the money goes." data-ar="المزرعة السمكية تلات أرقام فوق بعض: المية بتشيل كام سمكة، وكام منهم بيوصل للحصاد، وكام علف بيدخل عشان يزود كيلو. الأول حد، والتاني خسارة بتخطط لها، والتالت هو اللي فيه كل الفلوس تقريباً.">المزرعة السمكية تلات أرقام فوق بعض: المية بتشيل كام سمكة، وكام منهم بيوصل للحصاد، وكام علف بيدخل عشان يزود كيلو. الأول حد، والتاني خسارة بتخطط لها، والتالت هو اللي فيه كل الفلوس تقريباً.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="area" data-en="Pond area (m²)" data-ar="مساحة الحوض (م²)">مساحة الحوض (م²)</label><input type="number" id="area" value="1000" min="20" max="100000" step="10"></div>
+      <div class="field"><label for="depth" data-en="Depth (m)" data-ar="العمق (متر)">العمق (متر)</label><input type="number" id="depth" value="1.5" min="0.3" max="5" step="0.1"></div>
+      <div class="field"><label for="stock" data-en="Fish a m³" data-ar="سمكة في المتر المكعب">سمكة في المتر المكعب</label><input type="number" id="stock" value="5" min="0.5" max="40" step="0.5"></div>
+      <div class="field"><label for="survival" data-en="Survival (%)" data-ar="نسبة النجاة (%)">نسبة النجاة (%)</label><input type="number" id="survival" value="80" min="40" max="98" step="1"></div>
+      <div class="field"><label for="weight" data-en="Harvest weight (g)" data-ar="وزن الحصاد (جرام)">وزن الحصاد (جرام)</label><input type="number" id="weight" value="400" min="50" max="2000" step="10"></div>
+      <div class="field"><label for="fcr" data-en="Feed conversion (kg/kg)" data-ar="معامل التحويل (كجم/كجم)">معامل التحويل (كجم/كجم)</label><input type="number" id="fcr" value="1.6" min="1" max="3" step="0.05"></div>
+      <div class="field"><label for="feedprice" data-en="Feed (EGP a kg)" data-ar="سعر العلف (جنيه/كجم)">سعر العلف (جنيه/كجم)</label><input type="number" id="feedprice" value="30" min="8" max="120" step="1"></div>
+      <div class="field"><label for="fingerprice" data-en="Fingerling (EGP)" data-ar="سعر الزريعة (جنيه)">سعر الزريعة (جنيه)</label><input type="number" id="fingerprice" value="3" min="0.2" max="30" step="0.25"></div>
+      <div class="field"><label for="other" data-en="Running costs (EGP)" data-ar="مصاريف التشغيل (جنيه)">مصاريف التشغيل (جنيه)</label><input type="number" id="other" value="10000" min="0" max="500000" step="500"></div>
+      <div class="field"><label for="sell" data-en="Selling price a kg (EGP)" data-ar="سعر بيع الكيلو (جنيه)">سعر بيع الكيلو (جنيه)</label><input type="number" id="sell" value="70" min="10" max="300" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="pond" aria-pressed="true" data-en="The pond" data-ar="الحوض">الحوض</button>
+      <button data-tab="feed" aria-pressed="false" data-en="The feed" data-ar="العلف">العلف</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الحساب">الحساب</button>
+    </div>
+
+    <div id="pane-pond">
+      <p class="hint" data-en="The pond carries what the oxygen and the waste will allow, and that is a few fish a cubic metre, not a few dozen. Density is the number to be conservative with: at the top of the range the fish grow slower, the feed conversion gets worse, and one hot night with no aerator can take the lot." data-ar="الحوض بيشيل اللي الأكسجين والمخلفات يسمحوا بيه، وده كام سمكة في المتر المكعب مش كام عشر. والكثافة رقم لازم تكون متحفظ فيه: في أعلى المدى السمك بينمو أبطأ والتحويل بيوحش، وليلة حر واحدة من غير بلاّع ممكن تاخد الكل.">الحوض بيشيل اللي الأكسجين والمخلفات يسمحوا بيه، وده كام سمكة في المتر المكعب مش كام عشر. والكثافة رقم لازم تكون متحفظ فيه: في أعلى المدى السمك بينمو أبطأ والتحويل بيوحش، وليلة حر واحدة من غير بلاّع ممكن تاخد الكل.</p>
+      <div class="out" id="out-pond"></div>
+      <p class="note" id="note-pond"></p>
+      <div class="tbl-wrap" id="wrap-pond"></div>
+    </div>
+
+    <div id="pane-feed" hidden>
+      <p class="hint" data-en="The feed conversion ratio is kilos of feed for a kilo of fish, and it is the number a farm lives or dies on. 1.6 is a fair tilapia figure on a decent pellet; 1.2 means good feed and careful feeding, and 2 means the feed is going into the mud. It is also the one number a farmer can improve without buying anything except patience." data-ar="معامل التحويل هو كيلو العلف لكل كيلو سمك، وهو الرقم اللي المزرعة بتعيش أو تموت عليه. 1.6 رقم معقول للبلطي على علف كويس؛ 1.2 يعني علف حلو وتغذية منظمة، و2 يعني العلف بيروح في الطين. وهو كمان الرقم اللي الفلاح يقدر يحسنه من غير ما يشتري حاجة غير الصبر.">معامل التحويل هو كيلو العلف لكل كيلو سمك، وهو الرقم اللي المزرعة بتعيش أو تموت عليه. 1.6 رقم معقول للبلطي على علف كويس؛ 1.2 يعني علف حلو وتغذية منظمة، و2 يعني العلف بيروح في الطين. وهو كمان الرقم اللي الفلاح يقدر يحسنه من غير ما يشتري حاجة غير الصبر.</p>
+      <div class="out" id="out-feed"></div>
+      <p class="note" id="note-feed"></p>
+      <div class="tbl-wrap" id="wrap-feed"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="Two costs and a margin: the feed, the fingerlings, and the running costs of lime, power, labour and the drying between cycles. Feed is nearly four fifths of it, which is why a farm that shaves a tenth off the conversion ratio makes more than one that buys a bigger pond." data-ar="تكلفتين وهامش: العلف والزريعة ومصاريف الجير والكهربا والعمالة والتجفيف بين الدورات. والعلف حوالي أربعة أخماس التكلفة، وعشان كده مزرعة بتشيل عُشر من معامل التحويل بتكسب أكتر من مزرعة بتشتري حوض أكبر.">تكلفتين وهامش: العلف والزريعة ومصاريف الجير والكهربا والعمالة والتجفيف بين الدورات. والعلف حوالي أربعة أخماس التكلفة، وعشان كده مزرعة بتشيل عُشر من معامل التحويل بتكسب أكتر من مزرعة بتشتري حوض أكبر.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="A thousand square metres at 1.5 metres is 1,500 cubic metres, and at five fish a cubic metre that is 7,500 fingerlings. Eighty per cent survival leaves 6,000 fish, and at 400 grams each that is 2,400 kilos of fish, which is 1.6 kilos for every cubic metre of water you are holding." data-ar="ألف متر مربع على 1.5 متر يبقوا 1,500 متر مكعب، وعلى خمس سمكات في المتر المكعب يبقوا 7,500 زريعة. ونجاة 80% تسيب 6,000 سمكة، وعلى 400 جرام للواحدة يبقوا 2,400 كيلو سمك، يعني 1.6 كيلو لكل متر مكعب مية شايله.">ألف متر مربع على 1.5 متر يبقوا 1,500 متر مكعب، وعلى خمس سمكات في المتر المكعب يبقوا 7,500 زريعة. ونجاة 80% تسيب 6,000 سمكة، وعلى 400 جرام للواحدة يبقوا 2,400 كيلو سمك، يعني 1.6 كيلو لكل متر مكعب مية شايله.</p>
+    <p data-en="At a conversion of 1.6 the crop takes 3,840 kilos of feed, which at 30 a kilo is 115,200, and the fingerlings are 22,500 at 3 each. With 10,000 of running costs the crop is 147,700 over 2,400 kilos, so 61.54 a kilo. At 70 a kilo it brings 168,000 and leaves 20,300, which is 12 per cent, and that is the honest number: fish farming is a business with thin margins and a big feed bill." data-ar="على تحويل 1.6 الدورة بتاخد 3,840 كيلو علف، وعلى 30 للكيلو يبقوا 115,200، والزريعة 22,500 على 3 للواحدة. ومصاريف تشغيل 10,000 تبقى الدورة 147,700 على 2,400 كيلو، يعني 61.54 للكيلو. وعلى 70 للكيلو بتجيب 168,000 وتفضل 20,300، يعني 12%، وده الرقم الأمين: المزرعة السمكية بيزنس هامشه رفيع وفاتورته علف كبيرة.">على تحويل 1.6 الدورة بتاخد 3,840 كيلو علف، وعلى 30 للكيلو يبقوا 115,200، والزريعة 22,500 على 3 للواحدة. ومصاريف تشغيل 10,000 تبقى الدورة 147,700 على 2,400 كيلو، يعني 61.54 للكيلو. وعلى 70 للكيلو بتجيب 168,000 وتفضل 20,300، يعني 12%، وده الرقم الأمين: المزرعة السمكية بيزنس هامشه رفيع وفاتورته علف كبيرة.</p>
+    <p data-en="What the arithmetic leaves out, and it decides the year: the fish that die between stocking and harvest beyond the survival figure, which is where a bad week shows; the power for the aerators, which runs all night and is the difference between a crop and a floating loss; the lime and the drying between cycles, which is a month of no income; the price in the week you harvest, because everybody harvests at once; and the fact that the fingerlings you stock are not the size the arithmetic assumes, so the first month of feed goes into getting them to the starting weight." data-ar="واللي الحساب سايبه، وهو اللي بيحدد السنة: السمك اللي بيموت بين التزريع والحصاد زيادة على رقم النجاة، وهو اللي فيه الأسبوع الوحش بيبان؛ وكهربا البلاعات، وهي شغالة طول الليل وهي الفرق بين محصول وخسارة طايرة؛ والجير والتجفيف بين الدورات، وده شهر من غير دخل؛ والسعر في الأسبوع اللي بتحصد فيه، لأن الكل بيحصد في نفس الوقت؛ وإن الزريعة اللي بتزرّعها مش الحجم اللي الحساب فاكره، فأول شهر علف بيروح في توصيلها لوزن البداية.">واللي الحساب سايبه، وهو اللي بيحدد السنة: السمك اللي بيموت بين التزريع والحصاد زيادة على رقم النجاة، وهو اللي فيه الأسبوع الوحش بيبان؛ وكهربا البلاعات، وهي شغالة طول الليل وهي الفرق بين محصول وخسارة طايرة؛ والجير والتجفيف بين الدورات، وده شهر من غير دخل؛ والسعر في الأسبوع اللي بتحصد فيه، لأن الكل بيحصد في نفس الوقت؛ وإن الزريعة اللي بتزرّعها مش الحجم اللي الحساب فاكره، فأول شهر علف بيروح في توصيلها لوزن البداية.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
