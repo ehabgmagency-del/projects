@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper weight · what 80 gsm really means</title>
+<meta name="title-en" data-title-en="Paper weight · what 80 gsm really means" data-title-ar="وزن الورق · الـ80 جرام معناها إيه فعلاً">
+<meta name="description" content="Free paper calculator: what a gsm is in grams a sheet, ream weight and sheets a tonne, what a sheet and a square metre cost, and what a print run actually weighs and costs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/paper-weight/">
+<meta property="og:title" content="What 80 gsm really means">
+<meta property="og:description" content="Grams a sheet, ream weight, sheets a tonne, cost a sheet and what a run weighs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/paper-weight/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Paper weight","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"What a gsm is in grams a sheet, ream weight and sheets a tonne, what a sheet and a square metre cost, and what a print run actually weighs and costs.","url":"https://ehabgmagency-del.github.io/projects/paper-weight/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"What does 80 gsm mean on paper?","acceptedAnswer":{"@type":"Answer","text":"Eighty grams per square metre. An A4 sheet is 0.0624 square metres, so one sheet weighs 80 times 0.0624, which is 4.99 grams, and a ream of 500 weighs 2.49 kilograms. A tonne of that paper is about 200,400 sheets."}},
+{"@type":"Question","name":"How many sheets of A4 are in a kilo?","acceptedAnswer":{"@type":"Answer","text":"At 80 gsm an A4 sheet weighs 4.99 grams, so a kilogram is about 200 sheets, and a tonne is about 200,400 sheets, which is 400 reams of 500."}},
+{"@type":"Question","name":"How much paper does a 500 copy run of a 32 page booklet use?","acceptedAnswer":{"@type":"Answer","text":"Thirty two pages is 16 sheets printed both sides, so 500 copies is 8,000 sheets, and 5 per cent waste makes it 8,400 sheets, which is 17 reams, 41.9 kilograms and 4,200 at 0.50 a sheet. That is 8.40 of paper a copy."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What 80 gsm really means" data-ar="الـ80 جرام معناها إيه فعلاً">What 80 gsm really means</h1>
+  <p class="sub" data-en="Paper is sold by grams per square metre, and the sheet in your hand is a fraction of a square metre, so the number on the pack is not the weight of anything you can hold. This turns it into grams a sheet, kilos a ream, sheets a tonne, money a sheet and what a whole run weighs, from the paper size and the price you actually pay." data-ar="الورق بيتباع بالجرام للمتر المربع، والفرخ اللي في إيدك جزء من المتر المربع، فالرقم اللي على الباكو مش وزن حاجة تقدر تشيلها. والحساب ده بيحوله لجرامات في الفرخ، وكيلو في الرزمة، وفرخ في الطن، وفلوس في الفرخ، ووزن الشغل كله، من مقاس الورق والسعر اللي إنت بتدفعه فعلاً.">Paper is sold by grams per square metre, and the sheet in your hand is a fraction of a square metre, so the number on the pack is not the weight of anything you can hold. This turns it into grams a sheet, kilos a ream, sheets a tonne, money a sheet and what a whole run weighs, from the paper size and the price you actually pay.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="w" data-en="Sheet width (mm)" data-ar="عرض الفرخ (مم)">Sheet width (mm)</label><input type="number" id="w" value="210" min="50" max="2000" step="1"></div>
+      <div class="field"><label for="h" data-en="Sheet height (mm)" data-ar="طول الفرخ (مم)">Sheet height (mm)</label><input type="number" id="h" value="297" min="50" max="2000" step="1"></div>
+      <div class="field"><label for="gsm" data-en="Paper weight (gsm)" data-ar="وزن الورق (جرام/م²)">Paper weight (gsm)</label><input type="number" id="gsm" value="80" min="30" max="600" step="5"></div>
+      <div class="field"><label for="ream" data-en="Sheets in a ream" data-ar="ورق في الرزمة">Sheets in a ream</label><input type="number" id="ream" value="500" min="50" max="2000" step="50"></div>
+      <div class="field"><label for="price" data-en="Price a ream (EGP)" data-ar="سعر الرزمة (جنيه)">Price a ream (EGP)</label><input type="number" id="price" value="250" min="1" max="100000" step="10"></div>
+      <div class="field"><label for="pages" data-en="Pages a copy" data-ar="صفحات في النسخة">Pages a copy</label><input type="number" id="pages" value="32" min="2" max="2000" step="2"></div>
+      <div class="field"><label for="copies" data-en="Copies" data-ar="عدد النسخ">Copies</label><input type="number" id="copies" value="500" min="1" max="1000000" step="50"></div>
+      <div class="field"><label for="waste" data-en="Waste (%)" data-ar="الهدر (%)">Waste (%)</label><input type="number" id="waste" value="5" min="0" max="40" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="sheet" aria-pressed="true" data-en="The sheet" data-ar="الفرخ">The sheet</button>
+      <button data-tab="price" aria-pressed="false" data-en="The price" data-ar="السعر">The price</button>
+      <button data-tab="job" aria-pressed="false" data-en="The job" data-ar="الشغل">The job</button>
+    </div>
+
+    <div id="pane-sheet">
+      <p class="hint" data-en="A gsm is grams per square metre, so the weight of one sheet is the sheet area in square metres times the gsm. A4 is 0.21 by 0.297 metres, which is 0.0624 of a square metre, so 80 gsm paper weighs 4.99 grams a sheet. Multiply by the sheets in the ream and you have the ream weight the courier charges you for, and dividing a tonne by the sheet weight says how many sheets you get for it." data-ar="الجرام للمتر المربع معناه جرامات في المتر المربع، فوزن الفرخ هو مساحة الفرخ بالمتر المربع × الجرام. وA4 عرضها 0.21 في 0.297 متر، يعني 0.0624 متر مربع، فورق 80 جرام وزنه 4.99 جرام في الفرخ. واضرب في عدد ورق الرزمة تطلع وزن الرزمة اللي الشحن بيتحاسب عليه، واقسم الطن على وزن الفرخ تعرف الطن بيديك كام فرخ.">A gsm is grams per square metre, so the weight of one sheet is the sheet area in square metres times the gsm. A4 is 0.21 by 0.297 metres, which is 0.0624 of a square metre, so 80 gsm paper weighs 4.99 grams a sheet. Multiply by the sheets in the ream and you have the ream weight the courier charges you for, and dividing a tonne by the sheet weight says how many sheets you get for it.</p>
+      <div class="out" id="out-sheet"></div>
+      <p class="note" id="note-sheet"></p>
+      <div class="tbl-wrap" id="wrap-sheet"></div>
+    </div>
+
+    <div id="pane-price">
+      <p class="hint" data-en="The ream price is the only price the shop quotes, and it hides everything else. Dividing by the sheets gives the price of one sheet, dividing that by the sheet area gives the price of a square metre, which is the only way to compare two paper sizes fairly, and dividing by the ream weight gives the price of a kilogram, which is how paper is traded by the tonne. Two reams of different sizes at the same price are not the same value." data-ar="سعر الرزمة هو السعر الوحيد اللي المحل بيقوله، وهو بيخفي كل حاجة تانية. اقسمه على عدد الورق تطلع فلوس الفرخ، واقسمها على مساحة الفرخ تطلع فلوس المتر المربع، وهي الطريقة الوحيدة تقارن مقاسين بعدل، واقسم على وزن الرزمة تطلع فلوس الكيلو، وهي الطريقة اللي الورق بيتاجر بيها بالطن. ورزمتين بمقاسين مختلفين بنفس السعر مش نفس القيمة.">The ream price is the only price the shop quotes, and it hides everything else. Dividing by the sheets gives the price of one sheet, dividing that by the sheet area gives the price of a square metre, which is the only way to compare two paper sizes fairly, and dividing by the ream weight gives the price of a kilogram, which is how paper is traded by the tonne. Two reams of different sizes at the same price are not the same value.</p>
+      <div class="out" id="out-price"></div>
+      <p class="note" id="note-price"></p>
+      <div class="tbl-wrap" id="wrap-price"></div>
+    </div>
+
+    <div id="pane-job" hidden>
+      <p class="hint" data-en="A page is not a sheet: printed both sides, two pages go on one sheet, so a 32 page booklet is 16 sheets a copy. Multiply by the copies, add the waste the press eats at the start and the end of the run, and you have the sheets to buy. Round up to whole reams, because that is how the paper is sold, then weigh them and price them. The cost a copy barely moves with the run, because paper is a cost per sheet and not a cost per job." data-ar="الصفحة مش فرخ: مطبوعة وش وضهر، صفحتين بيقعدوا على فرخ، فكتالوج 32 صفحة = 16 فرخ في النسخة. اضرب في عدد النسخ، وزود الهدر اللي المطبعة بتاكله في أول الشغل وآخره، يطلع لك الفرخ اللي هتشتريه. وقرّب لرزم كاملة، لأن الورق بيتنشر كده، وبعدين وزنه وسعّره. وفلوس النسخة بتتحرك بالعافية مع حجم الشغل، لأن الورق تكلفة في الفرخ مش تكلفة في الشغل.">A page is not a sheet: printed both sides, two pages go on one sheet, so a 32 page booklet is 16 sheets a copy. Multiply by the copies, add the waste the press eats at the start and the end of the run, and you have the sheets to buy. Round up to whole reams, because that is how the paper is sold, then weigh them and price them. The cost a copy barely moves with the run, because paper is a cost per sheet and not a cost per job.</p>
+      <div class="out" id="out-job"></div>
+      <p class="note" id="note-job"></p>
+      <div class="tbl-wrap" id="wrap-job"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="An A4 sheet is 0.21 by 0.297 metres, which is 0.0624 of a square metre, so 80 gsm paper is 80 × 0.0624 = 4.99 grams a sheet. A ream of 500 is 2.49 kilograms, which is why a box of five reams is 12.5 kilos and why a courier notices it. A tonne of that paper is about 200,400 sheets, which is 400 reams, and that is the number the mill and the importer work in: paper is a commodity sold by weight, and the sheet count follows from the size." data-ar="فرخ A4 عرضه 0.21 في 0.297 متر، يعني 0.0624 متر مربع، فورق 80 جرام = 80 × 0.0624 = 4.99 جرام في الفرخ. والرزمة 500 ورقة = 2.49 كيلو، وعشان كده كرتونة خمس رزم 12.5 كيلو وعشان كده الشحن بيحس بيها. والطن من الورق ده حوالي 200,400 فرخ، يعني 400 رزمة، وده الرقم اللي المصنع والمستورد بيشتغلوا بيه: الورق سلعة بتتباع بالوزن، وعدد الفرخ بيطلع من المقاس.">An A4 sheet is 0.21 by 0.297 metres, which is 0.0624 of a square metre, so 80 gsm paper is 80 × 0.0624 = 4.99 grams a sheet. A ream of 500 is 2.49 kilograms, which is why a box of five reams is 12.5 kilos and why a courier notices it. A tonne of that paper is about 200,400 sheets, which is 400 reams, and that is the number the mill and the importer work in: paper is a commodity sold by weight, and the sheet count follows from the size.</p>
+    <p data-en="The price is where the size hides. At 250 a ream, an A4 sheet is 0.50 and a square metre is 8.02, and a kilogram is 100.21. A ream of a bigger sheet at the same 250 is a different deal entirely: A3 is twice the area, so it is half the sheets for the same money, which is why the shop quotes a ream and not a metre. Compare two papers by the square metre, or by the kilogram if one is a heavier gsm, and the one that looks cheaper on the shelf stops looking cheaper." data-ar="السعر هو اللي المقاس بيختفي فيه. على 250 جنيه الرزمة، فرخ A4 بـ0.50 والمتر المربع بـ8.02، والكيلو بـ100.21. ورزمة مقاس أكبر بنفس الـ250 صفقة تانية خالص: A3 مساحتها الضعف، يعني نص عدد الفرخ بنفس الفلوس، وعشان كده المحل بيقول سعر الرزمة مش سعر المتر. قارن الورق بالمتر المربع، أو بالكيلو لو واحد جرامه أعلى، واللي كان شكله أرخص على الرف يبقى مش أرخص.">The price is where the size hides. At 250 a ream, an A4 sheet is 0.50 and a square metre is 8.02, and a kilogram is 100.21. A ream of a bigger sheet at the same 250 is a different deal entirely: A3 is twice the area, so it is half the sheets for the same money, which is why the shop quotes a ream and not a metre. Compare two papers by the square metre, or by the kilogram if one is a heavier gsm, and the one that looks cheaper on the shelf stops looking cheaper.</p>
+    <p data-en="The run is the same arithmetic backwards. A 32 page booklet is 16 sheets a copy, so 500 copies is 8,000 sheets, and 5 per cent waste makes it 8,400, which is 17 reams because you cannot buy 16.8 of them. That is 41.9 kilograms to move and 4,200 of paper, or 8.40 a copy, and the figure stays at 8.40 whether you print 100 copies or 2,000, because paper has no setup cost. What it leaves out: the plates, the make-ready, the ink, the folding and the binding, which do have a setup cost and are what actually decides a short run; the fact that waste is a percentage of the run and not of the sheets, and a bad run can double it; the grain direction and the caliper, which change how a folded sheet behaves; and the price of the paper itself, which moves and is the input here, not a fact." data-ar="الشغل هو نفس الحساب بالمقلوب. كتالوج 32 صفحة = 16 فرخ في النسخة، فـ500 نسخة = 8,000 فرخ، و5% هدر يبقوا 8,400، يعني 17 رزمة لأنك مش هتشتري 16.8. وده 41.9 كيلو تتحرك و4,200 جنيه ورق، أو 8.40 للنسخة، والرقم يفضل 8.40 سواء طبعت 100 نسخة أو 2,000، لأن الورق مالوش تكلفة تحضير. واللي بتسيبه: الزنكات والتجهيز والحبر والطي والتغليف، ودول ليهم تكلفة تحضير وهما اللي بيحددوا الشغل الصغير فعلاً؛ وإن الهدر نسبة من الشغل مش من الفرخ، والشغل الوحش ممكن يضاعفه؛ واتجاه العرق والتخانة، وبيغيروا سلوك الفرخ المطوي؛ وسعر الورق نفسه، واللي بيتحرك وهو المدخل هنا مش حقيقة ثابتة.">The run is the same arithmetic backwards. A 32 page booklet is 16 sheets a copy, so 500 copies is 8,000 sheets, and 5 per cent waste makes it 8,400, which is 17 reams because you cannot buy 16.8 of them. That is 41.9 kilograms to move and 4,200 of paper, or 8.40 a copy, and the figure stays at 8.40 whether you print 100 copies or 2,000, because paper has no setup cost. What it leaves out: the plates, the make-ready, the ink, the folding and the binding, which do have a setup cost and are what actually decides a short run; the fact that waste is a percentage of the run and not of the sheets, and a bad run can double it; the grain direction and the caliper, which change how a folded sheet behaves; and the price of the paper itself, which moves and is the input here, not a fact.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
