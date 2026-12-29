@@ -116,7 +116,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/duct-air/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/lift-sizing/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/plot-area/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/book-binding/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/book-binding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/book-binding/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/book-binding/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/book-binding/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/book-binding/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/book-binding/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/book-binding/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/book-binding/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/camera-planner/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/carton-loading/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/paper-weight/</loc>
