@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchor rode · how much chain and rope you really need</title>
+<meta name="title-en" data-title-en="Anchor rode · how much chain and rope you really need" data-title-ar="طول المرساة · السلسلة والحبل محتاجين قد إيه">
+<meta name="description" content="Free anchoring calculator: metres of rode for the depth under the bow, the circle the boat swings in, kilos of chain and the cost, and the wind at which the anchor lets go.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/anchor-rode/">
+<meta property="og:title" content="How much rode an anchor really needs">
+<meta property="og:description" content="Rode length, swing circle, kilos of chain, and the wind at which the anchor lets go.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/anchor-rode/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Anchor rode","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Metres of rode for the depth under the bow, the circle the boat swings in, kilos of chain and the cost, and the wind at which the anchor lets go.","url":"https://ehabgmagency-del.github.io/projects/anchor-rode/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much rode do I need in 8 metres of water?","acceptedAnswer":{"@type":"Answer","text":"Eight metres of water plus 1.2 to the bow roller is 9.2 metres of vertical, so at a scope of 5 to 1 you need 46 metres of rode. The anchor then sits 45.07 metres away horizontally, because the reach is the rode squared minus the vertical squared under a root, and the boat swings in a 45 metre circle."}},
+{"@type":"Question","name":"How heavy is 30 metres of anchor chain?","acceptedAnswer":{"@type":"Answer","text":"8 mm chain is about 1.4 kilos a metre, so 30 metres is 42 kilos, and the 16 metres of rope that finish a 46 metre rode add 2.24 kilos, for 44.2 kilos hanging off the bow. At 180 a metre for chain and 60 for rope the rode costs 6,360."}},
+{"@type":"Question","name":"What wind will a 10 kg anchor hold?","acceptedAnswer":{"@type":"Answer","text":"A 10 kg anchor at 10 times its weight holds about 100 kgf. A hull with 8 square metres above the water pulls 63.5 kgf in 20 knots of wind, so the margin is 58 per cent and the anchor lets go at about 25 knots, because wind load goes with the square of the speed."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How much rode an anchor really needs" data-ar="المرساة محتاجة طول قد إيه فعلاً">How much rode an anchor really needs</h1>
+  <p class="sub" data-en="An anchor is chosen by weight and then trusted to a length of chain and rope, and that length is the part that decides whether it holds. This turns the depth under the bow into metres of rode and the circle the boat can swing in, turns the rode into kilos of chain and the money it costs, and then puts the wind on the hull against what the anchor actually holds." data-ar="المرساة بتختار بالوزن وبعدها بتتسلم لطول سلسلة وحبل، والطول ده هو اللي بيحدد إذا كانت هتمسك ولا لأ. والحساب ده بيحول العمق اللي تحت المقدمة لأمتار طول ودايرة المركب بتلف فيها، وبيحول الطول لكيلو سلسلة وتكلفته، وبعدين بيحط هوا على جسم المركب مقابل اللي المرساة بتمسكه فعلاً.">An anchor is chosen by weight and then trusted to a length of chain and rope, and that length is the part that decides whether it holds. This turns the depth under the bow into metres of rode and the circle the boat can swing in, turns the rode into kilos of chain and the money it costs, and then puts the wind on the hull against what the anchor actually holds.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="depth" data-en="Depth of water (m)" data-ar="عمق المية (م)">Depth of water (m)</label><input type="number" id="depth" value="8" min="0.5" max="60" step="0.5"></div>
+      <div class="field"><label for="roller" data-en="Bow roller height (m)" data-ar="ارتفاع بكرة المقدمة (م)">Bow roller height (m)</label><input type="number" id="roller" value="1.2" min="0" max="5" step="0.1"></div>
+      <div class="field"><label for="scope" data-en="Scope (rode to vertical)" data-ar="النسبة (الطول للرأسي)">Scope (rode to vertical)</label><input type="number" id="scope" value="5" min="1.5" max="12" step="0.5"></div>
+      <div class="field"><label for="chainlen" data-en="Chain length (m)" data-ar="طول السلسلة (م)">Chain length (m)</label><input type="number" id="chainlen" value="30" min="0" max="200" step="1"></div>
+      <div class="field"><label for="chainkg" data-en="Chain weight (kg a metre)" data-ar="وزن السلسلة (كجم/متر)">Chain weight (kg a metre)</label><input type="number" id="chainkg" value="1.4" min="0.2" max="20" step="0.1"></div>
+      <div class="field"><label for="ropekg" data-en="Rope weight (kg a metre)" data-ar="وزن الحبل (كجم/متر)">Rope weight (kg a metre)</label><input type="number" id="ropekg" value="0.14" min="0.02" max="3" step="0.02"></div>
+      <div class="field"><label for="chainprice" data-en="Chain price (EGP a metre)" data-ar="سعر السلسلة (جنيه/متر)">Chain price (EGP a metre)</label><input type="number" id="chainprice" value="180" min="5" max="5000" step="10"></div>
+      <div class="field"><label for="ropeprice" data-en="Rope price (EGP a metre)" data-ar="سعر الحبل (جنيه/متر)">Rope price (EGP a metre)</label><input type="number" id="ropeprice" value="60" min="5" max="3000" step="10"></div>
+      <div class="field"><label for="anchor" data-en="Anchor weight (kg)" data-ar="وزن المرساة (كجم)">Anchor weight (kg)</label><input type="number" id="anchor" value="10" min="1" max="120" step="1"></div>
+      <div class="field"><label for="ratio" data-en="Holding ratio (× its weight)" data-ar="نسبة المسك (× وزنها)">Holding ratio (× its weight)</label><input type="number" id="ratio" value="10" min="2" max="30" step="1"></div>
+      <div class="field"><label for="wind" data-en="Wind (knots)" data-ar="الهوا (عقدة)">Wind (knots)</label><input type="number" id="wind" value="20" min="2" max="90" step="1"></div>
+      <div class="field"><label for="area" data-en="Hull above water (m²)" data-ar="جسم المركب فوق المية (م²)">Hull above water (m²)</label><input type="number" id="area" value="8" min="1" max="60" step="0.5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="scope" aria-pressed="true" data-en="The scope" data-ar="الطول">The scope</button>
+      <button data-tab="weight" aria-pressed="false" data-en="The weight" data-ar="الوزن">The weight</button>
+      <button data-tab="hold" aria-pressed="false" data-en="The anchor" data-ar="المرساة">The anchor</button>
+    </div>
+
+    <div id="pane-scope">
+      <p class="hint" data-en="Scope is rope out divided by the vertical from the bow roller to the seabed, so the depth that matters is the water plus the height of the bow, not the number on the chart. A long scope puts the pull on the anchor close to horizontal, which is the direction it is built to hold in; a short one lifts it out. The reach is a triangle, so most of a long rode goes sideways, which is why the swing circle is nearly as big as the rode." data-ar="النسبة هي الطول الخارج مقسوم على الرأسي من بكرة المقدمة لقاع البحر، فالعمق اللي يهم هو المية زائد ارتفاع المقدمة، مش الرقم اللي على الخريطة. والطول الكبير بيخلي الشد على المرساة قريب من الأفقي، وده الاتجاه اللي معمولة تمسك فيه؛ والقصير بيقلعها. والمدى مثلث، فمعظم الطول الكبير بيروح على الجنب، وعشان كده دايرة الدوران قريبة من الطول.">Scope is rope out divided by the vertical from the bow roller to the seabed, so the depth that matters is the water plus the height of the bow, not the number on the chart. A long scope puts the pull on the anchor close to horizontal, which is the direction it is built to hold in; a short one lifts it out. The reach is a triangle, so most of a long rode goes sideways, which is why the swing circle is nearly as big as the rode.</p>
+      <div class="out" id="out-scope"></div>
+      <p class="note" id="note-scope"></p>
+      <div class="tbl-wrap" id="wrap-scope"></div>
+    </div>
+
+    <div id="pane-weight" hidden>
+      <p class="hint" data-en="The chain is the half of the rode that does the work, because its weight lies on the seabed and keeps the pull on the anchor horizontal. It is also the half that costs, and the half that sits on the bow as kilos. Every metre of chain replaces a metre of rope, so the choice is a trade between price, weight and how the boat floats and trims, not a price list." data-ar="السلسلة هي نص الطول اللي بيعمل الشغل، لأن وزنها بيرقد على القاع وبيخلي الشد على المرساة أفقي. وهي كمان النص اللي بيكلف، والنص اللي بيقعد على المقدمة ككيلوات. وكل متر سلسلة بياخد مكان متر حبل، فالاختيار مقايضة بين السعر والوزن وطريقة طفو المركب واتزانها، مش قائمة أسعار.">The chain is the half of the rode that does the work, because its weight lies on the seabed and keeps the pull on the anchor horizontal. It is also the half that costs, and the half that sits on the bow as kilos. Every metre of chain replaces a metre of rope, so the choice is a trade between price, weight and how the boat floats and trims, not a price list.</p>
+      <div class="out" id="out-weight"></div>
+      <p class="note" id="note-weight"></p>
+      <div class="tbl-wrap" id="wrap-weight"></div>
+    </div>
+
+    <div id="pane-hold" hidden>
+      <p class="hint" data-en="Wind load goes with the square of the speed, so twice the wind is four times the pull, and it acts on the area of the boat above the water. Holding is the anchor's weight times a ratio that belongs to the anchor type and the seabed. The comparison of the two is the only honest answer to whether the anchor will hold, and it is an order of magnitude, not a certificate." data-ar="حمل الهوا بيمشي مع مربع السرعة، فضعف الهوا أربع أضعاف الشد، وبيأثر على مساحة المركب اللي فوق المية. والمسك هو وزن المرساة × نسبة بتاعة نوع المرساة والقاع. ومقارنة الاتنين هي الإجابة الأمينة الوحيدة على سؤال هتمسك ولا لأ، وهي تقدير مش شهادة.">Wind load goes with the square of the speed, so twice the wind is four times the pull, and it acts on the area of the boat above the water. Holding is the anchor's weight times a ratio that belongs to the anchor type and the seabed. The comparison of the two is the only honest answer to whether the anchor will hold, and it is an order of magnitude, not a certificate.</p>
+      <div class="out" id="out-hold"></div>
+      <p class="note" id="note-hold"></p>
+      <div class="tbl-wrap" id="wrap-hold"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Eight metres of water plus 1.2 to the roller is 9.2 metres of vertical, and at a scope of 5 that is 46 metres of rode. The reach is the rode squared minus the vertical squared under a root, which is 45.07, so the anchor lies 45 metres away and the boat swings in a 45 metre circle. That circle, not the depth, is what decides whether there is room in an anchorage, and it is why a boat on a long scope needs a different spot from the one next to it." data-ar="تمانية متر مية زائد 1.2 للبكرة يبقوا 9.2 متر رأسي، وعلى نسبة 5 يبقوا 46 متر طول. والمدى هو الطول تربيع ناقص الرأسي تربيع تحت الجذر، واللي يساوي 45.07، فالمرساة على 45 متر والمركب بتلف في دايرة 45 متر. والدايرة دي، مش العمق، هي اللي بتحدد إذا كان فيه مكان في المرسى، وعشان كده مركب بطول كبير محتاج مكان مختلف عن اللي جنبه.">Eight metres of water plus 1.2 to the roller is 9.2 metres of vertical, and at a scope of 5 that is 46 metres of rode. The reach is the rode squared minus the vertical squared under a root, which is 45.07, so the anchor lies 45 metres away and the boat swings in a 45 metre circle. That circle, not the depth, is what decides whether there is room in an anchorage, and it is why a boat on a long scope needs a different spot from the one next to it.</p>
+    <p data-en="Thirty metres of chain at 1.4 kilos a metre is 42 kilos, and the 16 metres of rope that finish the rode add 2.24, so 44.2 kilos hangs off the bow and the rode costs 6,360 at 180 a metre for chain and 60 for rope. The chain is 85 per cent of that bill and all of the working weight, which is why the usual upgrade is chain, and why the boat notices it in the bow." data-ar="تلاتين متر سلسلة على 1.4 كيلو في المتر يبقوا 42 كيلو، والـ16 متر حبل اللي بيكملوا الطول بيضيفوا 2.24، يعني 44.2 كيلو معلقين على المقدمة والطول بيكلف 6,360 على 180 المتر سلسلة و60 حبل. والسلسلة 85% من الفاتورة دي وكل الوزن الشغال، وعشان كده الترقية المعتادة بتكون سلسلة، وعشان كده المركب بتحس بيها في المقدمة.">Thirty metres of chain at 1.4 kilos a metre is 42 kilos, and the 16 metres of rope that finish the rode add 2.24, so 44.2 kilos hangs off the bow and the rode costs 6,360 at 180 a metre for chain and 60 for rope. The chain is 85 per cent of that bill and all of the working weight, which is why the usual upgrade is chain, and why the boat notices it in the bow.</p>
+    <p data-en="Twenty knots is 10.29 metres a second, and half the air density times a drag coefficient of 1.2 times 8 square metres times that speed squared is 622 newtons, or 63.5 kilos of force. A 10 kg anchor at 10 times its weight holds 100, so the margin is 58 per cent and it lets go at about 25 knots. What the arithmetic leaves out: the seabed, which decides the ratio far more than the anchor does, since sand and mud hold and weed and rock do not; the snubbing, because a rope rode stretches and a chain does not, so the shock load on all-chain is higher than the steady wind; the tide and the swinging, which change the direction of pull and can break an anchor out sideways; the other boats, which set the room you actually have; and the condition of the gear, because a seized shackle or a chafed rope fails long before any of these numbers do." data-ar="عشرين عقدة يعني 10.29 متر في الثانية، ونص كثافة الهوا × معامل مقاومة 1.2 × 8 متر مربع × السرعة تربيع = 622 نيوتن، أو 63.5 كيلو قوة. ومرساة 10 كجم على 10 أضعاف وزنها بتمسك 100، فالهامش 58% وبتسيب على حوالي 25 عقدة. واللي الحساب سايبه: القاع، وهو اللي بيحدد النسبة أكتر بكتير من المرساة، لأن الرملة والطين بيمسكوا والشعب والصخر لأ؛ والصدمة، لأن الحبل بيتمدد والسلسلة لأ، فحمل الصدمة على سلسلة بس أعلى من الهوا الثابت؛ والمد والجزر والدوران، وبيغيروا اتجاه الشد وممكن يقلعوا المرساة من الجنب؛ والمراكب التانية، وهي اللي بتحدد المكان اللي عندك فعلاً؛ وحالة العدة، لأن شاكلة ملحمة أو حبل متأكل بيقطعوا قبل أي رقم من دول بكتير.">Twenty knots is 10.29 metres a second, and half the air density times a drag coefficient of 1.2 times 8 square metres times that speed squared is 622 newtons, or 63.5 kilos of force. A 10 kg anchor at 10 times its weight holds 100, so the margin is 58 per cent and it lets go at about 25 knots. What the arithmetic leaves out: the seabed, which decides the ratio far more than the anchor does, since sand and mud hold and weed and rock do not; the snubbing, because a rope rode stretches and a chain does not, so the shock load on all-chain is higher than the steady wind; the tide and the swinging, which change the direction of pull and can break an anchor out sideways; the other boats, which set the room you actually have; and the condition of the gear, because a seized shackle or a chafed rope fails long before any of these numbers do.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
