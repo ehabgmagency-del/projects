@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلاط الأرضية · كام كرتونة، والقص هيقع إزاي، والترويب</title>
+<meta name="title-en" data-title-en="Floor tiles · how many boxes, how the cuts fall, and the grout" data-title-ar="بلاط الأرضية · كام كرتونة، والقص هيقع إزاي، والترويب">
+<meta name="description" content="حاسبة البلاط: عدد البلاط والكراتين والمتر المربع، والهدر والقواطع والترويب.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/tile-calculator/ar/">
+<meta property="og:title" content="بلاط الأرضية · كام كرتونة، والقص هيقع إزاي، والترويب">
+<meta property="og:description" content="حاسبة البلاط: عدد البلاط والكراتين والمتر المربع، والهدر والقواطع والترويب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/tile-calculator/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Floor tiles","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The tiles and boxes a room needs with waste, how the rows and cut strips fall, and the grout and adhesive for the floor.","url":"https://ehabgmagency-del.github.io/projects/tile-calculator/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many tiles do I need for a 20 square metre room?","acceptedAnswer":{"@type":"Answer","text":"With ten percent waste that is 22 square metres, and 60 by 60 tiles cover 0.36 of a square metre each, so 62 tiles. In boxes of four that is sixteen boxes, and the last box is the one that saves you a second trip."}},
+{"@type":"Question","name":"Where should the cut tiles go?","acceptedAnswer":{"@type":"Answer","text":"Split the leftover between both sides instead of leaving it all at one wall. A five metre room on 60 cm tiles gives eight whole tiles and a 20 cm strip, and shifting the layout by half a tile turns that into two 10 cm strips, which looks deliberate instead of like a mistake."}},
+{"@type":"Question","name":"How much grout does a floor need?","acceptedAnswer":{"@type":"Answer","text":"The grout fills the joints, so the smaller the tile and the wider the joint the more it takes. On 60 by 60 tiles with a 2 mm joint and an 8 mm depth a square metre takes about 85 grams, so a 23 square metre floor needs a 5 kilogram bag with room to spare."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/tile-calculator/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/tile-calculator/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/tile-calculator/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many boxes of tile, where the cuts fall, and what the floor eats underneath" data-ar="كام كرتونة بلاط، والقص هيقع فين، والأرضية بتاكل إيه تحتها">كام كرتونة بلاط، والقص هيقع فين، والأرضية بتاكل إيه تحتها</h1>
+  <p class="sub" data-en="A tiled floor is bought in boxes, cut in rows, and glued with things nobody counts until the shop asks. Three numbers settle it: the area with its waste, the way the tile divides the room, and the joints the grout has to fill." data-ar="أرضية البلاط بتتشتري بكراتين، وبتتقص صفوف، وبتتلزق بحاجات محدش بيحسبها غير لما المحل يسأل. تلات أرقام بيحسموها: المساحة مع الهالك، والطريقة اللي البلاطة بتقسم بيها الأوضة، والفوجات اللي الترويب بيملاها.">أرضية البلاط بتتشتري بكراتين، وبتتقص صفوف، وبتتلزق بحاجات محدش بيحسبها غير لما المحل يسأل. تلات أرقام بيحسموها: المساحة مع الهالك، والطريقة اللي البلاطة بتقسم بيها الأوضة، والفوجات اللي الترويب بيملاها.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="len" data-en="Room length (m)" data-ar="طول الأوضة (م)">طول الأوضة (م)</label><input type="number" id="len" value="5" min="1" max="30" step="0.1"></div>
+      <div class="field"><label for="wid" data-en="Room width (m)" data-ar="عرض الأوضة (م)">عرض الأوضة (م)</label><input type="number" id="wid" value="4" min="1" max="30" step="0.1"></div>
+      <div class="field"><label for="tile" data-en="Tile size (cm)" data-ar="مقاس البلاطة (سم)">مقاس البلاطة (سم)</label><input type="number" id="tile" value="60" min="10" max="150" step="5"></div>
+      <div class="field"><label for="waste" data-en="Waste (%)" data-ar="الهالك (%)">الهالك (%)</label><input type="number" id="waste" value="10" min="0" max="40" step="1"></div>
+      <div class="field"><label for="price" data-en="Price a square metre" data-ar="سعر المتر المربع">سعر المتر المربع</label><input type="number" id="price" value="350" min="20" max="5000" step="10"></div>
+      <div class="field"><label for="joint" data-en="Joint width (mm)" data-ar="عرض الفوجة (مم)">عرض الفوجة (مم)</label><input type="number" id="joint" value="2" min="0.5" max="15" step="0.5"></div>
+      <div class="field"><label for="depth" data-en="Joint depth (mm)" data-ar="عمق الفوجة (مم)">عمق الفوجة (مم)</label><input type="number" id="depth" value="8" min="2" max="30" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="boxes" aria-pressed="true" data-en="Boxes" data-ar="الكراتين">الكراتين</button>
+      <button data-tab="cuts" aria-pressed="false" data-en="Rows and cuts" data-ar="الصفوف والقص">الصفوف والقص</button>
+      <button data-tab="grout" aria-pressed="false" data-en="Grout and glue" data-ar="الترويب واللزق">الترويب واللزق</button>
+    </div>
+
+    <div id="pane-boxes">
+      <p class="hint" data-en="The area plus the waste is what you have to cover, and a box covers a fixed number of square metres, so the boxes are that area rounded up. Waste is not padding: it is the cuts at the walls, the tile that breaks on the way up the stairs, and the one you will need in two years when the shop has stopped stocking it." data-ar="المساحة زائد الهالك هي اللي لازم تتغطى، والكرتونة بتغطي عدد ثابت من الأمتار، فالكراتين هي المساحة دي مقرّبة لفوق. الهالك مش زيادة في الفاضي: هو القص عند الحيطة، والبلاطة اللي بتتكسر في السلم، واللي هتحتاجها بعد سنتين والمحل يكون بطّل بيجيبه.">المساحة زائد الهالك هي اللي لازم تتغطى، والكرتونة بتغطي عدد ثابت من الأمتار، فالكراتين هي المساحة دي مقرّبة لفوق. الهالك مش زيادة في الفاضي: هو القص عند الحيطة، والبلاطة اللي بتتكسر في السلم، واللي هتحتاجها بعد سنتين والمحل يكون بطّل بيجيبه.</p>
+      <div class="out" id="out-boxes"></div>
+      <p class="note" id="note-boxes"></p>
+      <div class="tbl-wrap" id="wrap-boxes"></div>
+    </div>
+
+    <div id="pane-cuts" hidden>
+      <p class="hint" data-en="Divide the room by the tile and you get whole tiles plus a strip left at the wall. The strip is what a tiler looks at first: a sliver of five centimetres looks like a mistake, so the layout is shifted to split the leftover between two walls instead of leaving it all on one." data-ar="اقسم الأوضة على البلاطة تطلع بلاطات كاملة وشريط فاضل عند الحيطة. الشريط ده هو أول حاجة السباك بيبص عليها: شريحة خمسة سنتي بتبان غلطة، فالتقسيمة بتتزحزح عشان الفاضل يتقسم على حيطتين بدل ما يقع كله على واحدة.">اقسم الأوضة على البلاطة تطلع بلاطات كاملة وشريط فاضل عند الحيطة. الشريط ده هو أول حاجة السباك بيبص عليها: شريحة خمسة سنتي بتبان غلطة، فالتقسيمة بتتزحزح عشان الفاضل يتقسم على حيطتين بدل ما يقع كله على واحدة.</p>
+      <div class="out" id="out-cuts"></div>
+      <p class="note" id="note-cuts"></p>
+      <div class="tbl-wrap" id="wrap-cuts"></div>
+    </div>
+
+    <div id="pane-grout" hidden>
+      <p class="hint" data-en="Grout fills the joints, so it follows the length of joint a square metre contains: small tiles mean many joints and a lot of grout, big tiles mean few. The glue underneath is the bigger number and the one people forget, because it is sold by the sack and a floor takes sacks." data-ar="الترويب بيملا الفوجات، فبيتبع طول الفوجة اللي في المتر المربع: بلاط صغير يعني فوجات كتير وترويب كتير، وبلاط كبير يعني فوجات قليلة. اللزق اللي تحت هو الرقم الأكبر واللي الناس بتنساه، لأنه بيتشترى بالشكارة والأرضية بتاخد شكاير.">الترويب بيملا الفوجات، فبيتبع طول الفوجة اللي في المتر المربع: بلاط صغير يعني فوجات كتير وترويب كتير، وبلاط كبير يعني فوجات قليلة. اللزق اللي تحت هو الرقم الأكبر واللي الناس بتنساه، لأنه بيتشترى بالشكارة والأرضية بتاخد شكاير.</p>
+      <div class="out" id="out-grout"></div>
+      <p class="note" id="note-grout"></p>
+      <div class="tbl-wrap" id="wrap-grout"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="Ten percent waste is the usual allowance for a straight lay, and fifteen to twenty for a diagonal one, because a diagonal cut wastes a triangle of every tile it touches. A room with many corners, a door threshold and a pipe behind the toilet eats more than a plain rectangle, so the allowance follows the shape and not only the size. Keeping one spare box is not waste either: it is the only way to replace a cracked tile with the same shade two years later, since tiles are fired in batches and the next batch is a different colour." data-ar="الهالك 10% هو المسموح المعتاد للتركيب المستقيم، و15 لـ20 للتركيب على الميل، لأن القص الميل بيرمي مثلث من كل بلاطة يلمسها. أوضة فيها كواعات كتير ومدخل باب وماسورة ورا الحمام بتاكل أكتر من مستطيل فاضي، فالنسبة بتتبع الشكل مش المقاس بس. وسيب كرتونة احتياطي مش هالك برضه: ده الطريقة الوحيدة إنك تغيّر بلاطة متكسرة بنفس اللون بعد سنتين، لأن البلاط بيتحرق في دفعات والدفعة الجديدة لون تاني.">الهالك 10% هو المسموح المعتاد للتركيب المستقيم، و15 لـ20 للتركيب على الميل، لأن القص الميل بيرمي مثلث من كل بلاطة يلمسها. أوضة فيها كواعات كتير ومدخل باب وماسورة ورا الحمام بتاكل أكتر من مستطيل فاضي، فالنسبة بتتبع الشكل مش المقاس بس. وسيب كرتونة احتياطي مش هالك برضه: ده الطريقة الوحيدة إنك تغيّر بلاطة متكسرة بنفس اللون بعد سنتين، لأن البلاط بيتحرق في دفعات والدفعة الجديدة لون تاني.</p>
+    <p data-en="Grout is a volume, not a guess: the joint length in a square metre is two divided by the tile side, so 60 cm tiles give 3.3 metres of joint per square metre and 30 cm tiles give 6.7. Multiply by the width and depth of the joint and by the density of the grout, about 1.6 kilograms a litre, and you have the kilos. That is why the same floor takes twice the grout on a tile half the size, and twenty times on a three centimetre mosaic." data-ar="الترويب حجم مش تخمين: طول الفوجة في المتر المربع = 2 ÷ ضلع البلاطة، فبلاطة 60 سم بتدي 3.3 متر فوجة في المتر، وبلاطة 30 سم بتدي 6.7. اضرب في عرض وعمق الفوجة وفي كثافة الترويب، حوالي 1.6 كيلو للتر، يطلع لك الكيلو. وعشان كده نفس الأرضية بتاخد ضعف الترويب على بلاطة نص المقاس، وعشرين ضعف على موزاييك تلاتة سنتي.">الترويب حجم مش تخمين: طول الفوجة في المتر المربع = 2 ÷ ضلع البلاطة، فبلاطة 60 سم بتدي 3.3 متر فوجة في المتر، وبلاطة 30 سم بتدي 6.7. اضرب في عرض وعمق الفوجة وفي كثافة الترويب، حوالي 1.6 كيلو للتر، يطلع لك الكيلو. وعشان كده نفس الأرضية بتاخد ضعف الترويب على بلاطة نص المقاس، وعشرين ضعف على موزاييك تلاتة سنتي.</p>
+    <p data-en="The adhesive under a floor tile is a bed of about five kilos a square metre for a normal notch trowel, more if the floor is not flat, because the trowel has to fill the hollows before it holds the tile. A sack covers five square metres on paper and four in a room that was levelled by eye, which is why the tiler asks for one more sack than the arithmetic says." data-ar="اللزق تحت بلاطة الأرضية فرشة حوالي 5 كيلو في المتر المربع لمالج عادي، وأكتر لو الأرضية مش مستوية، لأن المالج لازم يملا الواطي قبل ما يمسك البلاطة. الشكارة بتغطي 5 متر مربع على الورق و4 في أوضة اتظبطت بالعين، وعشان كده السباك بيطلب شكارة زيادة عن الحساب.">اللزق تحت بلاطة الأرضية فرشة حوالي 5 كيلو في المتر المربع لمالج عادي، وأكتر لو الأرضية مش مستوية، لأن المالج لازم يملا الواطي قبل ما يمسك البلاطة. الشكارة بتغطي 5 متر مربع على الورق و4 في أوضة اتظبطت بالعين، وعشان كده السباك بيطلب شكارة زيادة عن الحساب.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
