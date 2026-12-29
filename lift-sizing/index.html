@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift sizing · how many lifts a building needs</title>
+<meta name="title-en" data-title-en="Lift sizing · how many lifts a building needs" data-ar="حجم المصعد · المبنى محتاج كام مصعد">
+<meta name="description" content="Free lift sizing calculator: the population of a building, the peak five minutes, the stops and round trip of a car, the handling capacity, the interval and how many lifts it takes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/lift-sizing/">
+<meta property="og:title" content="How many lifts a building needs">
+<meta property="og:description" content="Population, peak, round trip, handling capacity, interval and cars.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/lift-sizing/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lift sizing","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The population and peak of a building, the stops and round trip time of a lift, its handling capacity, the interval and the number of cars it takes.","url":"https://ehabgmagency-del.github.io/projects/lift-sizing/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many lifts does a 10 floor building with 4 flats a floor need?","acceptedAnswer":{"@type":"Answer","text":"Two, on the interval. One car of 8 covers the peak on capacity: 160 people at a 12 per cent peak is 19.2 people in five minutes and one car carries 20.5. But a round trip is 117 seconds, so one car leaves someone waiting almost two minutes, and two cars bring that to 58 seconds."}},
+{"@type":"Question","name":"What is the round trip time of a lift?","acceptedAnswer":{"@type":"Answer","text":"The travel up and down plus the time at every stop. A car going up 30 metres at 1 m/s spends 60 seconds travelling, stops at 5.7 of the 10 floors with 8 people in it, and at 10 seconds a stop that is another 57 seconds, so 117 seconds."}},
+{"@type":"Question","name":"What is the interval in lift design?","acceptedAnswer":{"@type":"Answer","text":"The round trip divided by the number of cars, and it is the average wait before a car arrives. Residential buildings usually aim for 60 to 90 seconds, offices for 30."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many lifts, and how long someone waits" data-ar="كام مصعد، والواحد بيستنى قد إيه">How many lifts, and how long someone waits</h1>
+  <p class="sub" data-en="Lift sizing is two questions that give different answers. How many people arrive in the worst five minutes, and can the cars carry them? And how long does the average person stand waiting at the landing? Put in your building, your car and your stop time, and you get the population, the peak, the stops a car makes, the round trip, the interval and the cars it takes. The formula is the classic round-trip method: arithmetic on your numbers, not a substitute for a lift engineer." data-ar="تصميم المصعد سؤالين إجابتهم مش واحدة. كام واحد بيوصل في أسوأ خمس دقايق، والكبائن تقدر تشيلهم؟ وكام الواحد بيقف مستني على البسطة في المتوسط؟ دخّل مبناك وكبينتك ووقت الوقفة، وتطلعلك السكان والذروة والوقفات اللي الكابينة بتعملها والرحلة الكاملة والفاصل الزمني وعدد الكبائن. والمعادلة هي طريقة الرحلة الكاملة المعروفة: حساب على أرقامك، ومش بديل عن مهندس مصاعد.">Lift sizing is two questions that give different answers. How many people arrive in the worst five minutes, and can the cars carry them? And how long does the average person stand waiting at the landing? Put in your building, your car and your stop time, and you get the population, the peak, the stops a car makes, the round trip, the interval and the cars it takes. The formula is the classic round-trip method: arithmetic on your numbers, not a substitute for a lift engineer.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="floors" data-en="Floors above ground" data-ar="أدوار فوق الأرض">Floors above ground</label><input type="number" id="floors" value="10" min="1" max="80" step="1"></div>
+      <div class="field"><label for="flats" data-en="Flats a floor" data-ar="شقق في الدور">Flats a floor</label><input type="number" id="flats" value="4" min="1" max="40" step="1"></div>
+      <div class="field"><label for="people" data-en="People a flat" data-ar="أفراد في الشقة">People a flat</label><input type="number" id="people" value="4" min="1" max="20" step="1"></div>
+      <div class="field"><label for="fh" data-en="Floor height (m)" data-ar="ارتفاع الدور (م)">Floor height (m)</label><input type="number" id="fh" value="3" min="2" max="8" step="0.1"></div>
+      <div class="field"><label for="cap" data-en="Car (persons)" data-ar="الكابينة (أفراد)">Car (persons)</label><input type="number" id="cap" value="8" min="2" max="40" step="1"></div>
+      <div class="field"><label for="speed" data-en="Speed (m/s)" data-ar="السرعة (م/ث)">Speed (m/s)</label><input type="number" id="speed" value="1" min="0.3" max="6" step="0.1"></div>
+      <div class="field"><label for="stop" data-en="A stop (s)" data-ar="الوقفة (ث)">A stop (s)</label><input type="number" id="stop" value="10" min="2" max="60" step="1"></div>
+      <div class="field"><label for="peak" data-en="Peak (% in 5 min)" data-ar="الذروة (% في 5 دقايق)">Peak (% in 5 min)</label><input type="number" id="peak" value="12" min="1" max="40" step="1"></div>
+      <div class="field"><label for="target" data-en="Target interval (s)" data-ar="الفاصل المستهدف (ث)">Target interval (s)</label><input type="number" id="target" value="60" min="15" max="180" step="5"></div>
+      <div class="field"><label for="cars" data-en="Cars you have" data-ar="الكبائن اللي عندك">Cars you have</label><input type="number" id="cars" value="2" min="1" max="12" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="peak" aria-pressed="true" data-en="The peak" data-ar="الذروة">The peak</button>
+      <button data-tab="trip" aria-pressed="false" data-en="The round trip" data-ar="الرحلة الكاملة">The round trip</button>
+      <button data-tab="cars" aria-pressed="false" data-en="The cars" data-ar="الكبائن">The cars</button>
+    </div>
+
+    <div id="pane-peak">
+      <p class="hint" data-en="The population is the flats times the people in them, over the floors the lift serves. The peak is the share of them who want the lift in the worst five minutes of the day, which for flats is usually put at 10 to 15 per cent: that is the school run, not the average morning. Handling capacity is what one car can carry in those five minutes, and it is the number that has to beat the peak." data-ar="السكان هم الشقق × الأفراد اللي فيها، على الأدوار اللي المصعد بيخدمها. والذروة هي نسبة منهم عايزين المصعد في أسوأ خمس دقايق في اليوم، وبتتحط للشقق عادةً 10 لـ15%: دي ساعة المدرسة مش الصبح العادي. وسعة الاستيعاب هي اللي كابينة واحدة تقدر تشيله في الخمس دقايق دول، وهي الرقم اللي لازم يغلب الذروة.">The population is the flats times the people in them, over the floors the lift serves. The peak is the share of them who want the lift in the worst five minutes of the day, which for flats is usually put at 10 to 15 per cent: that is the school run, not the average morning. Handling capacity is what one car can carry in those five minutes, and it is the number that has to beat the peak.</p>
+      <div class="out" id="out-peak"></div>
+      <p class="note" id="note-peak"></p>
+      <div class="tbl-wrap" id="wrap-peak"></div>
+    </div>
+
+    <div id="pane-trip">
+      <p class="hint" data-en="A round trip is the car going up, stopping, filling and coming back down empty. The travel is twice the height at your speed. The stops are not every floor: with 8 people spread over 10 floors a car stops at about 5.7 of them, because the more people in the car the likelier each floor is served. The stop time is the doors, the loading and the unloading at each one." data-ar="الرحلة الكاملة هي الكابينة طالعة وبتقف وبتتحمل وترجع تنزل فاضية. والحركة هي ضعف الارتفاع على سرعتك. والوقفات مش كل دور: 8 أفراد على 10 أدوار الكابينة بتقف عند 5.7 منهم تقريباً، لأن كل ما الناس في الكابينة أكتر كل ما كل دور بيبقى أرجح إنه يتخدم. ووقت الوقفة هو الأبواب والتحميل والتنزيل في كل وقفة.">A round trip is the car going up, stopping, filling and coming back down empty. The travel is twice the height at your speed. The stops are not every floor: with 8 people spread over 10 floors a car stops at about 5.7 of them, because the more people in the car the likelier each floor is served. The stop time is the doors, the loading and the unloading at each one.</p>
+      <div class="out" id="out-trip"></div>
+      <p class="note" id="note-trip"></p>
+      <div class="tbl-wrap" id="wrap-trip"></div>
+    </div>
+
+    <div id="pane-cars" hidden>
+      <p class="hint" data-en="Capacity and waiting give two different car counts, and the answer is the larger of them: a building that can carry everyone but makes them wait two minutes is a building with a lift problem. The interval is the round trip divided by the cars, which is the average wait before a car arrives. Homes usually accept 60 to 90 seconds, offices want 30 or less." data-ar="السعة والانتظار بيدّوكا عددين مختلفين، والإجابة هي الأكبر فيهم: مبنى بيشيل الكل بس بيخليهم يستنوا دقيقتين هو مبنى عنده مشكلة مصعد. والفاصل الزمني هو الرحلة الكاملة ÷ عدد الكبائن، وهو متوسط الانتظار قبل ما كابينة توصل. البيوت بتقبل 60 لـ90 ثانية، والمكاتب عايزة 30 أو أقل.">Capacity and waiting give two different car counts, and the answer is the larger of them: a building that can carry everyone but makes them wait two minutes is a building with a lift problem. The interval is the round trip divided by the cars, which is the average wait before a car arrives. Homes usually accept 60 to 90 seconds, offices want 30 or less.</p>
+      <div class="out" id="out-cars"></div>
+      <p class="note" id="note-cars"></p>
+      <div class="tbl-wrap" id="wrap-cars"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Ten floors of four flats of four people is 160 people, and at a 12 per cent peak that is 19.2 of them wanting the lift in the worst five minutes. One car of 8 going up 30 metres at 1 m/s spends 60 seconds travelling, stops at 5.7 of the 10 floors because each of the 8 has a 1 in 10 chance of wanting any given floor, and at 10 seconds a stop that is 57 seconds of standing still, so the round trip is 117 seconds." data-ar="عشرة أدوار في أربع شقق في أربعة أفراد يعني 160 واحد، وعلى ذروة 12% ده 19.2 منهم عايزين المصعد في أسوأ خمس دقايق. وكابينة 8 طالعة 30 متر على 1 م/ث بتقضي 60 ثانية حركة، وبتقف عند 5.7 من 10 أدوار لأن كل واحد من الـ8 فرصته 1 من 10 إنه عايز أي دور، وعلى 10 ثواني للوقفة دي 57 ثانية واقفة، فالرحلة الكاملة 117 ثانية.">Ten floors of four flats of four people is 160 people, and at a 12 per cent peak that is 19.2 of them wanting the lift in the worst five minutes. One car of 8 going up 30 metres at 1 m/s spends 60 seconds travelling, stops at 5.7 of the 10 floors because each of the 8 has a 1 in 10 chance of wanting any given floor, and at 10 seconds a stop that is 57 seconds of standing still, so the round trip is 117 seconds.</p>
+    <p data-en="One car carries 300 times 8 divided by 117, which is 20.5 people in five minutes: that covers the 19.2, so capacity says one car is enough. The interval says otherwise: 117 seconds divided by one car is 117 seconds of average wait, and two cars bring it to 58.5 with 41 people in five minutes, so the building needs two. Notice that the second car did not have to be earned by capacity: it is earned by patience." data-ar="كابينة واحدة بتشيل 300 × 8 ÷ 117، يعني 20.5 واحد في خمس دقايق: ده بيغطي الـ19.2، فالسعة بتقول كابينة واحدة كفاية. لكن الفاصل بيقول غير كده: 117 ثانية ÷ كابينة واحدة يعني 117 ثانية انتظار في المتوسط، وكابينتين بيخلوها 58.5 و41 واحد في خمس دقايق، فالمبنى محتاج اتنين. ولاحظ إن الكابينة التانية مش السعة اللي جابتها: الصبر هو اللي جابها.">One car carries 300 times 8 divided by 117, which is 20.5 people in five minutes: that covers the 19.2, so capacity says one car is enough. The interval says otherwise: 117 seconds divided by one car is 117 seconds of average wait, and two cars bring it to 58.5 with 41 people in five minutes, so the building needs two. Notice that the second car did not have to be earned by capacity: it is earned by patience.</p>
+    <p data-en="What it leaves out: people who arrive in bunches, which is exactly what a school run is; the door time when someone holds the doors, the car that is out of service, and the morning where everyone wants the ground floor at once; the counterweight and the motor room the car needs, which decides whether two cars fit the shaft you have; and the fact that a real design checks the up peak, the down peak and the interfloor traffic separately. Use this to know what to ask for, then have an engineer check it against the shaft and the code." data-ar="واللي بتسيبه: الناس اللي بتوصل زحمة، وده بالظبط ساعة المدرسة؛ ووقت الأبواب لما حد يمسكها، والكابينة اللي بتبقى خارج الخدمة، والصبح اللي كله عايز الأرضي في نفس اللحظة؛ والثقل والموتور اللي الكابينة محتاجاهم، وده اللي بيحدد إذا كان اتنين يركبوا في البئر اللي عندك؛ وإن التصميم الحقيقي بيشوف ذروة الطلوع والنزول والتنقل بين الأدوار كل واحدة لوحدها. استخدم ده عشان تعرف تطلب إيه، وبعدين خلي مهندس يتأكده على البئر والكود.">What it leaves out: people who arrive in bunches, which is exactly what a school run is; the door time when someone holds the doors, the car that is out of service, and the morning where everyone wants the ground floor at once; the counterweight and the motor room the car needs, which decides whether two cars fit the shaft you have; and the fact that a real design checks the up peak, the down peak and the interfloor traffic separately. Use this to know what to ask for, then have an engineer check it against the shaft and the code.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
