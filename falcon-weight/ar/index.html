@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة وزن الصقر والغذاء اليومي · قد إيه تطعمه عشان يوصل لوزن الطيران</title>
+<meta name="title-en" data-title-en="Falcon weight and ration · how much to feed to reach flying weight" data-title-ar="حاسبة وزن الصقر والغذاء اليومي · قد إيه تطعمه عشان يوصل لوزن الطيران">
+<meta name="description" content="احسب وزن الطير وغذاه: قد إيه بيحرق في اليوم، الحصة اللي بتثبّت وزنه، الأيام اللي محتاجها عشان يوصل لوزن الطيران، وتكلفة الأكل في الشهر.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/falcon-weight/ar/">
+<meta property="og:title" content="حاسبة وزن الصقر والغذاء اليومي · قد إيه تطعمه عشان يوصل لوزن الطيران">
+<meta property="og:description" content="احسب وزن الطير وغذاه: قد إيه بيحرق في اليوم، الحصة اللي بتثبّت وزنه، الأيام اللي محتاجها عشان يوصل لوزن الطيران، وتكلفة الأكل في الشهر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/falcon-weight/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .note .fx{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .note .fxl{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12.5px;line-height:1.9}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Falcon weight and ration","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"What a hawk burns a day, the ration that holds its weight, the days to flying weight, and the food bill.","url":"https://ehabgmagency-del.github.io/projects/falcon-weight/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much food does a falcon need a day?","acceptedAnswer":{"@type":"Answer","text":"An 800 gram hawk burns about 166 kilocalories a day at a working activity level, and quail carries about 1.6 kilocalories a gram, so holding its weight takes about 104 grams, which is 13 per cent of the bird. A 10 per cent ration is 80 grams and leaves a deficit of about 38 kilocalories a day."}},
+{"@type":"Question","name":"How long does it take to bring a hawk down to flying weight?","acceptedAnswer":{"@type":"Answer","text":"From 800 grams to 730 grams at a 10 per cent ration it is 10 days and about 766 grams of food, because the bird loses about 7.6 grams a day at the start and a little less each day after, as a lighter bird burns less."}},
+{"@type":"Question","name":"Why does the bird not lose weight on a small ration?","acceptedAnswer":{"@type":"Answer","text":"Because a ration is a percentage of the bird, not an absolute number. At 800 grams the holding ration is about 104 grams, so anything at or above 13 per cent keeps the bird where it is however small the number looks. The ration has to sit below that line before the weight moves."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/falcon-weight/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/falcon-weight/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/falcon-weight/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How much to feed a hawk, and how long it takes to reach flying weight" data-ar="تطعم الصقر قد إيه، وهو هياخد قد إيه عشان يوصل لوزن الطيران">تطعم الصقر قد إيه، وهو هياخد قد إيه عشان يوصل لوزن الطيران</h1>
+  <p class="sub" data-en="A hawk at weight is a hawk that hunts: too heavy and it will not leave the fist, too light and it has nothing to fly with. The whole thing is arithmetic on one number, the bird's weight. Food is energy, the bird spends energy just staying alive, and whatever is left over or missing shows up on the scales at about five kilocalories a gram." data-ar="الصقر على وزنه هو الصقر اللي بيصطاد: لو تقيل مش هيسيب الإيد، ولو خفيف أوي مش هيبقى معاه حاجة يطير بيها. والحكاية كلها حساب على رقم واحد، وزن الطير. الأكل طاقة، والطير بيصرف طاقة عشان يعيش، واللي يفضل أو ينقص بيبان على الميزان بحوالي خمس كيلو كالوري للجرام.">الصقر على وزنه هو الصقر اللي بيصطاد: لو تقيل مش هيسيب الإيد، ولو خفيف أوي مش هيبقى معاه حاجة يطير بيها. والحكاية كلها حساب على رقم واحد، وزن الطير. الأكل طاقة، والطير بيصرف طاقة عشان يعيش، واللي يفضل أو ينقص بيبان على الميزان بحوالي خمس كيلو كالوري للجرام.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="weight" data-en="Weight today (g)" data-ar="الوزن النهارده (جم)">الوزن النهارده (جم)</label><input type="number" id="weight" value="800" min="300" max="2000" step="5"></div>
+      <div class="field"><label for="target" data-en="Flying weight (g)" data-ar="وزن الطيران (جم)">وزن الطيران (جم)</label><input type="number" id="target" value="730" min="250" max="2000" step="5"></div>
+      <div class="field"><label for="ration" data-en="Ration (% of body weight)" data-ar="الحصة (% من وزن الجسم)">الحصة (% من وزن الجسم)</label><input type="number" id="ration" value="10" min="3" max="30" step="0.5"></div>
+      <div class="field"><label for="kcal" data-en="Food energy (kcal a gram)" data-ar="طاقة الأكل (كيلو كالوري/جرام)">طاقة الأكل (كيلو كالوري/جرام)</label><input type="number" id="kcal" value="1.6" min="0.8" max="2.5" step="0.1"></div>
+      <div class="field"><label for="act" data-en="Activity factor" data-ar="معامل النشاط">معامل النشاط</label><input type="number" id="act" value="2.5" min="1.2" max="3.5" step="0.1"></div>
+      <div class="field"><label for="tissue" data-en="Energy per gram of body weight (kcal)" data-ar="طاقة الجرام من وزن الجسم (كيلو كالوري)">طاقة الجرام من وزن الجسم (كيلو كالوري)</label><input type="number" id="tissue" value="5" min="3" max="9" step="0.5"></div>
+      <div class="field"><label for="price" data-en="Food price (EGP a kg)" data-ar="سعر الأكل (جنيه/كجم)">سعر الأكل (جنيه/كجم)</label><input type="number" id="price" value="180" min="20" max="900" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="ration" aria-pressed="true" data-en="The ration" data-ar="الغذاء اليومي">الغذاء اليومي</button>
+      <button data-tab="flying" aria-pressed="false" data-en="Flying weight" data-ar="وزن الطيران">وزن الطيران</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الحساب">الحساب</button>
+    </div>
+
+    <div id="pane-ration">
+      <p class="hint" data-en="The holding ration is the amount of food that leaves the scales where they are, and it is a percentage of the bird, not a fixed number of grams. Work it out once for your bird and the rest follows: below it the bird drops, above it the bird gains, and how fast depends on the gap." data-ar="حصة التثبيت هي كمية الأكل اللي بتسيب الميزان زي ما هو، وهي نسبة من وزن الطير مش رقم ثابت بالجرام. احسبها مرة لطيرك والباقي بيمشي وراها: تحت الحصة دي الطير بينزل، وفوقها بيزيد، والسرعة على قد الفرق.">حصة التثبيت هي كمية الأكل اللي بتسيب الميزان زي ما هو، وهي نسبة من وزن الطير مش رقم ثابت بالجرام. احسبها مرة لطيرك والباقي بيمشي وراها: تحت الحصة دي الطير بينزل، وفوقها بيزيد، والسرعة على قد الفرق.</p>
+      <div class="out" id="out-ration"></div>
+      <p class="note" id="note-ration"></p>
+      <div class="tbl-wrap" id="wrap-ration"></div>
+    </div>
+
+    <div id="pane-flying" hidden>
+      <p class="hint" data-en="Flying weight is what the bird weighs when it is keen, and it is usually a little under the weight it carries on the perch. The days below are counted one at a time rather than divided out of the total, because a lighter bird burns less and gets a smaller ration, so the last days of a drop are always slower than the first." data-ar="وزن الطيران هو الوزن اللي الطير بيبقى عليه وهو نشيط، وبيبقى عادة أقل شوية من الوزن اللي شايله على الوقفة. والأيام تحت محسوبة يوم بيوم مش قسمة على الإجمالي، لأن الطير الأخف بيحرق أقل وحصته بتبقى أصغر، فآخر أيام التنزيل دايمًا أبطأ من أولها.">وزن الطيران هو الوزن اللي الطير بيبقى عليه وهو نشيط، وبيبقى عادة أقل شوية من الوزن اللي شايله على الوقفة. والأيام تحت محسوبة يوم بيوم مش قسمة على الإجمالي، لأن الطير الأخف بيحرق أقل وحصته بتبقى أصغر، فآخر أيام التنزيل دايمًا أبطأ من أولها.</p>
+      <div class="out" id="out-flying"></div>
+      <p class="note" id="note-flying"></p>
+      <div class="tbl-wrap" id="wrap-flying"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="Food is the running cost of a bird, and it is small next to the furniture: the perch, the bath, the hood, the jesses, the telemetry and the vet. What matters in this tab is the kilos a month, because that is what you buy, and the cost of the drop, because that is what a new bird costs you before it has caught anything." data-ar="الأكل هو التكلفة الجارية للطير، وهو صغير جنب العدة: الوقفة والمغسلة والبرقع والسبوق والتليمتري والبيطري. اللي يهم في التاب دي هو الكيلو في الشهر، لأنه اللي بتشتريه، وتكلفة التنزيل، لأنها اللي بيكلفك الطير الجديد قبل ما يصطاد حاجة.">الأكل هو التكلفة الجارية للطير، وهو صغير جنب العدة: الوقفة والمغسلة والبرقع والسبوق والتليمتري والبيطري. اللي يهم في التاب دي هو الكيلو في الشهر، لأنه اللي بتشتريه، وتكلفة التنزيل، لأنها اللي بيكلفك الطير الجديد قبل ما يصطاد حاجة.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="A bird's resting burn follows its size to the power 0.734, so a 0.8 kilogram hawk rests at about 66 kilocalories a day, and a working hawk at two and a half times that burns about 166. Quail carries about 1.6 kilocalories a gram, so 166 divided by 1.6 is 104 grams to hold the bird, which is 13 per cent of 800 grams. Your 10 per cent ration is 80 grams and 128 kilocalories, so the bird is short about 38 kilocalories a day, and at five kilocalories a gram of body weight that is 7.6 grams off the scales each day." data-ar="احتراق الطير وهو ساكن بيمشي مع حجمه أس 0.734، فصقر 0.8 كيلوجرام بيرتاح على حوالي 66 كيلو كالوري في اليوم، والصقر الشغال على ضعفين ونص بيحرق حوالي 166. والسمان فيه حوالي 1.6 كيلو كالوري للجرام، فـ166 على 1.6 تطلع 104 جرام تثبّت الطير، يعني 13% من 800 جرام. وحصتك 10% هي 80 جرام و128 كيلو كالوري، فالطير ناقصه حوالي 38 كيلو كالوري في اليوم، وعلى خمس كيلو كالوري للجرام من وزن الجسم يبقى بينزل 7.6 جرام من الميزان كل يوم.">احتراق الطير وهو ساكن بيمشي مع حجمه أس 0.734، فصقر 0.8 كيلوجرام بيرتاح على حوالي 66 كيلو كالوري في اليوم، والصقر الشغال على ضعفين ونص بيحرق حوالي 166. والسمان فيه حوالي 1.6 كيلو كالوري للجرام، فـ166 على 1.6 تطلع 104 جرام تثبّت الطير، يعني 13% من 800 جرام. وحصتك 10% هي 80 جرام و128 كيلو كالوري، فالطير ناقصه حوالي 38 كيلو كالوري في اليوم، وعلى خمس كيلو كالوري للجرام من وزن الجسم يبقى بينزل 7.6 جرام من الميزان كل يوم.</p>
+    <p data-en="Seventy grams at 7.6 grams a day would be nine days if the bird stayed at 800 grams, but it does not: every day it is lighter, so its burn and its ration both fall and the drop slows. Counted day by day it is 10 days, and 766 grams of food in total, because the ration shrinks as the bird does. At 180 a kilo that is 138 to bring the bird down, and 2.4 kilos a month and 432 to hold it there." data-ar="سبعين جرام على 7.6 جرام في اليوم تطلع تسع أيام لو الطير فضل 800 جرام، لكنه مش بيفضل: كل يوم بيخف، فاحتياجه وحصته بينزلوا والتنزيل بيبطأ. ولما تتحسب يوم بيوم تطلع 10 أيام، و766 جرام أكل في الإجمالي، لأن الحصة بتصغر مع الطير. وعلى 180 للكيلو يبقى 138 جنيه عشان تنزّل الطير، و2.4 كيلو في الشهر و432 جنيه تثبته على وزنه.">سبعين جرام على 7.6 جرام في اليوم تطلع تسع أيام لو الطير فضل 800 جرام، لكنه مش بيفضل: كل يوم بيخف، فاحتياجه وحصته بينزلوا والتنزيل بيبطأ. ولما تتحسب يوم بيوم تطلع 10 أيام، و766 جرام أكل في الإجمالي، لأن الحصة بتصغر مع الطير. وعلى 180 للكيلو يبقى 138 جنيه عشان تنزّل الطير، و2.4 كيلو في الشهر و432 جنيه تثبته على وزنه.</p>
+    <p data-en="What the arithmetic leaves out, and it matters: the activity factor is the fudge, because a hawk on the fist, a hawk in a weathering pen and a hawk flown every day burn different amounts, so tune that number until the predicted change matches your own scales. Body weight is not pure fat either, which is why the tissue figure is five rather than nine: part of what comes off is fat, part is water and gut fill, and part is muscle you do not want to lose. Prey energy varies with what you feed, from about 1.2 for lean meat to 1.9 for a fatty chick. And none of this replaces your eyes on the keel and the breast: a bird dropping fast loses condition before it loses the last ten grams." data-ar="واللي الحساب سايبه، وهو مهم: معامل النشاط هو التقدير، لأن صقر على الإيد وصقر في البراني وصقر بيتطيّر كل يوم بيحرقوا حاجات مختلفة، فاظبط الرقم ده لحد ما التغيير المتوقع يطابق ميزانك انت. ووزن الجسم مش دهن صافي كمان، وعشان كده طاقة الجرام خمسة مش تسعة: جزء من اللي بينزل دهن، وجزء مية وفضلات، وجزء عضل مش عايز تخسره. وطاقة الفريسة بتختلف حسب اللي بتطعمه، من حوالي 1.2 للحمة الحمرا لـ1.9 للكتكوت السمين. ومفيش حاجة من ده بتغني عن عينك على القص والزور: الطير اللي بينزل بسرعة بيخسر حاله قبل ما يخسر آخر عشرة جرام.">واللي الحساب سايبه، وهو مهم: معامل النشاط هو التقدير، لأن صقر على الإيد وصقر في البراني وصقر بيتطيّر كل يوم بيحرقوا حاجات مختلفة، فاظبط الرقم ده لحد ما التغيير المتوقع يطابق ميزانك انت. ووزن الجسم مش دهن صافي كمان، وعشان كده طاقة الجرام خمسة مش تسعة: جزء من اللي بينزل دهن، وجزء مية وفضلات، وجزء عضل مش عايز تخسره. وطاقة الفريسة بتختلف حسب اللي بتطعمه، من حوالي 1.2 للحمة الحمرا لـ1.9 للكتكوت السمين. ومفيش حاجة من ده بتغني عن عينك على القص والزور: الطير اللي بينزل بسرعة بيخسر حاله قبل ما يخسر آخر عشرة جرام.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
