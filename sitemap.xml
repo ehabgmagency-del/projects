@@ -203,8 +203,22 @@
   <url><loc>https://ehabgmagency-del.github.io/stockpicker/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/labelsize/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/flyer-sizes/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/cheese-batch/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/egg-cost/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/cheese-batch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/cheese-batch/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/cheese-batch/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/cheese-batch/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/cheese-batch/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/cheese-batch/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/cheese-batch/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/cheese-batch/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/egg-cost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/egg-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/egg-cost/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/egg-cost/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/egg-cost/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/egg-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/egg-cost/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/egg-cost/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/fish-pond/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/fish-pond/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/fish-pond/ar/"/>
@@ -213,7 +227,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/fish-pond/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/fish-pond/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/fish-pond/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/honey-harvest/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/honey-harvest/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/honey-harvest/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/honey-harvest/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/honey-harvest/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/honey-harvest/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/honey-harvest/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/honey-harvest/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/honey-harvest/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/incubator/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/incubator/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/incubator/ar/"/>
@@ -240,7 +261,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/olive-press/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/pottery-planner/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/roast-loss/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/spray-mix/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/spray-mix/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/spray-mix/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/spray-mix/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/spray-mix/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/spray-mix/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/spray-mix/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/spray-mix/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/spray-mix/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/weld-cost/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/weld-cost/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/weld-cost/ar/"/>
@@ -311,7 +339,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/tyre-cost/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/tyre-cost/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/aquarium-planner/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/bread-dough/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/bread-dough/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/bread-dough/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/bread-dough/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/bread-dough/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/bread-dough/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/bread-dough/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/bread-dough/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/bread-dough/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/curtain-fabric/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/ar/"/>
