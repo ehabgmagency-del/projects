@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot area · four sides, one diagonal, and what the fence costs</title>
+<meta name="title-en" data-title-en="Plot area · four sides, one diagonal, and what the fence costs" data-title-ar="مساحة الأرض · أربع أضلاع وقطر، والسور بيتكلف كام">
+<meta name="description" content="Free land calculator: the area of a four-sided plot from its sides and one diagonal, the perimeter and the posts it takes, what the fence costs, and what the shape costs against a square or a circle.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/plot-area/">
+<meta property="og:title" content="Plot area and the cost of the fence">
+<meta property="og:description" content="Four sides and a diagonal to an area, then the fence and the shape.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/plot-area/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Plot area","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Area and perimeter of a four-sided plot from its sides and a diagonal, the posts and fence it takes, and the cost of its shape.","url":"https://ehabgmagency-del.github.io/projects/plot-area/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How do I find the area of a plot with four unequal sides?","acceptedAnswer":{"@type":"Answer","text":"Measure one diagonal. It splits the plot into two triangles, and each triangle's area follows from its three sides alone. Add the two and you have the area of the plot."}},
+{"@type":"Question","name":"Why can't four sides give the area on their own?","acceptedAnswer":{"@type":"Answer","text":"Because the shape can flex. The same four sides can be a fat plot or a flattened sliver, and the area changes while the sides do not. One diagonal stops the flex and fixes the shape."}},
+{"@type":"Question","name":"How many posts does 65 metres of fence need at 3 metres apart?","acceptedAnswer":{"@type":"Answer","text":"22. Divide 65 by 3 and round up, because the run has to close: 21.67 gaps need 22 posts."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Four sides do not make an area. One diagonal does" data-ar="أربع أضلاع مش مساحة. القطر هو اللي يعملها">Four sides do not make an area. One diagonal does</h1>
+  <p class="sub" data-en="A plot can be a fat square or a flattened sliver and still have the same four sides, so the sides alone cannot tell you what you are buying. Measure one diagonal and the plot splits into two triangles that cannot move, and the area follows. This tool does that, then prices the fence around it and shows what the shape itself costs." data-ar="الأرض ممكن تكون مربع مليان أو شريحة مبطوطة وبرضه نفس الأضلاع الأربعة، فالأضلاع لوحدها مش هتقولك إنت بتشتري إيه. قيس قطر واحد والأرض بتتقسم مثلثين مش بيملوا، والمساحة تطلع. الأداة بتعمل كده، وبعدين بتسعّر السور حواليها وبتوريك الشكل نفسه بيكلفك قد إيه.">A plot can be a fat square or a flattened sliver and still have the same four sides, so the sides alone cannot tell you what you are buying. Measure one diagonal and the plot splits into two triangles that cannot move, and the area follows. This tool does that, then prices the fence around it and shows what the shape itself costs.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="a" data-en="Side a (m)" data-ar="الضلع أ (م)">Side a (m)</label><input type="number" id="a" value="20" min="1" max="2000" step="0.5"></div>
+      <div class="field"><label for="b" data-en="Side b (m)" data-ar="الضلع ب (م)">Side b (m)</label><input type="number" id="b" value="15" min="1" max="2000" step="0.5"></div>
+      <div class="field"><label for="c" data-en="Side c (m)" data-ar="الضلع ج (م)">Side c (m)</label><input type="number" id="c" value="18" min="1" max="2000" step="0.5"></div>
+      <div class="field"><label for="d" data-en="Side d (m)" data-ar="الضلع د (م)">Side d (m)</label><input type="number" id="d" value="12" min="1" max="2000" step="0.5"></div>
+      <div class="field"><label for="e" data-en="Diagonal (m)" data-ar="القطر (م)">Diagonal (m)</label><input type="number" id="e" value="22" min="0.5" max="4000" step="0.5"></div>
+      <div class="field"><label for="spacing" data-en="Posts apart (m)" data-ar="المسافة بين الاعمدة (م)">Posts apart (m)</label><input type="number" id="spacing" value="3" min="0.5" max="50" step="0.5"></div>
+      <div class="field"><label for="post" data-en="A post costs" data-ar="سعر العمود">A post costs</label><input type="number" id="post" value="150" min="0" max="5000" step="10"></div>
+      <div class="field"><label for="fence" data-en="Fence a metre" data-ar="سعر متر السور">Fence a metre</label><input type="number" id="fence" value="250" min="0" max="5000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="plot" aria-pressed="true" data-en="The plot" data-ar="الأرض">The plot</button>
+      <button data-tab="fence" aria-pressed="false" data-en="The fence" data-ar="السور">The fence</button>
+      <button data-tab="shape" aria-pressed="false" data-en="The shape" data-ar="الشكل">The shape</button>
+    </div>
+
+    <div id="pane-plot">
+      <p class="hint" data-en="The diagonal you measure has to be one of the two that runs corner to corner. It splits the plot into two triangles, and a triangle's area follows from its three sides with no angles needed. If the diagonal cannot close the two sides it joins, there is no such plot on the ground and the tool says so instead of inventing a number." data-ar="القطر اللي تقيسه لازم يكون واحد من الاتنين اللي بيوصلوا كورنر بكورنر. بيقسم الأرض مثلثين، ومساحة المثلث بتطلع من أضلاعه التلاتة من غير أي زوايا. ولو القطر مش قادر يقفل الضلعين اللي بيوصلهم، يبقى مفيش أرض بالشكل ده على الأرض والأداة بتقول كده بدل ما تطلع رقم من دماغها.">The diagonal you measure has to be one of the two that runs corner to corner. It splits the plot into two triangles, and a triangle's area follows from its three sides with no angles needed. If the diagonal cannot close the two sides it joins, there is no such plot on the ground and the tool says so instead of inventing a number.</p>
+      <div class="out" id="out-plot"></div>
+      <p class="note" id="note-plot"></p>
+      <div class="tbl-wrap" id="wrap-plot"></div>
+    </div>
+
+    <div id="pane-fence" hidden>
+      <p class="hint" data-en="The fence runs the perimeter, which is just the four sides added up. The posts are the perimeter divided by the spacing and rounded up, because the run has to close: a plot with 21.67 gaps needs 22 posts, not 21. Corners get a post of their own, and the gate needs two, so treat the post count as a floor rather than a total." data-ar="السور بيمشي على المحيط، وهو الأضلاع الأربعة مجموعين. والاعمدة هي المحيط ÷ المسافة وبعدين تقرّب لفوق، لأن الدورة لازم تقفل: أرض فيها 21.67 مسافة محتاجة 22 عمود مش 21. والكورنرات ليها عمود لوحدها، والبوابة عايزة اتنين، فخد عدد الاعمدة كحد أدنى مش كإجمالي.">The fence runs the perimeter, which is just the four sides added up. The posts are the perimeter divided by the spacing and rounded up, because the run has to close: a plot with 21.67 gaps needs 22 posts, not 21. Corners get a post of their own, and the gate needs two, so treat the post count as a floor rather than a total.</p>
+      <div class="out" id="out-fence"></div>
+      <p class="note" id="note-fence"></p>
+      <div class="tbl-wrap" id="wrap-fence"></div>
+    </div>
+
+    <div id="pane-shape" hidden>
+      <p class="hint" data-en="For the same ground, the edge is what you pay for, and the shape decides how much edge there is. A circle has the least edge for any area, a square is next, and a long thin plot has the most. Comparing your plot with a square and a circle of the same area tells you what the shape alone is costing, before anyone builds anything on it." data-ar="على نفس المساحة، إنت بتدفع في المحيط، والشكل هو اللي بيحدد المحيط ده قد إيه. الدايرة أقل محيط لأي مساحة، وبعدها المربع، والأرض الطويلة الرفيعة أكترهم. ومقارنة أرضك بمربع ودايرة بنفس المساحة بتقولك الشكل لوحده بيكلفك كام، قبل ما حد يبني أي حاجة عليها.">For the same ground, the edge is what you pay for, and the shape decides how much edge there is. A circle has the least edge for any area, a square is next, and a long thin plot has the most. Comparing your plot with a square and a circle of the same area tells you what the shape alone is costing, before anyone builds anything on it.</p>
+      <div class="out" id="out-shape"></div>
+      <p class="note" id="note-shape"></p>
+      <div class="tbl-wrap" id="wrap-shape"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="The plot splits into a 20-15-22 triangle and an 18-12-22 one. Each area comes from its three sides alone: for the first, half the perimeter is 28.5, and the square root of 28.5 times 8.5 times 13.5 times 6.5 is 145.80 square metres. The second gives 107.93, so the plot is 253.73 square metres with a 65 metre edge. The diagonal also has to be possible: it must be longer than 6 and shorter than 30 for these sides, and the tool refuses anything outside that rather than printing an area for a shape that cannot exist." data-ar="الأرض بتتقسم مثلث 20-15-22 ومثلث 18-12-22. وكل مساحة بتطلع من أضلاعها التلاتة لوحدها: الأول نص محيطه 28.5، وجذر (28.5 × 8.5 × 13.5 × 6.5) = 145.80 متر مربع. والتاني بيدي 107.93، فالأرض 253.73 متر مربع بمحيط 65 متر. والقطر كمان لازم يكون ممكن: لازم يكون أطول من 6 وأقصر من 30 على الأضلاع دي، والأداة بترفض أي حاجة برة المدى بدل ما تطبع مساحة لشكل مش موجود.">The plot splits into a 20-15-22 triangle and an 18-12-22 one. Each area comes from its three sides alone: for the first, half the perimeter is 28.5, and the square root of 28.5 times 8.5 times 13.5 times 6.5 is 145.80 square metres. The second gives 107.93, so the plot is 253.73 square metres with a 65 metre edge. The diagonal also has to be possible: it must be longer than 6 and shorter than 30 for these sides, and the tool refuses anything outside that rather than printing an area for a shape that cannot exist.</p>
+    <p data-en="The fence is 65 metres at 250, which is 16,250, plus 22 posts at 150, which is 3,300, so 19,550 in all: 300.77 a metre of edge and 77.05 a square metre of ground. Watch the posts. 65 divided by 3 is 21.67, and you buy 22, because the last gap has to close on the first post. Every fence job that comes up short comes up short by exactly one post." data-ar="السور 65 متر على 250 يعني 16,250، وزايد 22 عمود على 150 يعني 3,300، فالإجمالي 19,550: 300.77 لكل متر محيط و77.05 لكل متر مربع أرض. وخد بالك من الاعمدة. 65 ÷ 3 = 21.67، وإنت بتشتري 22، لأن آخر مسافة لازم تقفل على أول عمود. وأي شغل سور بيطلع ناقص بيطلع ناقص عمود واحد بالظبط.">The fence is 65 metres at 250, which is 16,250, plus 22 posts at 150, which is 3,300, so 19,550 in all: 300.77 a metre of edge and 77.05 a square metre of ground. Watch the posts. 65 divided by 3 is 21.67, and you buy 22, because the last gap has to close on the first post. Every fence job that comes up short comes up short by exactly one post.</p>
+    <p data-en="The same 253.73 square metres as a square is 15.93 metres a side and 63.72 metres of edge, 19,228.75 fenced; as a circle it is 8.99 metres of radius and 56.47 metres of edge, 16,966.49. The gap between your plot and the circle is 2,583.51 of fence for exactly the same ground, which is what an irregular shape costs. What it leaves out: whether the four sides actually close on the ground, since a second diagonal would confirm the area; slopes, which make the tape read long; corners that are not where the tape says; gates, which need posts of their own; and the fact that a fence usually runs inside the boundary line, not on it." data-ar="نفس الـ253.73 متر مربع كمربع يبقى ضلعه 15.93 متر ومحيطه 63.72 متر، بسور 19,228.75؛ وكدايرة نصف قطرها 8.99 متر ومحيطها 56.47 متر، بسور 16,966.49. والفرق بين أرضك والدايرة 2,583.51 سور على نفس المساحة بالظبط، وده اللي الشكل غير المنتظم بيكلفه. واللي بتسيبه: إذا كانت الأضلاع الأربعة بتقفل فعلاً على الأرض، لأن قطر تاني يأكد المساحة؛ والميول، وهي اللي بتخلي الشريط يقرا أطول؛ والكورنرات اللي مش في مكان الشريط؛ والبوابات، وليها اعمدة لوحدها؛ وإن السور عادةً بيمشي جوه الحد مش عليه.">The same 253.73 square metres as a square is 15.93 metres a side and 63.72 metres of edge, 19,228.75 fenced; as a circle it is 8.99 metres of radius and 56.47 metres of edge, 16,966.49. The gap between your plot and the circle is 2,583.51 of fence for exactly the same ground, which is what an irregular shape costs. What it leaves out: whether the four sides actually close on the ground, since a second diagonal would confirm the area; slopes, which make the tape read long; corners that are not where the tape says; gates, which need posts of their own; and the fact that a fence usually runs inside the boundary line, not on it.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
