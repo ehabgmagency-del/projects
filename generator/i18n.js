@@ -1,6 +1,7 @@
 (function(){
   var KEY='ehabgm-lang';
   function apply(lang){
+    if(!document.querySelector('[data-ar]')) lang='en';
     var ar = lang==='ar';
     document.documentElement.lang = ar?'ar':'en';
     document.documentElement.dir = ar?'rtl':'ltr';
