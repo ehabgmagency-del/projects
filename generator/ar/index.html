@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مولد الكهرباء · المقاس والبنزين في الشهر وتكلفة الكيلوواط</title>
+<meta name="title-en" data-title-en="Generator sizing · kVA for your load, fuel a month, and the cost of a kWh" data-title-ar="حاسبة مولد الكهرباء · المقاس والبنزين في الشهر وتكلفة الكيلوواط">
+<meta name="description" content="احسب مولد الكهرباء: مقاس الكيلوفولت أمبير لحمل البيت ووقت البدء، البنزين في الساعة والشهر، وتكلفة الكيلوواط ساعة مقابل الشبكة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/generator/ar/">
+<meta property="og:title" content="حاسبة مولد الكهرباء · المقاس والبنزين في الشهر وتكلفة الكيلوواط">
+<meta property="og:description" content="احسب مولد الكهرباء: مقاس الكيلوفولت أمبير لحمل البيت ووقت البدء، البنزين في الساعة والشهر، وتكلفة الكيلوواط ساعة مقابل الشبكة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/generator/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .note .fx{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .note .fxl{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12.5px;line-height:1.9}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Generator sizing","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The kVA your load and its starting surge need, the fuel it burns an hour and a month, and what a kilowatt hour costs against the grid.","url":"https://ehabgmagency-del.github.io/projects/generator/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"Question","name":"What size generator do I need for 3,500 watts?","acceptedAnswer":{"@type":"Answer","text":"3,500 watts at 0.8 power factor is 4.4 kVA running, but a pump or a fridge starting takes about 9,000 watts, which is 11.25 kVA. The set has to be sized on the start, so it is 12.5 kVA from the standard sizes, and that set runs the house at 35 per cent of its capacity."}},
+{"@type":"Question","name":"How much fuel does a generator burn an hour?","acceptedAnswer":{"@type":"Answer","text":"At 0.4 litres a kilowatt hour and 4.4 kilowatts of load, about 1.75 litres an hour, which is 315 litres a month on six hours a day and 4,095 at 13 a litre."}},
+{"@type":"Question","name":"Is a generator cheaper than the grid?","acceptedAnswer":{"@type":"Answer","text":"No. The fuel and service come to 5.66 a kilowatt hour against 1.75 on the grid, so a month of 788 units costs 4,455 against 1,378. The 3,077 difference is what it costs to have power when the grid is out."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/generator/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/generator/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/generator/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What size generator, what it burns, and what a unit costs" data-ar="المولد مقاسه إيه، بيحرق قد إيه، والكيلوواط بيتكلف كام">المولد مقاسه إيه، بيحرق قد إيه، والكيلوواط بيتكلف كام</h1>
+  <p class="sub" data-en="A generator is sized on the worst second, not the average hour: something in the house starts and pulls two or three times its running watts, and that is the number the set has to survive. After that it is fuel, service, and a kilowatt hour you can hold against the grid tariff." data-ar="المولد بيتقاس على أسوأ ثانية مش على متوسط الساعة: حاجة في البيت بتبدأ وتسحب ضعفين لتلاتة من الواط وهي شغالة، وده الرقم اللي الماكينة لازم تعديه. وبعد كده بنزين وصيانة وكيلوواط ساعة تقدر تقارنه بتعريفة الشبكة.">المولد بيتقاس على أسوأ ثانية مش على متوسط الساعة: حاجة في البيت بتبدأ وتسحب ضعفين لتلاتة من الواط وهي شغالة، وده الرقم اللي الماكينة لازم تعديه. وبعد كده بنزين وصيانة وكيلوواط ساعة تقدر تقارنه بتعريفة الشبكة.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="watts" data-en="Running load (W)" data-ar="الحمل الشغال (واط)">الحمل الشغال (واط)</label><input type="number" id="watts" value="3500" min="200" max="60000" step="100"></div>
+      <div class="field"><label for="surge" data-en="Starting surge (W)" data-ar="حمل البدء (واط)">حمل البدء (واط)</label><input type="number" id="surge" value="9000" min="0" max="200000" step="500"></div>
+      <div class="field"><label for="pf" data-en="Power factor" data-ar="معامل القدرة">معامل القدرة</label><input type="number" id="pf" value="0.8" min="0.6" max="1" step="0.05"></div>
+      <div class="field"><label for="lpkwh" data-en="Fuel (litres a kWh)" data-ar="البنزين (لتر/كيلوواط ساعة)">البنزين (لتر/كيلوواط ساعة)</label><input type="number" id="lpkwh" value="0.4" min="0.2" max="0.8" step="0.05"></div>
+      <div class="field"><label for="fuelprice" data-en="Fuel (EGP a litre)" data-ar="سعر البنزين (جنيه/لتر)">سعر البنزين (جنيه/لتر)</label><input type="number" id="fuelprice" value="13" min="3" max="60" step="0.5"></div>
+      <div class="field"><label for="maint" data-en="Service (EGP an hour)" data-ar="الصيانة (جنيه/ساعة)">الصيانة (جنيه/ساعة)</label><input type="number" id="maint" value="2" min="0" max="50" step="0.5"></div>
+      <div class="field"><label for="hours" data-en="Hours a day" data-ar="ساعات في اليوم">ساعات في اليوم</label><input type="number" id="hours" value="6" min="1" max="24" step="1"></div>
+      <div class="field"><label for="grid" data-en="Grid tariff (EGP a kWh)" data-ar="تعريفة الشبكة (جنيه/كيلوواط ساعة)">تعريفة الشبكة (جنيه/كيلوواط ساعة)</label><input type="number" id="grid" value="1.75" min="0.3" max="12" step="0.05"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="size" aria-pressed="true" data-en="The size" data-ar="المقاس">المقاس</button>
+      <button data-tab="fuel" aria-pressed="false" data-en="The fuel" data-ar="البنزين">البنزين</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الحساب">الحساب</button>
+    </div>
+
+    <div id="pane-size">
+      <p class="hint" data-en="Two numbers go in: what the house pulls when everything is running, and what it pulls in the second something with a motor starts. Divide by the power factor to get kVA, take the bigger of the two, and buy the first standard size above it. Sizing on the running load alone is the mistake that ends with a set that trips every time the fridge kicks in." data-ar="رقمين بيدخلوا: اللي البيت بيسحبه وكل حاجة شغالة، واللي بيسحبه في الثانية اللي حاجة فيها موتور بتبدأ فيها. اقسم على معامل القدرة تطلع الكيلوفولت أمبير، وخد الأكبر من الاتنين، واشتري أول مقاس قياسي فوقه. والمقاس على الحمل الشغال لوحده هو الغلطة اللي بتخلص بماكينة بتفصل كل ما التلاجة تشتغل.">رقمين بيدخلوا: اللي البيت بيسحبه وكل حاجة شغالة، واللي بيسحبه في الثانية اللي حاجة فيها موتور بتبدأ فيها. اقسم على معامل القدرة تطلع الكيلوفولت أمبير، وخد الأكبر من الاتنين، واشتري أول مقاس قياسي فوقه. والمقاس على الحمل الشغال لوحده هو الغلطة اللي بتخلص بماكينة بتفصل كل ما التلاجة تشتغل.</p>
+      <div class="out" id="out-size"></div>
+      <p class="note" id="note-size"></p>
+      <div class="tbl-wrap" id="wrap-size"></div>
+    </div>
+
+    <div id="pane-fuel" hidden>
+      <p class="hint" data-en="Fuel follows the load and not the size of the set: a big set at light load burns about what a small set at full load burns, and it burns it dirtier, which is why the load percentage matters as much as the litres. The litres a kilowatt hour figure is the one to take from the manual, and 0.4 is a small petrol set, 0.25 a diesel." data-ar="البنزين بيمشي مع التحميل مش مع مقاس الماكينة: الماكينة الكبيرة على حمل خفيف بتحرق زي الصغيرة على حمل كامل، وبتحرق أوحش، وعشان كده نسبة التحميل مهمة قد اللترات. ورقم اللتر للكيلوواط ساعة تاخده من الكتالوج، و0.4 لماكينة بنزين صغيرة و0.25 للديزل.">البنزين بيمشي مع التحميل مش مع مقاس الماكينة: الماكينة الكبيرة على حمل خفيف بتحرق زي الصغيرة على حمل كامل، وبتحرق أوحش، وعشان كده نسبة التحميل مهمة قد اللترات. ورقم اللتر للكيلوواط ساعة تاخده من الكتالوج، و0.4 لماكينة بنزين صغيرة و0.25 للديزل.</p>
+      <div class="out" id="out-fuel"></div>
+      <p class="note" id="note-fuel"></p>
+      <div class="tbl-wrap" id="wrap-fuel"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="The honest comparison is a kilowatt hour against a kilowatt hour: fuel plus service over the units the set actually makes. The grid wins that comparison every time, which is not the point of a generator. What is not in here: the price of the set, the cable, the changeover panel, the AVR, and the fact that a set run at 35 per cent wears out on its own schedule." data-ar="المقارنة الأمينة هي كيلوواط ساعة بكيلوواط ساعة: البنزين والصيانة على الوحدات اللي الماكينة بتطلعها فعلاً. والشبكة بتكسب المقارنة دي كل مرة، وده مش الغرض من المولد. واللي مش هنا: سعر الماكينة والكابل ولوحة التحويل والـAVR، وإن ماكينة شغالة على 35% بتستهلك نفسها في ميعادها هي.">المقارنة الأمينة هي كيلوواط ساعة بكيلوواط ساعة: البنزين والصيانة على الوحدات اللي الماكينة بتطلعها فعلاً. والشبكة بتكسب المقارنة دي كل مرة، وده مش الغرض من المولد. واللي مش هنا: سعر الماكينة والكابل ولوحة التحويل والـAVR، وإن ماكينة شغالة على 35% بتستهلك نفسها في ميعادها هي.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="Three and a half kilowatts at 0.8 power factor is 4.4 kVA running, and a 9 kW start is 11.25 kVA, so the set has to be 12.5 kVA from the standard ladder. That set then runs the house at 35 per cent of what it can make, which is 4.4 kilowatts of real output and 1.75 litres an hour at 0.4 litres a kilowatt hour." data-ar="تلاتة ونص كيلوواط على معامل قدرة 0.8 تبقى 4.4 كيلوفولت أمبير وهي شغالة، وبدء 9 كيلوواط يبقى 11.25، فالماكينة لازم تبقى 12.5 من المقاسات القياسية. وساعتها بتشغّل البيت على 35% من اللي تقدر عليه، يعني 4.4 كيلوواط خرج حقيقي و1.75 لتر في الساعة على 0.4 لتر للكيلوواط ساعة.">تلاتة ونص كيلوواط على معامل قدرة 0.8 تبقى 4.4 كيلوفولت أمبير وهي شغالة، وبدء 9 كيلوواط يبقى 11.25، فالماكينة لازم تبقى 12.5 من المقاسات القياسية. وساعتها بتشغّل البيت على 35% من اللي تقدر عليه، يعني 4.4 كيلوواط خرج حقيقي و1.75 لتر في الساعة على 0.4 لتر للكيلوواط ساعة.</p>
+    <p data-en="Six hours a day is 315 litres a month, which at 13 a litre is 4,095, plus 360 of service for 180 hours, and the set makes 788 units in that month. So the fuel and service come to 5.66 a unit against 1.75 on the grid, and the difference is 3,077 a month. That number is not a reason to throw the generator away; it is the price of the hours the grid is not there." data-ar="ست ساعات في اليوم تبقى 315 لتر في الشهر، وعلى 13 للتر يبقوا 4,095، زائد 360 صيانة لـ180 ساعة، والماكينة بتطلع 788 وحدة في الشهر ده. فبنزين وصيانة يبقوا 5.66 للوحدة مقابل 1.75 من الشبكة، والفرق 3,077 في الشهر. والرقم ده مش سبب ترمي المولد؛ هو تمن الساعات اللي الشبكة مش موجودة فيها.">ست ساعات في اليوم تبقى 315 لتر في الشهر، وعلى 13 للتر يبقوا 4,095، زائد 360 صيانة لـ180 ساعة، والماكينة بتطلع 788 وحدة في الشهر ده. فبنزين وصيانة يبقوا 5.66 للوحدة مقابل 1.75 من الشبكة، والفرق 3,077 في الشهر. والرقم ده مش سبب ترمي المولد؛ هو تمن الساعات اللي الشبكة مش موجودة فيها.</p>
+    <p data-en="What the arithmetic leaves out: the set itself, which is the biggest number and a one-off; the cable and the changeover panel, which are what make it safe; the starting surge of a pump or a compressor, which can be four times running watts and is why the set above looks oversized; the derating for heat and altitude, because a set rated at 25 degrees makes less at 45; and the fuel you keep at home, which is a fire risk nobody prices." data-ar="واللي الحساب سايبه: الماكينة نفسها، وهي أكبر رقم وبتتضاف مرة واحدة؛ والكابل ولوحة التحويل، ودول اللي بيخلوه آمن؛ وحمل بدء الطرمبة أو الكمبروسر، وممكن يوصل أربع أضعاف الواط الشغال، وعشان كده المقاس اللي فوق بيبان أكبر من اللازم؛ وتخفيض القدرة مع الحرارة والارتفاع، لأن ماكينة متسعّرة على 25 درجة بتدي أقل على 45؛ والبنزين اللي بتخزنه في البيت، وده خطر حريق محدش بيحسبه.">واللي الحساب سايبه: الماكينة نفسها، وهي أكبر رقم وبتتضاف مرة واحدة؛ والكابل ولوحة التحويل، ودول اللي بيخلوه آمن؛ وحمل بدء الطرمبة أو الكمبروسر، وممكن يوصل أربع أضعاف الواط الشغال، وعشان كده المقاس اللي فوق بيبان أكبر من اللازم؛ وتخفيض القدرة مع الحرارة والارتفاع، لأن ماكينة متسعّرة على 25 درجة بتدي أقل على 45؛ والبنزين اللي بتخزنه في البيت، وده خطر حريق محدش بيحسبه.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
