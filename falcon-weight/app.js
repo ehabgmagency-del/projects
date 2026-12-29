@@ -85,7 +85,7 @@
         [T('Burns a day','بيحرق في اليوم'), kcU(c.maint), T('at this activity','على النشاط ده')],
         [T('Holding ration','حصة التثبيت'), gU(c.hold), pc(c.holdPct)+T(' of the bird',' من وزن الطير')],
         [T('Your ration','حصة الطعم'), gU(c.ration), pc(s.r,0)+T(' of body weight',' من الوزن')],
-        [T('Change a day','التغيير في اليوم'), (gain?'+':'−')+gU(Math.abs(c.ch)), T('on the scales','على الميزان')]
+        [T('Change a day','التغيير في اليوم'), LTR((gain?'+':'−')+fmt(Math.abs(c.ch),1))+' '+T('g','جم'), T('on the scales','على الميزان')]
       ]);
     noteR.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: الاحتياج '+FX(fixed(c.maint,0))+' كيلو كالوري في اليوم، وحصة التثبيت '+FX(fixed(c.hold,0))+' جم، وحصتك '+FX(fixed(c.ration,0))+' جم، والفرق '+FX(fixed(c.bal,0))+' كيلو كالوري، يعني '+FX(fixed(c.ch,1))+' جم في اليوم.',
@@ -94,7 +94,7 @@
     var list=[6,8,10,12,14], tr=[];
     list.forEach(function(p){
       var r=rationG(s.w,p), b=balanceKcal(r,s.e,c.maint), ch=changeG(b,s.tis);
-      tr.push([{t:pc(p,0),hl:Math.abs(p-s.r)<0.01},{t:gU(r),n:1},{t:kcU(r*s.e),n:1},{t:kcU(b),n:1},{t:(ch>=0?'+':'−')+gU(Math.abs(ch),1),n:1}]);
+      tr.push([{t:pc(p,0),hl:Math.abs(p-s.r)<0.01},{t:gU(r),n:1},{t:kcU(r*s.e),n:1},{t:kcU(b),n:1},{t:LTR((ch>=0?'+':'−')+fmt(Math.abs(ch),1))+' '+T('g','جم'),n:1}]);
     });
     wrapR.innerHTML = table([T('Ration','الحصة'),T('Grams a day','جم في اليوم'),T('Energy','طاقة'),T('Balance','الفرق'),T('Weight a day','الوزن في اليوم')],tr);
   }
