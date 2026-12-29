@@ -19,6 +19,7 @@
   function lockU(v,d){ var one=Math.abs(v-1)<1e-9; return uv(v, L()==='ar'?(one?'قفل':'أقفال'):(one?'lock':'locks'), d==null?0:d); }
   function pairU(v,d){ var one=Math.abs(v-1)<1e-9; return uv(v, L()==='ar'?(one?'زوج':'أزواج'):(one?'pair':'pairs'), d==null?1:d); }
   function chanceTxt(c){ return c>=0.9995 ? T('certain','أكيدة') : pc(c*100,1); }
+  function LTR(x){ return '\u2066'+x+'\u2069'; }
 
   /*MATH-START*/
   function rawSpace(cuts, depths){ return Math.pow(depths, cuts); }
@@ -79,17 +80,17 @@
     var c=calc(s);
     outS.innerHTML = verdict('v-ok', T('The space','المساحة'),
         T('A '+q(s.cuts,0)+' cut key on '+q(s.depths,0)+' depths has '+q(c.raw,0)+' bittings, and a MACS of '+q(s.macs,0)+' leaves '+q(c.valid,0)+': '+pc(c.share,1)+' of the space.',
-          'مفتاح '+q(s.cuts,0)+' تعريكة على '+q(s.depths,0)+' عمق عنده '+q(c.raw,0)+' تعريقة، وMACS بـ'+q(s.macs,0)+' بيسيب '+q(c.valid,0)+': '+pc(c.share,1)+' من المساحة.'),
+          'مفتاح '+q(s.cuts,0)+' تعريقة على '+q(s.depths,0)+' أعماق عنده '+q(c.raw,0)+' تعريقة، وMACS بـ'+q(s.macs,0)+' بيسيب '+q(c.valid,0)+': '+pc(c.share,1)+' من المساحة.'),
         T('The rule costs you '+pc(100-c.share,0)+' of the combinations, which is the part most people never count. Raising the MACS gives combinations back and makes the lock easier to turn into: at a MACS of '+q(s.macs+1,0)+' the same key has '+q(validSpace(s.cuts,s.depths,s.macs+1),0)+' usable bittings.',
           'القاعدة بتاخد منك '+pc(100-c.share,0)+' من التركيبات، وده الجزء اللي معظم الناس مش بتحسبه. ورفع MACS بيرجّع تركيبات وبيخلي القفل أسهل في الفتح: على MACS '+q(s.macs+1,0)+' نفس المفتاح عنده '+q(validSpace(s.cuts,s.depths,s.macs+1),0)+' تعريقة صالحة.'))
       + kpis([
-        [T('The power','الأس'), q(c.raw,0), q(s.depths,0)+'^'+q(s.cuts,0)],
+        [T('The power','الأس'), q(c.raw,0), LTR(q(s.depths,0)+'^'+q(s.cuts,0))],
         [T('Real space','المساحة الحقيقية'), q(c.valid,0), pc(c.share,1)+T(' of it',' منها')],
         [T('Lost to the rule','اللي راح بالقاعدة'), q(c.raw-c.valid,0), T('bittings','تعريقة')],
         [T('Half a chance','فرصة النص'), keyU(c.half,0), T('before a repeat','قبل التطابق')]
       ]);
     noteS.textContent = T('With your numbers: '+q(s.depths,0)+'^'+q(s.cuts,0)+' = '+q(c.raw,0)+'. Counting every cut against its neighbour with a step of '+q(s.macs,0)+' or less leaves '+q(c.valid,0)+' bittings, which is '+q(c.share,1)+'% of the power.',
-      'بأرقامك: '+q(s.depths,0)+'^'+q(s.cuts,0)+' = '+q(c.raw,0)+'. وعد كل تعريقة جنب اللي بعدها بفرق '+q(s.macs,0)+' أو أقل بيسيب '+q(c.valid,0)+' تعريقة، وده '+q(c.share,1)+'% من الأس.');
+      'بأرقامك: '+LTR(q(s.depths,0)+'^'+q(s.cuts,0)+' = '+q(c.raw,0))+'. وعد كل تعريقة جنب اللي بعدها بفرق '+q(s.macs,0)+' أو أقل بيسيب '+q(c.valid,0)+' تعريقة، وده '+q(c.share,1)+'% من الأس.');
     var rows=[
       [{t:T('Cuts','التعريقات'),hl:true},{t:q(s.cuts,0),n:1}],
       [{t:T('Depths','الأعماق')},{t:q(s.depths,0),n:1}],
@@ -122,7 +123,7 @@
         [T('Half a chance','فرصة النص'), keyU(c.half,0), T('of the space','من المساحة')]
       ]);
     noteK.textContent = T('With your numbers: pairs = '+q(s.keys,0)+' × '+q(s.keys-1,0)+' ÷ (2 × '+q(c.valid,0)+') = '+q(c.pairs,2)+'. Chance = 1 − e^(−'+q(c.pairs,2)+') = '+(c.chance>=0.9995?'as good as 1':q(c.chance*100,1)+'%')+'.',
-      'بأرقامك: الأزواج = '+q(s.keys,0)+' × '+q(s.keys-1,0)+' ÷ (2 × '+q(c.valid,0)+') = '+q(c.pairs,2)+'. والفرصة = 1 − e^(−'+q(c.pairs,2)+') = '+(c.chance>=0.9995?'قريبة من 1':q(c.chance*100,1)+'%')+'.');
+      'بأرقامك: الأزواج = '+LTR(q(s.keys,0)+' × '+q(s.keys-1,0)+' ÷ (2 × '+q(c.valid,0)+') = '+q(c.pairs,2))+'. والفرصة = '+LTR('1 − e^(−'+q(c.pairs,2)+')')+' = '+(c.chance>=0.9995?'قريبة من 1':q(c.chance*100,1)+'%')+'.');
     var list=[25,50,100,200,500], kr=[];
     list.forEach(function(k){
       kr.push([{t:keyU(k,0),hl:Math.abs(k-s.keys)<0.01},{t:pairU(expectedPairs(k,c.valid),2),n:1},{t:chanceTxt(chanceOfPair(k,c.valid)),n:1},{t:q(c.valid/k,0),n:1}]);
@@ -135,8 +136,8 @@
     outY.innerHTML = verdict(c.lockShare>10?'v-warn':'v-ok', T('The system','النظام'),
         T(q(s.locks,0)+' locks take '+pc(c.lockShare,1)+' of the space, so about '+pairU(c.lockPairs,1)+' of them open each other: the chance is '+chanceTxt(c.lockChance)+'.',
           q(s.locks,0)+' قفل بياخدوا '+pc(c.lockShare,1)+' من المساحة، يعني حوالي '+pairU(c.lockPairs,1)+' منهم بيفتحوا على بعض: والفرصة '+chanceTxt(c.lockChance)+'.'),
-        T('The fix is one more cut, not a lecture: the same '+lockU(s.locks,0)+' on '+q(s.cuts+1,0)+' cuts sit in '+q(validSpace(s.cuts+1,s.depths,s.macs),0)+' bittings and the half chance moves to '+keyU(keysForHalf(validSpace(s.cuts+1,s.depths,s.macs)),0)+'. That is what to ask for when a system grows past a couple of hundred doors.',
-          'الحل تعريقة زيادة مش محاضرة: نفس '+lockU(s.locks,0)+' على '+q(s.cuts+1,0)+' تعريقة بيقعدوا في '+q(validSpace(s.cuts+1,s.depths,s.macs),0)+' تعريقة وفرصة النص تتنقل لـ'+keyU(keysForHalf(validSpace(s.cuts+1,s.depths,s.macs)),0)+'. ده اللي تطلبه لما النظام يكبر عن كام مية باب.'))
+        T('The fix is one more cut: the same '+lockU(s.locks,0)+' on '+q(s.cuts+1,0)+' cuts sit in '+q(validSpace(s.cuts+1,s.depths,s.macs),0)+' bittings and the half chance moves to '+keyU(keysForHalf(validSpace(s.cuts+1,s.depths,s.macs)),0)+'. That is what to ask for when a system grows past a couple of hundred doors.',
+          'الحل تعريقة زيادة: نفس '+lockU(s.locks,0)+' على '+q(s.cuts+1,0)+' تعريقات بتقعد في '+q(validSpace(s.cuts+1,s.depths,s.macs),0)+' تعريقة، وفرصة النص تتنقل لـ'+keyU(keysForHalf(validSpace(s.cuts+1,s.depths,s.macs)),0)+'. ده اللي تطلبه لما النظام يكبر عن كام مية باب.'))
       + kpis([
         [T('Locks','الأقفال'), lockU(s.locks,0), T('to key differently','كل واحد بمفتاح')],
         [T('Share of space','نصيب المساحة'), pc(c.lockShare,1), q(c.valid,0)+T(' bittings',' تعريقة')],
