@@ -77,7 +77,7 @@
   function renderRation(s,c){
     var gain=c.ch>=0;
     outR.innerHTML = verdict(gain?'v-warn':'v-ok', T('The ration','الغذاء اليومي'),
-        T('A '+gU(s.w)+' bird burns about '+kcU(c.maint)+' a day, which is '+gU(c.hold)+' of food to hold its weight. You are feeding '+gU(c.ration)+', so the bird '+(gain?'gains':'loses')+' about '+gU(Math.abs(c.ch),1)+' a day.',
+        T((/^(8|11|18|8\d)/.test(fixed(s.w,0))?'An ':'A ')+gU(s.w)+' bird burns about '+kcU(c.maint)+' a day, which is '+gU(c.hold)+' of food to hold its weight. You are feeding '+gU(c.ration)+', so the bird '+(gain?'gains':'loses')+' about '+gU(Math.abs(c.ch),1)+' a day.',
           'صقر '+gU(s.w)+' بيحرق حوالي '+kcU(c.maint)+' في اليوم، يعني '+gU(c.hold)+' أكل عشان وزنه يثبت. وانت بتطعمه '+gU(c.ration)+'، يعني الطير '+(gain?'بيزيد':'بيخس')+' حوالي '+gU(Math.abs(c.ch),1)+' في اليوم.'),
         T('Holding weight takes '+gU(c.hold)+', which is '+pc(c.holdPct)+' of the bird. Your '+pc(s.r,0)+' ration is '+gU(c.ration)+' and carries '+kcU(c.rationKcal)+', against a bill of '+kcU(c.maint)+' a day.',
           'تثبيت الوزن بياخد '+gU(c.hold)+'، يعني '+pc(c.holdPct)+' من وزن الطير. وحصة '+pc(s.r,0)+' عندك هي '+gU(c.ration)+' وفيها '+kcU(c.rationKcal)+'، مقابل '+kcU(c.maint)+' احتياج في اليوم.'))
@@ -90,7 +90,7 @@
     noteR.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: الاحتياج '+FX(fixed(c.maint,0))+' كيلو كالوري في اليوم، وحصة التثبيت '+FX(fixed(c.hold,0))+' جم، وحصتك '+FX(fixed(c.ration,0))+' جم، والفرق '+FX(fixed(c.bal,0))+' كيلو كالوري، يعني '+FX(fixed(c.ch,1))+' جم في اليوم.',
           'BMR 78.3 × '+fixed(s.w/1000,3)+'^0.734 = '+fixed(c.bmr,1)+' kcal · × '+fixed(s.af,1)+' = '+fixed(c.maint,1)+' kcal/day · holding '+fixed(c.maint,1)+' ÷ '+fixed(s.e,1)+' = '+fixed(c.hold,1)+' g · your ration '+fixed(s.w,0)+' × '+fixed(s.r,0)+'% = '+fixed(c.ration,1)+' g = '+fixed(c.rationKcal,1)+' kcal · balance '+fixed(c.bal,1)+' ÷ '+fixed(s.tis,1)+' = '+fixed(c.ch,2)+' g/day')
-      : 'With your numbers: BMR = 78.3 × '+LTR(fixed(s.w/1000,3))+'^0.734 = '+LTR(fixed(c.bmr,1))+' kcal. Maintenance = '+LTR(fixed(c.bmr,1))+' × '+LTR(fixed(s.af,1))+' = '+LTR(fixed(c.maint,1))+' kcal. Holding ration = '+LTR(fixed(c.maint,1))+' ÷ '+LTR(fixed(s.e,1))+' = '+LTR(fixed(c.hold,1))+' g. Your ration = '+LTR(fixed(c.ration,1))+' g, which is '+LTR(fixed(c.rationKcal,1))+' kcal, so the balance is '+LTR(fixed(c.bal,1))+' kcal and the bird moves '+LTR(fixed(c.ch,2))+' g a day.';
+      : 'With your numbers: BMR = 78.3 × '+LTR(fixed(s.w/1000,3))+'^0.734 = '+LTR(fixed(c.bmr,1))+' kcal. Maintenance = '+LTR(fixed(c.bmr,1))+' × '+LTR(fixed(s.af,1))+' = '+LTR(fixed(c.maint,1))+' kcal. Holding ration = '+LTR(fixed(c.maint,1))+' ÷ '+LTR(fixed(s.e,1))+' = '+LTR(fixed(c.hold,1))+' g. Your ration = '+LTR(fixed(c.ration,1))+' g, which is '+LTR(fixed(c.rationKcal,1))+' kcal, so the balance is '+LTR(fixed(c.bal,1).replace('-','−'))+' kcal and the bird moves '+LTR(fixed(c.ch,2))+' g a day.';
     var list=[6,8,10,12,14], tr=[];
     list.forEach(function(p){
       var r=rationG(s.w,p), b=balanceKcal(r,s.e,c.maint), ch=changeG(b,s.tis);
