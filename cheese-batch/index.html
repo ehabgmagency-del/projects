@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheese batch · kilos from litres, and what a kilo costs</title>
+<meta name="title-en" data-title-en="Cheese batch · kilos from litres, and what a kilo costs" data-title-ar="دفعة الجبنة · كيلو من لتر، والكيلو بيتكلف كام">
+<meta name="description" content="Free dairy calculator: the cheese and whey a batch of milk gives at your yield, what the batch costs a kilo once the milk, the culture and your hours are counted, and the milk an order needs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/cheese-batch/">
+<meta property="og:title" content="Cheese batch: litres to kilos to money">
+<meta property="og:description" content="The cheese a batch gives, what a kilo costs, and the milk an order needs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/cheese-batch/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cheese batch","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Cheese and whey from a batch of milk at your yield, the cost of a kilo once milk, culture and hours are counted, and the milk an order needs.","url":"https://ehabgmagency-del.github.io/projects/cheese-batch/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many kilos of cheese does 100 litres of milk make?","acceptedAnswer":{"@type":"Answer","text":"At a 10 per cent yield, about 10.3 kilos, because 100 litres of milk weighs 103 kilos. Hard cheese runs 9 to 11 per cent, soft cheese 14 to 18, and yogurt close to 100."}},
+{"@type":"Question","name":"Why does the yield matter more than the price of rennet?","acceptedAnswer":{"@type":"Answer","text":"Because the milk is about 94 per cent of what a batch costs. One point of yield is roughly 10 per cent more cheese from the same milk, while the culture and rennet are a few per cent of the money."}},
+{"@type":"Question","name":"How much milk do I need for 20 kilos of cheese?","acceptedAnswer":{"@type":"Answer","text":"Divide the cheese by the yield of a litre of milk. At 10 per cent, a litre gives 103 grams, so 20 kilos needs about 194 litres."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Litres in, kilos out: what a batch of cheese really costs" data-ar="لتر داخل وكيلو خارج: دفعة الجبنة بتتكلف كام">Litres in, kilos out: what a batch of cheese really costs</h1>
+  <p class="sub" data-en="A vat of milk becomes a much smaller pile of cheese, and the whole business lives in that ratio. Get the yield right and you know the kilos before you start, the cost of a kilo before you sell, and how much milk an order takes. Get it wrong and you find out at the end of a long day, with the whey already down the drain." data-ar="حلّة اللبن بتبقى كوم جبنة أصغر بكتير، والشغل كله عايش في النسبة دي. لو النسبة مظبوطة تعرف الكيلوات قبل ما تبدأ، وتكلفة الكيلو قبل ما تبيع، واللبن اللي الطلب محتاجه. ولو غلط تعرف في آخر يوم طويل والشرش راح في البلاعه.">A vat of milk becomes a much smaller pile of cheese, and the whole business lives in that ratio. Get the yield right and you know the kilos before you start, the cost of a kilo before you sell, and how much milk an order takes. Get it wrong and you find out at the end of a long day, with the whey already down the drain.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="litres" data-en="Milk (litres)" data-ar="اللبن (لتر)">Milk (litres)</label><input type="number" id="litres" value="100" min="5" max="5000" step="5"></div>
+      <div class="field"><label for="price" data-en="Milk a litre" data-ar="سعر اللتر">Milk a litre</label><input type="number" id="price" value="22" min="1" max="200" step="1"></div>
+      <div class="field"><label for="yield" data-en="Yield (%)" data-ar="النسبة (%)">Yield (%)</label><input type="number" id="yield" value="10" min="3" max="60" step="0.5"></div>
+      <div class="field"><label for="culture" data-en="Culture and rennet a batch" data-ar="الخميرة والمنفحة للدفعة">Culture and rennet a batch</label><input type="number" id="culture" value="60" min="0" max="2000" step="10"></div>
+      <div class="field"><label for="hours" data-en="Hours of work" data-ar="ساعات الشغل">Hours of work</label><input type="number" id="hours" value="2" min="0" max="48" step="0.5"></div>
+      <div class="field"><label for="rate" data-en="Your hour" data-ar="سعر ساعتك">Your hour</label><input type="number" id="rate" value="40" min="0" max="1000" step="5"></div>
+      <div class="field"><label for="sell" data-en="Cheese a kilo" data-ar="سعر كيلو الجبنة">Cheese a kilo</label><input type="number" id="sell" value="320" min="10" max="3000" step="10"></div>
+      <div class="field"><label for="target" data-en="Kilos in the order" data-ar="كيلوات في الطلب">Kilos in the order</label><input type="number" id="target" value="20" min="1" max="2000" step="1"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="batch" aria-pressed="true" data-en="The batch" data-ar="الدفعة">The batch</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الفلوس">The money</button>
+      <button data-tab="order" aria-pressed="false" data-en="The order" data-ar="الطلب">The order</button>
+    </div>
+
+    <div id="pane-batch">
+      <p class="hint" data-en="Milk is about 1.03 kilos a litre, and the yield is the share of that weight that ends up as cheese. Everything else leaves as whey, which is water, lactose and the whey proteins. The yield is the one number you should take from your own vat: hard cheese runs about 9 to 11 per cent, soft cheese 14 to 18, and yogurt close to 100 because nothing is drained away." data-ar="اللبن حوالي 1.03 كجم للتر، والنسبة هي الجزء اللي بيطلع جبنة من الوزن ده. والباقي كله بيطلع شرش: ماية ولاكتوز وبروتين الشرش. والنسبة دي هي الرقم اللي تاخده من الحلّة بتاعتك: الجبنة الصلبة 9-11%، والطرية 14-18%، والزبادي قريب من 100% لأن مفيش حاجة بتتصفّى.">Milk is about 1.03 kilos a litre, and the yield is the share of that weight that ends up as cheese. Everything else leaves as whey, which is water, lactose and the whey proteins. The yield is the one number you should take from your own vat: hard cheese runs about 9 to 11 per cent, soft cheese 14 to 18, and yogurt close to 100 because nothing is drained away.</p>
+      <div class="out" id="out-batch"></div>
+      <p class="note" id="note-batch"></p>
+      <div class="tbl-wrap" id="wrap-batch"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="The batch costs the milk, the culture and rennet, and your hours. Split it by the kilos of cheese and you have the only number that matters when someone asks for a price. The milk is usually the overwhelming part of it, which is why the yield is worth more than any discount on the small things." data-ar="الدفعة بتتكلف اللبن والخميرة والمنفحة وساعاتك. واقسمها على كيلوات الجبنة يطلعلك الرقم الوحيد المهم لما حد يسأل على سعر. واللبن عادةً هو الجزء الأكبر بكتير، وعشان كده النسبة أهم من أي خصم على الحاجات الصغيرة.">The batch costs the milk, the culture and rennet, and your hours. Split it by the kilos of cheese and you have the only number that matters when someone asks for a price. The milk is usually the overwhelming part of it, which is why the yield is worth more than any discount on the small things.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+
+    <div id="pane-order" hidden>
+      <p class="hint" data-en="Work backwards from the kilos you promised. A litre of milk gives 1.03 kilos times the yield, so the litres you need are the kilos divided by that. The fixed costs, the culture and the hours, then spread over more cheese as the batch grows, which is why the cost a kilo falls and never quite settles." data-ar="امشي بالعكس من الكيلوات اللي وعدت بيها. اللتر بيدي 1.03 كجم × النسبة، فاللترات اللي محتاجها هي الكيلوات ÷ ده. والتكاليف الثابتة، الخميرة والساعات، بتتوزع على جبنة أكتر كل ما الدفعة تكبر، وعشان كده التكلفة للكيلو بتقل ومبتستقرش أبداً.">Work backwards from the kilos you promised. A litre of milk gives 1.03 kilos times the yield, so the litres you need are the kilos divided by that. The fixed costs, the culture and the hours, then spread over more cheese as the batch grows, which is why the cost a kilo falls and never quite settles.</p>
+      <div class="out" id="out-order"></div>
+      <p class="note" id="note-order"></p>
+      <div class="tbl-wrap" id="wrap-order"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Milk is 1.03 kilos a litre, so 100 litres is 103 kilos. At a 10 per cent yield that is 10.3 kilos of cheese and 92.7 kilos of whey, which is the part nobody wants to hear on the day: nine tenths of what you carried in leaves as liquid. That is normal, and it is why the yield is worth chasing. One point of yield is about 10 per cent more cheese from the same milk, which at these numbers is a kilo of cheese from nothing but a better vat." data-ar="اللبن 1.03 كجم للتر، فـ100 لتر يعني 103 كجم. وعلى نسبة 10% ده 10.3 كجم جبنة و92.7 كجم شرش، وده الجزء اللي محدش بيحب يسمعه يوم الشغل: تسعة أعشار اللي دخلت بتطلع سايلة. وده طبيعي، وعشان كده النسبة تستاهل تتعب عليها. نقطة واحدة في النسبة يعني جبنة أكتر بحوالي 10% من نفس اللبن، وده بالأرقام دي كيلو جبنة من مفيش غير حلّة أحسن.">Milk is 1.03 kilos a litre, so 100 litres is 103 kilos. At a 10 per cent yield that is 10.3 kilos of cheese and 92.7 kilos of whey, which is the part nobody wants to hear on the day: nine tenths of what you carried in leaves as liquid. That is normal, and it is why the yield is worth chasing. One point of yield is about 10 per cent more cheese from the same milk, which at these numbers is a kilo of cheese from nothing but a better vat.</p>
+    <p data-en="The milk is 2,200, the culture and rennet 60, and two hours at 40 is 80, so the batch is 2,340 for 10.3 kilos, which is 227.18 a kilo. At 320 a kilo it leaves 92.82 a kilo and 956 on the batch, 29 per cent of the price. The milk is 94 per cent of the cost, so a penny saved on rennet is worth nothing next to a point of yield, and a penny lost on the milk price is worth ten." data-ar="اللبن 2,200 والخميرة والمنفحة 60 وساعتين على 40 يعني 80، فالدفعة 2,340 لـ10.3 كجم، يعني 227.18 للكيلو. وعلى 320 للكيلو بيسيب 92.82 للكيلو و956 على الدفعة، 29% من السعر. واللبن 94% من التكلفة، فقرش توفره في المنفحة ميسواش حاجة جنب نقطة في النسبة، وقرض بيضيع في سعر اللبن بيساوي عشرة.">The milk is 2,200, the culture and rennet 60, and two hours at 40 is 80, so the batch is 2,340 for 10.3 kilos, which is 227.18 a kilo. At 320 a kilo it leaves 92.82 a kilo and 956 on the batch, 29 per cent of the price. The milk is 94 per cent of the cost, so a penny saved on rennet is worth nothing next to a point of yield, and a penny lost on the milk price is worth ten.</p>
+    <p data-en="A 20 kilo order needs 194.17 litres, because 20 divided by 1.03 times 0.10 is 194.17. The cost a kilo falls as the batch grows, since the culture and the hours do not: 50 litres is 240.78 a kilo and 500 litres is 216.31, with the same two hours in both. What it leaves out: the whey, which is worth something as feed or as ricotta but not much; salt, moulds, packaging and the cold room; the milk left in the vat and the pipes; and the moisture in the cheese, which the yield already hides, because a wetter cheese weighs more and earns less for the milk it took." data-ar="طلب 20 كجم عايز 194.17 لتر، لأن 20 ÷ (1.03 × 0.10) = 194.17. والتكلفة للكيلو بتقل كل ما الدفعة تكبر، لأن الخميرة والساعات ثابتة: 50 لتر تكلفتها 240.78 للكيلو و500 لتر 216.31، ونفس الساعتين في الاتنين. واللي بتسيبه: الشرش، وليه قيمة كعلف أو ريكوتا بس مش كبيرة؛ والملح والقوالب والتغليف والتلاجة؛ واللبن اللي بيفضل في الحلّة والمواسير؛ والرطوبة في الجبنة، وهي مخفية أصلاً في النسبة، لأن الجبنة الأسخن وزنها أكبر ومكسبها أقل مقابل اللبن اللي خدته.">A 20 kilo order needs 194.17 litres, because 20 divided by 1.03 times 0.10 is 194.17. The cost a kilo falls as the batch grows, since the culture and the hours do not: 50 litres is 240.78 a kilo and 500 litres is 216.31, with the same two hours in both. What it leaves out: the whey, which is worth something as feed or as ricotta but not much; salt, moulds, packaging and the cold room; the milk left in the vat and the pipes; and the moisture in the cheese, which the yield already hides, because a wetter cheese weighs more and earns less for the milk it took.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
