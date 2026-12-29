@@ -1,0 +1,110 @@
+# أدوات EhabGM / EhabGM tools
+
+> حاسبات عربية وإنجليزية مجانية من EhabGM (مطبعة واستوديو تصميم في حلوان، القاهرة). كل رقم بيتحسب جوه المتصفح، مفيش تسجيل ومفيش رفع بيانات.
+> Free Arabic and English calculators from EhabGM, a print and design studio in Helwan, Cairo. Every number is computed in the browser; no signup, nothing uploaded.
+
+المالك / Owner: Ehab Mohamed (EhabGM Agency) — https://www.ehabgmagency.online
+اللغات / Languages: ar, en
+عدد الأدوات / Tools: 80
+
+## مية وكهربا / Water & power
+- [حاسبة استهلاك الأجهزة](https://ehabgmagency-del.github.io/projects/appliance-cost/): الجهاز بيسحب كام كيلوواط في الشهر وبيكلف كام في الفاتورة.
+- [حاسبة التبريد](https://ehabgmagency-del.github.io/projects/cold-box/): حجم التبريد المطلوب للغرفة والقدرة الكهربائية اللي محتاجها.
+- [حاسبة المولد](https://ehabgmagency-del.github.io/projects/generator/): مقاس المولد بالكيلوفولت أمبير، بنزينه في الشهر، وتكلفة الكيلوواط.
+- [حاسبة الطاقة الشمسية](https://ehabgmagency-del.github.io/projects/solar-sizing/): كام لوح شمسي محتاج وكام بطارية عشان حمل البيت.
+- [حاسبة عزل الحوائط](https://ehabgmagency-del.github.io/projects/wall-insulation/): قيمة U للحيطة والوفر في الكهربا وسنين رجوع التكلفة.
+- [حاسبة فلتر المية](https://ehabgmagency-del.github.io/projects/water-filter/): الفلتر بيكفي كام لتر وتكلفة اللتر النضيف.
+- [حاسبة السخان](https://ehabgmagency-del.github.io/projects/water-heater/): السخان بياخد قد إيه وكام كيلوواط ساعة وكلفة الشور.
+- [حاسبة منقّي المية](https://ehabgmagency-del.github.io/projects/water-softener/): الراتنج والملح والأيام بين كل تنشيط وتكلفة المتر الناعم.
+- [حاسبة خزان المية](https://ehabgmagency-del.github.io/projects/water-tank/): حجم الخزان اللي يكفي البيت والمضخة المناسبة.
+- [حاسبة طرمبة البئر](https://ehabgmagency-del.github.io/projects/well-pump/): الطرمبة المناسبة للعمق والمسافة وتكلفة الكهربا.
+- [حاسبة مقاس السلك](https://ehabgmagency-del.github.io/projects/wire-size/): مقاس السلك والقطاعة للحمل والمسافة.
+- [حاسبة تجميع المطر](https://ehabgmagency-del.github.io/projects/rain-tank/): مية المطر اللي تتجمع من السطح وحجم الخزان.
+
+## بناء وتشطيب / Building & finishing
+- [حاسبة شباك الألوميتال](https://ehabgmagency-del.github.io/projects/aluminium-window/): كيلو القطاع والزجاج والمصنعية وتكلفة المتر.
+- [حاسبة الطوب والبلوك](https://ehabgmagency-del.github.io/projects/block-wall/): عدد البلوك والأسمنت والرمل وتكلفة المتر.
+- [حاسبة الخرسانة](https://ehabgmagency-del.github.io/projects/concrete-slab/): مية الخلطة والشكاير والرمل والزلط لسقف أو أرضية.
+- [حاسبة الزجاج](https://ehabgmagency-del.github.io/projects/glass-pane/): مساحة الزجاج وتكلفة اللوح والمتر.
+- [حاسبة الجبسوم بورد](https://ehabgmagency-del.github.io/projects/gypsum-ceiling/): الألواح والحديد والسلك والمسامير وتكلفة المتر.
+- [حاسبة الانترلوك](https://ehabgmagency-del.github.io/projects/interlock/): المتر بياخد كام بلاطة، البالات، والرمل وتكلفة المتر.
+- [حاسبة الدهان](https://ehabgmagency-del.github.io/projects/paint-calculator/): لتر الدهان اللي يكفي الأوضة وعدد العلب.
+- [حاسبة دهان الحوائط](https://ehabgmagency-del.github.io/projects/paint-walls/): المساحة والدهان والبرايمر والمصنعية للمتر.
+- [حاسبة عزل السطح](https://ehabgmagency-del.github.io/projects/roof-membrane/): الرولات والبرايمر وتكلفة المتر لعزل السطح.
+- [حاسبة السيراميك](https://ehabgmagency-del.github.io/projects/tile-calculator/): عدد البلاط والكراتين واللزق والترويبة.
+- [حاسبة مجرى الهوا](https://ehabgmagency-del.github.io/projects/duct-air/): مقاس المجرى والسرعة والتصرف للمكيف.
+- [حاسبة المصعد](https://ehabgmagency-del.github.io/projects/lift-sizing/): عدد المصاعد وسرعتها على عدد الأدوار والزحمة.
+- [حاسبة مساحة الأرض](https://ehabgmagency-del.github.io/projects/plot-area/): مساحة القطعة من أطوال أضلاعها والأقطار.
+
+## مطبعة وتصميم / Print & design
+- [حاسبة التجليد](https://ehabgmagency-del.github.io/projects/book-binding/): الفرخ والغلاف والتجليد وتكلفة النسخة.
+- [حاسبة تصوير](https://ehabgmagency-del.github.io/projects/camera-planner/): المسافة والبعد البؤري والدقة للصورة اللي عايزها.
+- [حاسبة تحميل الكراتين](https://ehabgmagency-del.github.io/projects/carton-loading/): الكراتين اللي تدخل في الطبلية أو الكونتنر.
+- [حاسبة وزن الورق](https://ehabgmagency-del.github.io/projects/paper-weight/): الجرام للمتر إلى كيلو في الرزمة وتكلفة الفرخ.
+- [حاسبة تكلفة الطباعة](https://ehabgmagency-del.github.io/projects/print-cost/): الورق والحبر والمصنعية وتكلفة النسخة.
+- [حاسبة مقاس اللافتة](https://ehabgmagency-del.github.io/projects/sign-legibility/): حجم الحرف والمسافة اللي تقرا منها والمساحة.
+- [فحص ملف الطباعة](https://ehabgmagency-del.github.io/printcheck/): تأكد إن ملفك جاهز للطباعة: الدقة والهوامش واللون.
+- [اختيار ورق الطباعة](https://ehabgmagency-del.github.io/stockpicker/): اختار ورق مناسب لشغلك من الوزن واللمعة والاستخدام.
+- [مقاس الاستيكر](https://ehabgmagency-del.github.io/labelsize/): الشيت بياخد كام استيكر ومقاس كل واحد.
+- [مقاسات الفلاير](https://ehabgmagency-del.github.io/flyer-sizes/): مقاسات الفلاير والطيات والتوزيع على الشيت.
+
+## مزرعة وصنعة / Farm & craft
+- [حاسبة الجبنة](https://ehabgmagency-del.github.io/projects/cheese-batch/): لتر اللبن يديك كام كيلو جبنة وتكلفة الكيلو.
+- [حاسبة تكلفة البيض](https://ehabgmagency-del.github.io/projects/egg-cost/): تكلفة البيضة من العلف والدجاج والإنتاج.
+- [حاسبة المزرعة السمكية](https://ehabgmagency-del.github.io/projects/fish-pond/): الحوض بيشيل كام سمكة والعلف وتكلفة كيلو السمك.
+- [حاسبة حصاد العسل](https://ehabgmagency-del.github.io/projects/honey-harvest/): العسل من البراويز وعدد البرطمانات والفلوس.
+- [حاسبة المفرخة](https://ehabgmagency-del.github.io/projects/incubator/): كام كتكوت من البيض والصواني وتكلفة الكتكوت.
+- [حاسبة دباغة الجلد](https://ehabgmagency-del.github.io/projects/leather-tanning/): التانين والملح وأيام الحوض وتكلفة القدم.
+- [حاسبة معصرة الزيتون](https://ehabgmagency-del.github.io/projects/olive-press/): كيلو الزيتون بيدي كام لتر وتكلفة اللتر.
+- [حاسبة ورشة الفخار](https://ehabgmagency-del.github.io/projects/pottery-planner/): الطين والحرق والتكلفة للقطعة.
+- [حاسبة تحميص القهوة](https://ehabgmagency-del.github.io/projects/roast-loss/): البن بيخسر كام في التحميص وتكلفة الكيلو.
+- [حاسبة خلط المبيد](https://ehabgmagency-del.github.io/projects/spray-mix/): المركز والماية وعدد التانكات للرش.
+- [حاسبة تكلفة اللحام](https://ehabgmagency-del.github.io/projects/weld-cost/): السلك والإلكترود والوقت وتكلفة المتر.
+- [حاسبة نظام المفاتيح](https://ehabgmagency-del.github.io/projects/key-bitting/): عدد الاحتمالات والمفاتيح اللي تغطي نظام أقفال.
+- [حاسبة الصابون](https://ehabgmagency-del.github.io/projects/lye-calc/): الصودا والزيت ونسبة الزيادة الآمنة.
+- [حاسبة قماش الخياطة](https://ehabgmagency-del.github.io/projects/fabric-yardage/): أمتار القماش المطلوبة لقطعة من المقاس والباترون.
+- [حاسبة وزن الصقر](https://ehabgmagency-del.github.io/projects/falcon-weight/): غذاء الصقر اليومي والأيام لحد وزن الطيران.
+- [حاسبة مسافات الزرع](https://ehabgmagency-del.github.io/projects/plant-spacing/): عدد الشتلات في المساحة والمسافة بينهم.
+
+## فلوس وشغل / Money & work
+- [حاسبة نقطة التعادل](https://ehabgmagency-del.github.io/projects/break-even/): كام وحدة تبيعها عشان تغطي التكاليف.
+- [حاسبة القرض](https://ehabgmagency-del.github.io/projects/loan-payment/): القسط الشهري وإجمالي الفوايد على المبلغ.
+- [حاسبة أيام العمل](https://ehabgmagency-del.github.io/projects/working-days/): بين تاريخين كام يوم عمل ولو عايز ميعاد بعد كام يوم.
+
+## البيت والأكل / Home & food
+- [حاسبة التكييف](https://ehabgmagency-del.github.io/projects/ac-sizing/): قدرة التكييف بالوحدة اللي تناسب الأوضة والكهربا في الشهر.
+- [حاسبة حوض السمك](https://ehabgmagency-del.github.io/projects/aquarium-planner/): حجم الحوض والسخان والفلتر المناسب.
+- [حاسبة عجين العيش](https://ehabgmagency-del.github.io/projects/bread-dough/): الدقيق والماية والخميرة لعدد الأرغفة.
+- [حاسبة قماش الستائر](https://ehabgmagency-del.github.io/projects/curtain-fabric/): أمتار القماش والتفصيل للشبابيك.
+- [حاسبة أنبوبة البوتاجاز](https://ehabgmagency-del.github.io/projects/gas-cylinder/): الأنبوبة بتقعد قد إيه وتكلفة الطبخ.
+- [حاسبة مقاسات الصواني](https://ehabgmagency-del.github.io/projects/pan-converter/): تحويل مقاس الصينية والكمية والوقت.
+- [حاسبة أكل الحيوانات](https://ehabgmagency-del.github.io/projects/pet-planner/): كمية الأكل اليومية وسعرها للقطة أو الكلب.
+- [حاسبة تجديد الكنب](https://ehabgmagency-del.github.io/projects/sofa-recover/): القماش والإسفنج والمصنعية لتجديد الكنب.
+- [حاسبة مسافة التلفزيون](https://ehabgmagency-del.github.io/projects/tv-distance/): المسافة المناسبة لمقاس الشاشة والدقة.
+- [حاسبة صدى الصوت](https://ehabgmagency-del.github.io/projects/room-reverb/): زمن الصدى ومعالجة الصوت في الأوضة.
+
+## صحة ورياضة / Health & sport
+- [حاسبة نمو الطفل](https://ehabgmagency-del.github.io/projects/kid-growth/): الطول والوزن المتوقع لعمر الطفل.
+- [حاسبة أقصى وزن](https://ehabgmagency-del.github.io/projects/one-rep-max/): أقصى وزن ترفعه مرة واحدة من تكراراتك.
+- [حاسبة السرعة](https://ehabgmagency-del.github.io/projects/pace-calculator/): السرعة والوقت للمسافة اللي بتحب تجريها.
+- [حاسبة النوم](https://ehabgmagency-del.github.io/projects/sleep-planner/): مواعيد النوم والصحى على دورات النوم.
+- [حاسبة النظارة](https://ehabgmagency-del.github.io/projects/lens-power/): قراءة الوصفة وتحويلها لمقاس عدسة.
+- [حاسبة الإحساس بالحرارة](https://ehabgmagency-del.github.io/projects/weather-feels/): الحرارة اللي بتحسها من الحرارة والرطوبة والهوا.
+
+## سفر وعربيات / Travel & cars
+- [حاسبة مرساة المركب](https://ehabgmagency-del.github.io/projects/anchor-rode/): طول الحبل ومسافة السلسلة للرسو الآمن.
+- [حاسبة وصول الطيارة](https://ehabgmagency-del.github.io/projects/flight-arrival/): وصولك بالساعة المحلية وفارق التوقيت.
+- [حاسبة البنزين](https://ehabgmagency-del.github.io/projects/fuel-cost/): تكلفة المشوار واللترات والفرق بين العربيات.
+- [حاسبة تروس الموتوسيكل](https://ehabgmagency-del.github.io/projects/moto-gearing/): التروس والسرعة على كل نقلة.
+- [حاسبة تكلفة الكاوتش](https://ehabgmagency-del.github.io/projects/tyre-cost/): تكلفة الكيلومتر والفرق بين الكاوتش الجديد والمفروز.
+
+## دراسة ونت / Study & web
+- [حاسبة وقت التحميل](https://ehabgmagency-del.github.io/projects/download-time/): الملف بياخد قد إيه على سرعة النت عندك.
+- [حاسبة الدرجة النهائية](https://ehabgmagency-del.github.io/projects/final-grade/): الدرجة اللي محتاجها في الامتحان النهائي.
+- [حاسبة ساعات اللغة](https://ehabgmagency-del.github.io/projects/language-hours/): كام ساعة محتاج توصل لمستوى معين في لغة.
+- [حاسبة تدريب الموسيقى](https://ehabgmagency-del.github.io/projects/music-practice/): خطة تدريب على الآلة بالمقاطع والسرعة.
+- [حاسبة تحويل الوحدات](https://ehabgmagency-del.github.io/projects/unit-switch/): تحويل بين وحدات الطول والوزن والحجم.
+
+## ملاحظات / Notes
+- كل أداة صفحة عربي على /ar/ لما تكون متاحة، والإنجليزي على المسار الأساسي.
+- الأرقام كلها من صيغ مكتوبة في الكود، ومفيش وعود أو أرقام مخترعة.
