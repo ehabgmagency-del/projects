@@ -62,7 +62,10 @@
   }
   function cansText(cans){
     if(!cans.length) return '—';
-    return cans.map(function(c){ return LTR(fmt(c[1],0))+T(' × ',' × ')+LTR(fmt(c[0],0))+T(' L',' لتر'); }).join(' + ');
+    if(L()==='ar'){
+      return cans.map(function(c){ return T('can ','علبة ')+ISOc+fmt(c[0],0)+ISOE+' '+T('L','لتر')+(c[1]>1?' × '+ISOc+fmt(c[1],0)+ISOE:''); }).join(' + ');
+    }
+    return cans.map(function(c){ return LTR(fmt(c[1],0))+' × '+LTR(fmt(c[0],0))+' L'; }).join(' + ');
   }
 
   function calc(s){
