@@ -111,7 +111,7 @@
   function renderJob(s){
     var spc=sheetsPerCopy(s.pages), sheets=jobSheets(s.pages,s.copies,s.waste);
     var reams=Math.ceil(sheets/s.ream), kg=sheets*sheetG(s.w,s.h,s.gsm)/1000;
-    var cost=sheets*perSheet(s.price,s.ream), each=cost/s.copies;
+    var cost=reams*s.price, each=cost/s.copies;
     var big=s.waste>10;
     outJ.innerHTML = verdict(big?'v-warn':'v-ok', T('The job','الشغل'),
         T(q(s.pages,0)+' pages is '+sheetU(spc,0)+' a copy, so '+q(s.copies,0)+' copies is '+sheetU(sheets,0)+' with the waste, which is '+reamU(reams,0)+', '+kgU(kg)+' and '+money(cost)+': '+money(each)+' a copy.',
@@ -124,12 +124,12 @@
         [T('Weight','الوزن'), kgU(kg), T('to move','تتحرك')],
         [T('Paper cost','تكلفة الورق'), money(cost), T('per copy ','للنسخة ')+money(each)]
       ]);
-    noteJ.textContent = T('With your numbers: '+q(s.pages,0)+' ÷ 2 = '+LTR(fixed(spc,0))+' sheets a copy. '+q(s.copies,0)+' × '+LTR(fixed(spc,0))+' = '+LTR(fixed(s.copies*spc,0))+', plus '+pc(s.waste,0)+' = '+LTR(fixed(sheets,0))+'. Reams = '+LTR(fixed(sheets,0))+' ÷ '+q(s.ream,0)+' = '+LTR(fixed(sheets/s.ream,2))+', rounded up to '+LTR(fixed(reams,0))+'. Weight = '+LTR(fixed(sheets,0))+' × '+LTR(fixed(sheetG(s.w,s.h,s.gsm),2))+' g = '+LTR(fixed(kg,2))+' kg. Cost = '+LTR(fixed(sheets,0))+' × '+LTR(fixed(perSheet(s.price,s.ream),2))+' = '+LTR(fixed(cost,2))+'.',
-      'بأرقامك: '+q(s.pages,0)+' ÷ 2 = '+LTR(fixed(spc,0))+' فرخ في النسخة. و'+q(s.copies,0)+' × '+LTR(fixed(spc,0))+' = '+LTR(fixed(s.copies*spc,0))+', وزود '+pc(s.waste,0)+' = '+LTR(fixed(sheets,0))+'. والرزم = '+LTR(fixed(sheets,0))+' ÷ '+q(s.ream,0)+' = '+LTR(fixed(sheets/s.ream,2))+', مقرّبة لفوق '+LTR(fixed(reams,0))+'. والوزن = '+LTR(fixed(sheets,0))+' × '+LTR(fixed(sheetG(s.w,s.h,s.gsm),2))+' جرام = '+LTR(fixed(kg,2))+' كيلو. والتكلفة = '+LTR(fixed(sheets,0))+' × '+LTR(fixed(perSheet(s.price,s.ream),2))+' = '+LTR(fixed(cost,2))+'.');
+    noteJ.textContent = T('With your numbers: '+q(s.pages,0)+' ÷ 2 = '+LTR(fixed(spc,0))+' sheets a copy. '+q(s.copies,0)+' × '+LTR(fixed(spc,0))+' = '+LTR(fixed(s.copies*spc,0))+', plus '+pc(s.waste,0)+' = '+LTR(fixed(sheets,0))+'. Reams = '+LTR(fixed(sheets,0))+' ÷ '+q(s.ream,0)+' = '+LTR(fixed(sheets/s.ream,2))+', rounded up to '+LTR(fixed(reams,0))+'. Weight = '+LTR(fixed(sheets,0))+' × '+LTR(fixed(sheetG(s.w,s.h,s.gsm),2))+' g = '+LTR(fixed(kg,2))+' kg. Cost = '+LTR(fixed(reams,0))+' reams × '+LTR(fixed(s.price,0))+' = '+LTR(fixed(cost,2))+'.',
+      'بأرقامك: '+q(s.pages,0)+' ÷ 2 = '+LTR(fixed(spc,0))+' فرخ في النسخة. و'+q(s.copies,0)+' × '+LTR(fixed(spc,0))+' = '+LTR(fixed(s.copies*spc,0))+', وزود '+pc(s.waste,0)+' = '+LTR(fixed(sheets,0))+'. والرزم = '+LTR(fixed(sheets,0))+' ÷ '+q(s.ream,0)+' = '+LTR(fixed(sheets/s.ream,2))+', مقرّبة لفوق '+LTR(fixed(reams,0))+'. والوزن = '+LTR(fixed(sheets,0))+' × '+LTR(fixed(sheetG(s.w,s.h,s.gsm),2))+' جرام = '+LTR(fixed(kg,2))+' كيلو. والتكلفة = '+LTR(fixed(reams,0))+' رزمة × '+LTR(fixed(s.price,0))+' = '+LTR(fixed(cost,2))+'.');
     var list=[100,250,500,1000,2000], jr=[];
     list.forEach(function(c){
       var sh=jobSheets(s.pages,c,s.waste), rm=Math.ceil(sh/s.ream);
-      var kk=sh*sheetG(s.w,s.h,s.gsm)/1000, co=sh*perSheet(s.price,s.ream);
+      var kk=sh*sheetG(s.w,s.h,s.gsm)/1000, co=rm*s.price;
       jr.push([{t:q(c,0),hl:Math.abs(c-s.copies)<0.01},{t:sheetU(sh,0),n:1},{t:reamU(rm,0),n:1},{t:kgU(kk),n:1},{t:money(co),n:1},{t:money(co/c),n:1}]);
     });
     wrapJ.innerHTML = table([T('Copies','النسخ'),T('Sheets','الفرخ'),T('Reams','الرزم'),T('Weight','الوزن'),T('Paper cost','تكلفة الورق'),T('A copy','النسخة')],jr);
