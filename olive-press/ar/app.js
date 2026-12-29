@@ -51,13 +51,14 @@
     var litres=oilLitres(okg,s.d);
     var bots=bottlesNeeded(litres,s.bot);
     var pressCost=s.o*s.fee;
-    var botCost=bots*s.bp;
+    var botBuy=Math.ceil(bots);
+    var botCost=botBuy*s.bp;
     var oliveCost=s.o*s.op;
     var total=pressCost+botCost+oliveCost;
     var perL=costPerLitre(total,litres);
     var rev=litres*s.sell;
     var margin=rev-total;
-    return {okg:okg, litres:litres, bots:bots, pressCost:pressCost, botCost:botCost, oliveCost:oliveCost, total:total, perL:perL,
+    return {okg:okg, litres:litres, bots:bots, botBuy:botBuy, pressCost:pressCost, botCost:botCost, oliveCost:oliveCost, total:total, perL:perL,
       rev:rev, margin:margin, marginPct:marginPct(margin,rev), per100:litresPer100kg(s.o,litres), oilShare:total>0?pressCost/total*100:0};
   }
 
@@ -99,12 +100,13 @@
       ]);
     noteB.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: '+FX(fixed(c.bots,1))+' إزازة، وتكلفتها '+FX(fixed(c.botCost,0))+' جنيه، والمعصرة '+FX(fixed(c.pressCost,0))+' جنيه.',
-          'litres '+fixed(c.litres,2)+' ÷ '+fixed(s.bot,2)+' = '+fixed(c.bots,2)+' bottles · × '+fixed(s.bp,0)+' = '+fixed(c.botCost,0)+' EGP · pressing '+fixed(s.o,0)+' × '+fixed(s.fee,2)+' = '+fixed(c.pressCost,0)+' EGP')
+          'litres '+fixed(c.litres,2)+' ÷ '+fixed(s.bot,2)+' = '+fixed(c.bots,2)+' bottles, buy '+fixed(c.botBuy,0)+' · × '+fixed(s.bp,0)+' = '+fixed(c.botCost,0)+' EGP · pressing '+fixed(s.o,0)+' × '+fixed(s.fee,2)+' = '+fixed(c.pressCost,0)+' EGP')
       : 'With your numbers: '+LTR(fixed(c.litres,2))+' litres ÷ '+LTR(fixed(s.bot,2))+' = '+LTR(fixed(c.bots,2))+' bottles, which is '+LTR(fixed(c.botCost,0))+' EGP of glass at '+LTR(fixed(s.bp,0))+' each. The pressing is '+LTR(fixed(s.o,0))+' kilos at '+LTR(fixed(s.fee,2))+' = '+LTR(fixed(c.pressCost,0))+' EGP.';
     var list=[0.5,0.75,1,2,5], tr=[];
     list.forEach(function(bz){
       var bn=bottlesNeeded(c.litres,bz);
-      tr.push([{t:lU(bz,2),hl:Math.abs(bz-s.bot)<0.001},{t:botU(Math.ceil(bn)),n:1},{t:money(bn*s.bp),n:1},{t:money((c.total-c.botCost+bn*s.bp)/Math.max(bn,1),2),n:1}]);
+      var buy=Math.ceil(bn), tot2=c.total-c.botCost+buy*s.bp;
+      tr.push([{t:lU(bz,2),hl:Math.abs(bz-s.bot)<0.001},{t:botU(buy),n:1},{t:money(buy*s.bp),n:1},{t:money(tot2/Math.max(buy,1),2),n:1}]);
     });
     wrapB.innerHTML = table([T('Bottle','الإزازة'),T('How many','العدد'),T('Cost','التكلفة'),T('A bottle','الإزازة')],tr);
   }
