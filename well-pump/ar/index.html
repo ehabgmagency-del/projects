@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طرمبة البير · الرفع والماسورة وتكلفة المتر المكعب</title>
+<meta name="title-en" data-title-en="Well pump · the head, the pipe, the cost per cubic metre" data-title-ar="طرمبة البير · الرفع والماسورة وتكلفة المتر المكعب">
+<meta name="description" content="حاسبة الطرمبة: الرفع الكلي من البير للخزان، وفقد الماسورة، ومقاس الطرمبة اللي ينفع، وتكلفة المتر المكعب.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/well-pump/ar/">
+<meta property="og:title" content="طرمبة البير · الرفع والماسورة وتكلفة المتر المكعب">
+<meta property="og:description" content="حاسبة الطرمبة: الرفع الكلي من البير للخزان، وفقد الماسورة، ومقاس الطرمبة اللي ينفع، وتكلفة المتر المكعب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/well-pump/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .note .fx{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .note .fxl{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12.5px;line-height:1.9}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Well pump","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Total head from a well to a tank, friction in the pipe, the motor size, and the cost of a cubic metre.","url":"https://ehabgmagency-del.github.io/projects/well-pump/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"What pump do I need for 3 cubic metres an hour from 20 metres?","acceptedAnswer":{"@type":"Answer","text":"Twenty metres of static lift, 1.88 metres of friction in 40 metres of 32 mm pipe, and 15.3 metres for 1.5 bar is 37.2 metres of head. At 3 cubic metres an hour that is 304 watts of water power, about 0.65 kW at the meter, so a 0.75 kW pump."}},
+{"@type":"Question","name":"What does it cost to pump a cubic metre of water?","acceptedAnswer":{"@type":"Answer","text":"0.65 kW for a third of an hour is 0.217 kilowatt hours a cubic metre, which at 2.20 a unit is 0.48 pounds. Sixty cubic metres a month is 13 kilowatt hours and 28.6 pounds."}},
+{"@type":"Question","name":"What pipe size for 3 cubic metres an hour?","acceptedAnswer":{"@type":"Answer","text":"32 mm carries 3 cubic metres an hour at 1.04 metres a second with 1.71 metres of friction over 40 metres. 25 mm would run at 1.70 metres a second and 5.69 metres of friction, which is three times the loss for the same water."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/well-pump/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/well-pump/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/well-pump/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What pump a well needs" data-ar="البير محتاج طرمبة قد إيه">البير محتاج طرمبة قد إيه</h1>
+  <p class="sub" data-en="A pump is chosen by two numbers, the height it has to push against and the flow you want, and both are arithmetic. The height is the water level, plus the height of the tank, plus the pressure you want at the tap, plus what the pipe itself eats on the way. This adds those up, picks the pipe that keeps the water moving at a sane speed, sizes the motor, and puts a price on the cubic metre." data-ar="الطرمبة بتختار برقمين، الارتفاع اللي بتزق ضده والتصرف اللي عايزه، والاتنين حساب. الارتفاع هو منسوب المية، زائد ارتفاع الخزان، زائد الضغط اللي عايزه عند الحنفية، زائد اللي الماسورة نفسها بتاكله في السكة. الحساب ده بيجمعهم، وبيختار الماسورة اللي تخلي المية ماشية بسرعة معقولة، وبيحدد الموتور، وبيحط سعر للمتر المكعب.">الطرمبة بتختار برقمين، الارتفاع اللي بتزق ضده والتصرف اللي عايزه، والاتنين حساب. الارتفاع هو منسوب المية، زائد ارتفاع الخزان، زائد الضغط اللي عايزه عند الحنفية، زائد اللي الماسورة نفسها بتاكله في السكة. الحساب ده بيجمعهم، وبيختار الماسورة اللي تخلي المية ماشية بسرعة معقولة، وبيحدد الموتور، وبيحط سعر للمتر المكعب.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="flow" data-en="Flow (m³ an hour)" data-ar="التصرف (م³/ساعة)">التصرف (م³/ساعة)</label><input type="number" id="flow" value="3" min="0.5" max="20" step="0.5"></div>
+      <div class="field"><label for="lift" data-en="Static lift (m)" data-ar="الرفع الثابت (م)">الرفع الثابت (م)</label><input type="number" id="lift" value="20" min="2" max="120" step="1"></div>
+      <div class="field"><label for="pressure" data-en="Pressure at the tap (bar)" data-ar="الضغط عند الحنفية (بار)">الضغط عند الحنفية (بار)</label><input type="number" id="pressure" value="1.5" min="0" max="6" step="0.1"></div>
+      <div class="field"><label for="plen" data-en="Pipe length (m)" data-ar="طول الماسورة (م)">طول الماسورة (م)</label><input type="number" id="plen" value="40" min="2" max="500" step="1"></div>
+      <div class="field"><label for="pdia" data-en="Pipe inside diameter (mm)" data-ar="القطر الداخلي (مم)">القطر الداخلي (مم)</label><input type="number" id="pdia" value="32" min="16" max="160" step="1"></div>
+      <div class="field"><label for="mat" data-en="Pipe material" data-ar="مادة الماسورة">مادة الماسورة</label>
+        <select id="mat">
+          <option value="pvc" selected data-en="PVC, smooth (C 140)" data-ar="PVC ناعم (C 140)">PVC ناعم (C 140)</option>
+          <option value="hose" data-en="Lay-flat hose (C 130)" data-ar="خرطوم (C 130)">خرطوم (C 130)</option>
+          <option value="steel" data-en="Galvanised steel (C 120)" data-ar="حديد مجلفن (C 120)">حديد مجلفن (C 120)</option>
+        </select>
+      </div>
+      <div class="field"><label for="price" data-en="Electricity (EGP a kWh)" data-ar="الكهربا (جنيه/ك.و.س)">الكهربا (جنيه/ك.و.س)</label><input type="number" id="price" value="2.2" min="0.5" max="20" step="0.1"></div>
+      <div class="field"><label for="tank" data-en="Tank size (m³)" data-ar="حجم الخزان (م³)">حجم الخزان (م³)</label><input type="number" id="tank" value="2" min="0.2" max="50" step="0.2"></div>
+      <div class="field"><label for="monthly" data-en="Water a month (m³)" data-ar="مية في الشهر (م³)">مية في الشهر (م³)</label><input type="number" id="monthly" value="60" min="1" max="2000" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="head" aria-pressed="true" data-en="The head" data-ar="الرفع">الرفع</button>
+      <button data-tab="pipe" aria-pressed="false" data-en="The pipe" data-ar="الماسورة">الماسورة</button>
+      <button data-tab="cost" aria-pressed="false" data-en="What it costs" data-ar="التكلفة">التكلفة</button>
+    </div>
+
+    <div id="pane-head">
+      <p class="hint" data-en="Head is measured in metres of water, and every metre is 9.81 kilopascals, so 1 bar is 10.2 metres. The static lift is the level the water has to be raised, the friction is what the pipe takes to push it through, and the pressure is what is left for the tap. A pump that lifts the water but leaves nothing for pressure fills a tank slowly and gives a weak shower." data-ar="الرفع بيتقاس بأمتار مية، وكل متر 9.81 كيلوباسكال، فالبار 10.2 متر. الرفع الثابت هو المنسوب اللي المية لازم تترفع له، والاحتكاك هو اللي الماسورة بتاخده لتدفعها، والضغط هو اللي بيفضل للحنفية. والطرمبة اللي بترفع المية وبسيب ضغط صفر بتملا الخزان ببطء وبتدي دش ضعيف.">الرفع بيتقاس بأمتار مية، وكل متر 9.81 كيلوباسكال، فالبار 10.2 متر. الرفع الثابت هو المنسوب اللي المية لازم تترفع له، والاحتكاك هو اللي الماسورة بتاخده لتدفعها، والضغط هو اللي بيفضل للحنفية. والطرمبة اللي بترفع المية وبسيب ضغط صفر بتملا الخزان ببطء وبتدي دش ضعيف.</p>
+      <div class="out" id="out-head"></div>
+      <p class="note" id="note-head"></p>
+      <div class="tbl-wrap" id="wrap-head"></div>
+    </div>
+
+    <div id="pane-pipe" hidden>
+      <p class="hint" data-en="Water in a pipe is a trade: a small pipe is cheaper and slower, a big one is faster and dearer, and the loss goes with the fifth power of the diameter, which is why one size up is worth more than a bigger pump. Somewhere around 1 to 1.5 metres a second is where the loss stays small and the pipe does not hammer when a valve shuts." data-ar="المية في الماسورة مقايضة: ماسورة صغيرة أرخص وأبطأ، وكبيرة أسرع وأغلى، والفقد بيمشي مع القطر أُس خامس، وعشان كده نقلة واحدة لفوق أحسن من طرمبة أكبر. وفي حدود 1 لـ1.5 متر في الثانية الفقد بيفضل صغير والماسورة مش بتخبط لما الحنفية تقفل.">المية في الماسورة مقايضة: ماسورة صغيرة أرخص وأبطأ، وكبيرة أسرع وأغلى، والفقد بيمشي مع القطر أُس خامس، وعشان كده نقلة واحدة لفوق أحسن من طرمبة أكبر. وفي حدود 1 لـ1.5 متر في الثانية الفقد بيفضل صغير والماسورة مش بتخبط لما الحنفية تقفل.</p>
+      <div class="out" id="out-pipe"></div>
+      <p class="note" id="note-pipe"></p>
+      <div class="tbl-wrap" id="wrap-pipe"></div>
+    </div>
+
+    <div id="pane-cost" hidden>
+      <p class="hint" data-en="The electricity is the head times the weight of the water, divided by how well the pump and the motor turn it into height. A small pump of this kind moves about 55 per cent of its power into the water and the motor passes 85 per cent of what it draws, so the meter sees about twice the water power, and that is what you pay for." data-ar="الكهربا هي الرفع في وزن المية، مقسوم على كفاءة الطرمبة والموتور في تحويلها لارتفاع. طرمبة صغيرة زي دي بتحول حوالي 55% من قدرتها للمية والموتور بيمرر 85% من اللي بيسحبه، فالعداد بيشوف حوالي ضعف قدرة المية، وده اللي بتدفعه.">الكهربا هي الرفع في وزن المية، مقسوم على كفاءة الطرمبة والموتور في تحويلها لارتفاع. طرمبة صغيرة زي دي بتحول حوالي 55% من قدرتها للمية والموتور بيمرر 85% من اللي بيسحبه، فالعداد بيشوف حوالي ضعف قدرة المية، وده اللي بتدفعه.</p>
+      <div class="out" id="out-cost"></div>
+      <p class="note" id="note-cost"></p>
+      <div class="tbl-wrap" id="wrap-cost"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="Friction in a pipe is the Hazen-Williams equation, and it needs the flow in cubic metres a second and the diameter in metres, which is where most of the mistakes come from. Three cubic metres an hour is 0.000833 a second, and 32 mm is 0.032 metres. The loss over 40 metres comes out at 1.71 metres, which is 4.27 metres for every 100 metres of pipe, and the same water in a 25 mm pipe loses 5.69 metres, more than three times as much, because the diameter is raised to the power of 4.87." data-ar="الاحتكاك في الماسورة بمعادلة هيزن-ويليامز، ومحتاجة التصرف بالمتر المكعب في الثانية والقطر بالمتر، وهنا أغلب الغلط. تلات متر مكعب في الساعة يعني 0.000833 في الثانية، و32 مم يعني 0.032 متر. والفقد على 40 متر بيطلع 1.70 متر، يعني 4.25 متر لكل 100 متر ماسورة، ونفس المية في ماسورة 25 مم بتفقد 5.65 متر، أكتر من تلات أضعاف، لأن القطر مرفوع أُس 4.87.">الاحتكاك في الماسورة بمعادلة هيزن-ويليامز، ومحتاجة التصرف بالمتر المكعب في الثانية والقطر بالمتر، وهنا أغلب الغلط. تلات متر مكعب في الساعة يعني 0.000833 في الثانية، و32 مم يعني 0.032 متر. والفقد على 40 متر بيطلع 1.70 متر، يعني 4.25 متر لكل 100 متر ماسورة، ونفس المية في ماسورة 25 مم بتفقد 5.65 متر، أكتر من تلات أضعاف، لأن القطر مرفوع أُس 4.87.</p>
+    <p data-en="The head is 20 metres of static lift, plus the friction with 10 per cent added for elbows and valves, plus 15.3 metres for 1.5 bar of pressure, which is 37.2 metres. The power to lift water is the weight of it times the height, so 1,000 kilos a cubic metre times 9.81 times 0.000833 cubic metres a second times 37.2 metres is 304 watts. Divide that by the pump and motor efficiency and the meter draws 0.65 kW, which is why the pump that fits is the next size up, 0.75 kW." data-ar="الرفع هو 20 متر رفع ثابت، زائد الاحتكاك مضاف له 10% للكواعات والمحابس، زائد 15.3 متر مقابل 1.5 بار، يعني 37.2 متر. والقدرة اللازمة لرفع المية هي وزنها في الارتفاع، يعني 1,000 كيلو للمتر المكعب × 9.81 × 0.000833 متر مكعب في الثانية × 37.2 متر = 304 وات. اقسمهم على كفاءة الطرمبة والموتور، والعداد بيسحب 0.65 كيلووات، وعشان كده الطرمبة اللي تنفع هي أول مقاس فوق، 0.75 كيلووات.">الرفع هو 20 متر رفع ثابت، زائد الاحتكاك مضاف له 10% للكواعات والمحابس، زائد 15.3 متر مقابل 1.5 بار، يعني 37.2 متر. والقدرة اللازمة لرفع المية هي وزنها في الارتفاع، يعني 1,000 كيلو للمتر المكعب × 9.81 × 0.000833 متر مكعب في الثانية × 37.2 متر = 304 وات. اقسمهم على كفاءة الطرمبة والموتور، والعداد بيسحب 0.65 كيلووات، وعشان كده الطرمبة اللي تنفع هي أول مقاس فوق، 0.75 كيلووات.</p>
+    <p data-en="The cost is that 0.65 kW running for a third of an hour, which is 0.217 kilowatt hours a cubic metre, and at 2.20 a unit that is 0.48 a cubic metre, or 28.6 a month for sixty. What the arithmetic leaves out: the depth the pump has to sit at and its suction limit, which is about 7 metres and is why deep wells use a submersible; the drawdown of the well itself, because the level falls while the pump runs and the real lift is lower than the resting one; the age of the pipe, because roughness grows; and the hours the pump runs dry, which burn it faster than any of these numbers." data-ar="التكلفة هي 0.65 كيلووات شغالة تلت ساعة، يعني 0.217 كيلووات ساعة للمتر المكعب، وعلى 2.20 للوحدة يبقوا 0.48 للمتر المكعب، أو 28.6 في الشهر لستين متر. واللي الحساب سايبه: العمق اللي الطرمبة تقعد فيه وحد السحب، وهو حوالي 7 متر وعشان كده الآبار العميقة بتستخدم طرمبة غاطسة؛ وهبوط المنسوب في البير نفسه، لأن المنسوب بينزل والطرمبة شغالة والرفع الحقيقي أقل من الساكن؛ وقدم الماسورة، لأن الخشونة بتزيد؛ والساعات اللي الطرمبة بتشتغل فيها على الناشف، ودي بتحرقها أسرع من أي رقم من دول.">التكلفة هي 0.65 كيلووات شغالة تلت ساعة، يعني 0.217 كيلووات ساعة للمتر المكعب، وعلى 2.20 للوحدة يبقوا 0.48 للمتر المكعب، أو 28.6 في الشهر لستين متر. واللي الحساب سايبه: العمق اللي الطرمبة تقعد فيه وحد السحب، وهو حوالي 7 متر وعشان كده الآبار العميقة بتستخدم طرمبة غاطسة؛ وهبوط المنسوب في البير نفسه، لأن المنسوب بينزل والطرمبة شغالة والرفع الحقيقي أقل من الساكن؛ وقدم الماسورة، لأن الخشونة بتزيد؛ والساعات اللي الطرمبة بتشتغل فيها على الناشف، ودي بتحرقها أسرع من أي رقم من دول.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
