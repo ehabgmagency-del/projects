@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyre cost · what a kilometre really costs</title>
+<meta name="title-en" data-title-en="Tyre cost · what a kilometre really costs" data-title-ar="تكلفة الكاوتش · الكيلومتر بيكلف كام فعلاً">
+<meta name="description" content="Free tyre cost calculator: kilometres left on the tread you have, the cost of a kilometre on a new tyre, and what a retread saves against it.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/tyre-cost/">
+<meta property="og:title" content="What a kilometre really costs on a tyre">
+<meta property="og:description" content="Tread left in kilometres, cost a kilometre, and what a retread saves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/tyre-cost/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tyre cost","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Kilometres left on the tread you have, the cost of a kilometre on a new tyre, and what a retread saves against it.","url":"https://ehabgmagency-del.github.io/projects/tyre-cost/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many kilometres are left on 7 mm of tread?","acceptedAnswer":{"@type":"Answer","text":"At 8,000 kilometres for every millimetre, 7 mm down to the 1.6 mm limit is 5.4 mm of usable tread, so 43,200 kilometres, which at 1,500 kilometres a month is about 29 months."}},
+{"@type":"Question","name":"What does a kilometre cost on a tyre?","acceptedAnswer":{"@type":"Answer","text":"A 3,500 tyre plus 200 of fitting, over 51,200 kilometres of tread from new, is 72.27 for every 1,000 kilometres, or about 7 piastres a kilometre. A cheaper tyre that wears faster can cost more per kilometre than an expensive one that lasts."}},
+{"@type":"Question","name":"Is a retread cheaper than a new tyre?","acceptedAnswer":{"@type":"Answer","text":"If a retread costs 1,800 plus 200 of fitting and gives 60 per cent of the life of a new tyre, it is 65.10 for every 1,000 kilometres against 72.27, about 10 per cent cheaper, and only if the casing is sound."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a kilometre really costs on a tyre" data-ar="الكيلومتر بيكلف كام فعلاً على الكاوتش">What a kilometre really costs on a tyre</h1>
+  <p class="sub" data-en="A tyre is not a price, it is a price per kilometre, and the number that decides it is the tread depth you use up before the limit. This turns the tread on the tyre now into kilometres and months, turns a tyre price into a cost a kilometre, and puts a retread against a new tyre on the same measure. The tread numbers are yours to enter; the arithmetic is the same for a car, a van or a truck." data-ar="الكاوتش مش سعر، هو سعر لكل كيلومتر، والرقم اللي بيحدده هو عمق النقشة اللي بتستهلكها قبل الحد. والحساب ده بيحول النقشة اللي على الكاوتش دلوقتي لكيلومترات وشهور، وبيحول سعر الكاوتش لتكلفة الكيلومتر، وبيحط الكاوتش المعاد تصنيعه جنب الجديد على نفس المقياس. وأرقام النقشة إنت اللي بتدخلها؛ والحساب واحد لعربية أو فان أو نقل.">A tyre is not a price, it is a price per kilometre, and the number that decides it is the tread depth you use up before the limit. This turns the tread on the tyre now into kilometres and months, turns a tyre price into a cost a kilometre, and puts a retread against a new tyre on the same measure. The tread numbers are yours to enter; the arithmetic is the same for a car, a van or a truck.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="now" data-en="Tread now (mm)" data-ar="النقشة دلوقتي (مم)">Tread now (mm)</label><input type="number" id="now" value="7" min="0.5" max="30" step="0.5"></div>
+      <div class="field"><label for="fresh" data-en="Tread when new (mm)" data-ar="النقشة وهي جديدة (مم)">Tread when new (mm)</label><input type="number" id="fresh" value="8" min="1" max="30" step="0.5"></div>
+      <div class="field"><label for="limit" data-en="Replace at (mm)" data-ar="التغيير عند (مم)">Replace at (mm)</label><input type="number" id="limit" value="1.6" min="0.5" max="10" step="0.1"></div>
+      <div class="field"><label for="kmmm" data-en="Km per mm of tread" data-ar="كيلومتر لكل مم نقشة">Km per mm of tread</label><input type="number" id="kmmm" value="8000" min="500" max="40000" step="500"></div>
+      <div class="field"><label for="month" data-en="Km a month" data-ar="كيلومتر في الشهر">Km a month</label><input type="number" id="month" value="1500" min="100" max="20000" step="100"></div>
+      <div class="field"><label for="price" data-en="Tyre price (EGP)" data-ar="سعر الكاوتش (جنيه)">Tyre price (EGP)</label><input type="number" id="price" value="3500" min="100" max="200000" step="100"></div>
+      <div class="field"><label for="fit" data-en="Fitting (EGP)" data-ar="التركيب (جنيه)">Fitting (EGP)</label><input type="number" id="fit" value="200" min="0" max="20000" step="50"></div>
+      <div class="field"><label for="retread" data-en="Retread price (EGP)" data-ar="سعر المعاد تصنيعه (جنيه)">Retread price (EGP)</label><input type="number" id="retread" value="1800" min="100" max="200000" step="100"></div>
+      <div class="field"><label for="share" data-en="Retread life (%)" data-ar="عمر المعاد تصنيعه (%)">Retread life (%)</label><input type="number" id="share" value="60" min="10" max="100" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="tread" aria-pressed="true" data-en="The tread" data-ar="النقشة">The tread</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الفلوس">The money</button>
+      <button data-tab="retread" aria-pressed="false" data-en="The retread" data-ar="المعاد تصنيعه">The retread</button>
+    </div>
+
+    <div id="pane-tread">
+      <p class="hint" data-en="Tread wears off at a fairly steady rate, so the depth left is a distance you can estimate. Take the millimetres above the replacement limit, multiply by the kilometres the tyre gives for each millimetre, and you have what is left. Divide by the kilometres you drive in a month and you have the months, which is the number that decides whether this is a problem this year or next." data-ar="النقشة بتتآكل بمعدل ثابت نسبياً، فالعمق اللي فاضل مسافة تقدر تحسبها. خد الملليمترات اللي فوق حد التغيير، اضربها في الكيلومترات اللي الكاوتش بيديها لكل ملليمتر، يطلع لك اللي فاضل. واقسم على الكيلومترات اللي بتعملها في الشهر تطلع الشهور، وهو الرقم اللي بيحدد إذا كانت المشكلة السنة دي ولا السنة الجاية.">Tread wears off at a fairly steady rate, so the depth left is a distance you can estimate. Take the millimetres above the replacement limit, multiply by the kilometres the tyre gives for each millimetre, and you have what is left. Divide by the kilometres you drive in a month and you have the months, which is the number that decides whether this is a problem this year or next.</p>
+      <div class="out" id="out-tread"></div>
+      <p class="note" id="note-tread"></p>
+      <div class="tbl-wrap" id="wrap-tread"></div>
+    </div>
+
+    <div id="pane-money">
+      <p class="hint" data-en="The cost of a tyre is the price plus the fitting, divided by the kilometres it lasts. From new, the kilometres are the tread above the limit times the wear rate, so an 8 mm tyre at 8,000 kilometres a millimetre gives 51,200 kilometres. A cheap tyre that wears faster can lose on the kilometre even though it wins at the counter, and that is the only comparison that matters." data-ar="تكلفة الكاوتش هي السعر + التركيب، مقسومين على الكيلومترات اللي بيعيشها. من جديد، الكيلومترات هي النقشة اللي فوق الحد × معدل الأكل، فكاوتش 8 مم على 8,000 كيلومتر للملليمتر بيدي 51,200 كيلومتر. والكاوتش الرخيص اللي بياكل أسرع ممكن يخسر في الكيلومتر حتى لو كسب على الكاونتر، وده المقارنة الوحيدة اللي تفرق.">The cost of a tyre is the price plus the fitting, divided by the kilometres it lasts. From new, the kilometres are the tread above the limit times the wear rate, so an 8 mm tyre at 8,000 kilometres a millimetre gives 51,200 kilometres. A cheap tyre that wears faster can lose on the kilometre even though it wins at the counter, and that is the only comparison that matters.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+
+    <div id="pane-retread" hidden>
+      <p class="hint" data-en="A retread is a new tread on a used casing, so it costs less and lasts less, and the question is which one costs less a kilometre. The arithmetic is the same, with the retread life entered as a share of a new tyre's life. It is only a real comparison if the casing is sound: a casing with a repair, a bulge or a bad bead is not a saving, it is a bill waiting for the road." data-ar="المعاد تصنيعه نقشة جديدة على هيكل مستعمل، فبيكلف أقل ويعيش أقل، والسؤال هو مين أرخص في الكيلومتر. والحساب واحد، بعمر المعاد تصنيعه كنسبة من عمر الجديد. والمقارنة حقيقية بس لو الهيكل سليم: هيكل فيه لحمة أو بروز أو قاعدة تعبانة مش توفير، ده فاتورة مستنية الطريق.">A retread is a new tread on a used casing, so it costs less and lasts less, and the question is which one costs less a kilometre. The arithmetic is the same, with the retread life entered as a share of a new tyre's life. It is only a real comparison if the casing is sound: a casing with a repair, a bulge or a bad bead is not a saving, it is a bill waiting for the road.</p>
+      <div class="out" id="out-retread"></div>
+      <p class="note" id="note-retread"></p>
+      <div class="tbl-wrap" id="wrap-retread"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Seven millimetres of tread with a 1.6 mm limit is 5.4 mm of usable rubber, and at 8,000 kilometres a millimetre that is 43,200 kilometres, which at 1,500 kilometres a month is about 29 months. The same tyre at 4 mm is 19,200 kilometres and 13 months, so the second half of the tread goes in half the time the first half did: the wear is linear, but the number that matters is what is left, not what was used." data-ar="سبعة ملليمتر نقشة وحد تغيير 1.6 مم يعني 5.4 مم كاوتش قابل للاستهلاك، وعلى 8,000 كيلومتر للملليمتر يبقوا 43,200 كيلومتر، واللي على 1,500 كيلومتر في الشهر يبقوا حوالي 29 شهر. ونفس الكاوتش على 4 مم يبقى 19,200 كيلومتر و13 شهر، فنص النقشة التاني بيروح في نص الوقت اللي راح فيه الأول: الأكل خطي، بس الرقم اللي يهم هو اللي فاضل مش اللي اتاكل.">Seven millimetres of tread with a 1.6 mm limit is 5.4 mm of usable rubber, and at 8,000 kilometres a millimetre that is 43,200 kilometres, which at 1,500 kilometres a month is about 29 months. The same tyre at 4 mm is 19,200 kilometres and 13 months, so the second half of the tread goes in half the time the first half did: the wear is linear, but the number that matters is what is left, not what was used.</p>
+    <p data-en="A 3,500 tyre with 200 of fitting is 3,700, and 8 mm down to 1.6 mm is 6.4 mm, which is 51,200 kilometres, so the tyre is 72.27 for every 1,000 kilometres, about 7 piastres a kilometre. That is the number to compare, not the sticker: a 2,500 tyre that lasts 40,000 kilometres is 67.50 a thousand, so the cheap one wins, and a 2,500 tyre that lasts 30,000 is 90.00, so it loses badly. The sticker tells you nothing until it is divided by the distance." data-ar="كاوتش بـ3,500 و200 تركيب يبقى 3,700، و8 مم لحد 1.6 مم يعني 6.4 مم، واللي يساوي 51,200 كيلومتر، فالكاوتش 72.27 لكل 1,000 كيلومتر، حوالي 7 قروش للكيلومتر. ده الرقم اللي تقارن بيه مش الاستيكر: كاوتش بـ2,500 بيعيش 40,000 كيلومتر يبقى 67.50 للألف، فالرخيص بيكسب، وكاوتش بـ2,500 بيعيش 30,000 يبقى 90.00، فبيخسر جامد. والاستيكر مش بيقول حاجة غير لما تتقسم على المسافة.">A 3,500 tyre with 200 of fitting is 3,700, and 8 mm down to 1.6 mm is 6.4 mm, which is 51,200 kilometres, so the tyre is 72.27 for every 1,000 kilometres, about 7 piastres a kilometre. That is the number to compare, not the sticker: a 2,500 tyre that lasts 40,000 kilometres is 67.50 a thousand, so the cheap one wins, and a 2,500 tyre that lasts 30,000 is 90.00, so it loses badly. The sticker tells you nothing until it is divided by the distance.</p>
+    <p data-en="A retread at 1,800 plus 200 of fitting giving 60 per cent of a new tyre's life is 2,000 over 30,720 kilometres, which is 65.10 a thousand against 72.27: about 10 per cent cheaper, not the half price people expect, because the fitting and the shorter life eat most of the difference. What it leaves out: grip, which is not linear in tread depth and falls off in the wet long before the 1.6 mm limit; the age of the rubber, which cracks before it wears out and is why a low mileage tyre still gets replaced; the axle and the alignment, since a bad one can double the wear on one edge; the load and the heat, which a truck feels far more than a car; and whether the casing is sound, which no arithmetic can tell you." data-ar="المعاد تصنيعه بـ1,800 و200 تركيب وبيدي 60% من عمر الجديد يبقى 2,000 على 30,720 كيلومتر، يعني 65.10 للألف مقابل 72.27: أرخص بحوالي 10%، مش نص السعر اللي الناس بتتوقعه، لأن التركيب والعمر الأقصر بياكلوا معظم الفرق. واللي بتسيبه: التماسك، وهو مش خطي مع عمق النقشة وبيقل في المطرة قبل حد 1.6 مم بكتير؛ وعمر الكاوتش، وبيتشقق قبل ما يخلص وعشان كده كاوتش ماشي قليل بيتغير برضه؛ والمحور والزوايا، لأن محور تعبان ممكن يضاعف الأكل على جنب واحد؛ والحمولة والحرارة، والنقل بيحس بيهم أكتر من العربية؛ وهل الهيكل سليم، وده مفيش حساب يقوله.">A retread at 1,800 plus 200 of fitting giving 60 per cent of a new tyre's life is 2,000 over 30,720 kilometres, which is 65.10 a thousand against 72.27: about 10 per cent cheaper, not the half price people expect, because the fitting and the shorter life eat most of the difference. What it leaves out: grip, which is not linear in tread depth and falls off in the wet long before the 1.6 mm limit; the age of the rubber, which cracks before it wears out and is why a low mileage tyre still gets replaced; the axle and the alignment, since a bad one can double the wear on one edge; the load and the heat, which a truck feels far more than a car; and whether the casing is sound, which no arithmetic can tell you.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
