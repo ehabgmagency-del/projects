@@ -13,7 +13,8 @@
   function LTR(x){ return '\u2066'+x+'\u2069'; }
   function FX(expr){ return '<span class="fx">'+expr+'</span>'; }
   function twoLines(prose,formula){ return '<span class="ar">'+prose+'</span><span class="fxl" dir="ltr">'+formula+'</span>'; }
-  function uv(v,u,d){ var n=fmt(v,d); return /[\u0600-\u06FF]/.test(u) ? ISOc+n+ISOE+' '+u : ISOc+n+' '+u+ISOE; }
+  var PL={cans:'can',boxes:'box',bags:'bag',rolls:'roll',boards:'board',sheets:'sheet',tiles:'tile',blocks:'block',buckets:'bucket',coats:'coat',layers:'layer',showers:'shower',packs:'pack',bars:'bar',pieces:'piece',screws:'screw',sacks:'sack',tubes:'tube',pipes:'pipe',hours:'hour',days:'day',years:'year',rolls_:'roll',pans:'pan',pots:'pot',bottles:'bottle',cartons:'carton',boxes_:'box'};
+  function uv(v,u,d){ var n=fmt(v,d); var uu=(Math.abs(v-1)<1e-9 && PL[u])?PL[u]:u; return /[\u0600-\u06FF]/.test(uu) ? ISOc+n+ISOE+' '+uu : ISOc+n+' '+uu+ISOE; }
   function pc(v,d){ return ISOc+fmt(v,d==null?1:d)+'%'+ISOE; }
   function money(v,d){ return uv(v, T('EGP','جنيه'), d==null?0:d); }
   function m2U(v,d){ return uv(v, T('m²','م²'), d==null?1:d); }
@@ -110,7 +111,7 @@
     noteP.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: البرايمر = '+FX(fixed(c.primer,1))+' لتر، يعني '+FX(fixed(c.cans,0))+' علبة، وبيكلف '+FX(fixed(c.primerCost,0))+' جنيه.',
           'primer '+fixed(s.area,0)+' × '+fixed(s.prate,2)+' = '+fixed(c.primer,1)+' L · cans '+fixed(c.primer,1)+' ÷ '+fixed(s.pcan,0)+' = '+fixed(c.primer/s.pcan,2)+' → '+fixed(c.cans,0)+' · cost '+fixed(c.cans,0)+' × '+fixed(s.pprice,0)+' = '+fixed(c.primerCost,0)+' EGP')
-      : 'With your numbers: primer = '+LTR(fixed(s.area,0))+' × '+LTR(fixed(s.prate,2))+' = '+LTR(fixed(c.primer,1))+' L, so '+LTR(fixed(c.cans,0))+' cans and '+LTR(fixed(c.primerCost,0))+' EGP.';
+      : 'With your numbers: primer = '+LTR(fixed(s.area,0))+' × '+LTR(fixed(s.prate,2))+' = '+LTR(fixed(c.primer,1))+' L, so '+uv(c.cans,'cans',0)+' and '+LTR(fixed(c.primerCost,0))+' EGP.';
     var rates=[0.2,0.3,0.4,0.5], tr=[];
     rates.forEach(function(rt){
       var l=primerLitres(s.area,rt), cn=cansFor(l,s.pcan);

@@ -14,7 +14,8 @@
     return (neg?'-':'')+s;
   }
   function q(v,d){ var s=fmt(v,d); return L()==='ar'?ISOc+s+ISOE:s; }
-  function uv(v,u,d){ var n=fmt(v,d); return /[\u0600-\u06FF]/.test(u) ? ISOc+n+ISOE+' '+u : ISOc+n+' '+u+ISOE; }
+  var PL={cans:'can',boxes:'box',bags:'bag',rolls:'roll',boards:'board',sheets:'sheet',tiles:'tile',blocks:'block',buckets:'bucket',coats:'coat',layers:'layer',showers:'shower',packs:'pack',bars:'bar',pieces:'piece',screws:'screw',sacks:'sack',tubes:'tube',pipes:'pipe',hours:'hour',days:'day',years:'year',rolls_:'roll',pans:'pan',pots:'pot',bottles:'bottle',cartons:'carton',boxes_:'box'};
+  function uv(v,u,d){ var n=fmt(v,d); var uu=(Math.abs(v-1)<1e-9 && PL[u])?PL[u]:u; return /[\u0600-\u06FF]/.test(uu) ? ISOc+n+ISOE+' '+uu : ISOc+n+' '+uu+ISOE; }
   function money(v,d){ return uv(v, L()==='ar'?CUR_AR:CUR_EN, d==null?0:d); }
   function mt(v,d){ return uv(v, L()==='ar'?'متر':'metres', d==null?2:d); }
   function cmu(v,d){ return uv(v, L()==='ar'?'سم':'cm', d==null?0:d); }
@@ -131,7 +132,7 @@
         T('The offcut is '+m2u(off)+', which is '+money(offCost,1)+' of the '+money(fc,1)+' you spend on fabric.','البواقي '+m2u(off)+'، يعني '+money(offCost,1)+' من '+money(fc,1)+' بتوع القماش.'))
       + kpis([
         [T('You buy','بتشتري'), m2u(boughtA), mt(buy,1)+T(' × '+cmu(s.fw),' × '+cmu(s.fw))],
-        [T('The pieces use','القطع بتاخد'), m2u(usedA), q(s.panels,0)+T(' pieces',' قطع')],
+        [T('The pieces use','القطع بتاخد'), m2u(usedA), uv(s.panels,'pieces',0)],
         [T('On the body','على الجسم'), pctu(pct,0), T('of the fabric','من القماش')],
         [T('The offcut costs','البواقي بتكلف'), money(offCost,1), T('of the fabric bill','من فاتورة القماش')]
       ]);

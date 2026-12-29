@@ -15,7 +15,8 @@
     return (neg?'-':'')+s;
   }
   function q(v,d){ var s=fmt(v,d); return L()==='ar'?ISOc+s+ISOE:s; }
-  function uv(v,u,d){ return ISOc+fmt(v,d)+' '+u+ISOE; }
+  var PL={cans:'can',boxes:'box',bags:'bag',rolls:'roll',boards:'board',sheets:'sheet',tiles:'tile',blocks:'block',buckets:'bucket',coats:'coat',layers:'layer',showers:'shower',packs:'pack',bars:'bar',pieces:'piece',screws:'screw',sacks:'sack',tubes:'tube',pipes:'pipe',hours:'hour',days:'day',years:'year',rolls_:'roll',pans:'pan',pots:'pot',bottles:'bottle',cartons:'carton',boxes_:'box'};
+  function uv(v,u,d){ var n=fmt(v,d); var uu=(Math.abs(v-1)<1e-9 && PL[u])?PL[u]:u; return /[\u0600-\u06FF]/.test(uu) ? ISOc+n+ISOE+' '+uu : ISOc+n+' '+uu+ISOE; }
   function money(v,d){ return uv(v, L()==='ar'?CUR_AR:CUR_EN, d==null?0:d); }
   function mA(v){ var r=Math.round(v); return money(v, Math.abs(v-r)<0.005?0:2); }
   function mmU(v,d){ return uv(v, L()==='ar'?'مم':'mm', d==null?1:d); }
@@ -124,7 +125,7 @@
           'الوسم هو اللي بيعمل الشغل كله: '+q(c.leaves,0)+' ورقة على '+mmU(s.cal,2)+' يعني '+mmU(c.block,1)+'، ونفس الصفحات على ورق أتخن تبقى كتاب تاني. والقماش أكبر من اللي باين لأنه بيلف اللوحين والكعب و'+mmU(TURN,0)+' داخلة حوالين.'))
       + kpis([
         [T('Text block','الكتلة'), mmU(c.block,1), q(c.leaves,0)+T(' leaves',' ورقة')],
-        [T('Case spine','كعب الغلاف'), mmU(c.spine,1), mmU(s.board,1)+T(' boards',' ألواح')],
+        [T('Case spine','كعب الغلاف'), mmU(c.spine,1), uv(s.board,'boards',1)],
         [T('Boards','الألواح'), sz(c.bw,c.bh), mmU(s.sq,1)+T(' squares',' زيادة')],
         [T('Cloth a book','قماش الكتاب'), m2U(c.cloth,4), mmU(TURN,0)+T(' turn-in',' داخلة')]
       ]);

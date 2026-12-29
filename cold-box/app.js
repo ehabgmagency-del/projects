@@ -13,9 +13,10 @@
   function LTR(x){ return '\u2066'+x+'\u2069'; }
   function FX(expr){ return '<span class="fx">'+expr+'</span>'; }
   function twoLines(prose,formula){ return '<span class="ar">'+prose+'</span><span class="fxl" dir="ltr">'+formula+'</span>'; }
-  function uv(v,u,d){ return ISOc+fmt(v,d)+' '+u+ISOE; }
+  var PL={cans:'can',boxes:'box',bags:'bag',rolls:'roll',boards:'board',sheets:'sheet',tiles:'tile',blocks:'block',buckets:'bucket',coats:'coat',layers:'layer',showers:'shower',packs:'pack',bars:'bar',pieces:'piece',screws:'screw',sacks:'sack',tubes:'tube',pipes:'pipe',hours:'hour',days:'day',years:'year',rolls_:'roll',pans:'pan',pots:'pot',bottles:'bottle',cartons:'carton',boxes_:'box'};
+  function uv(v,u,d){ var n=fmt(v,d); var uu=(Math.abs(v-1)<1e-9 && PL[u])?PL[u]:u; return /[\u0600-\u06FF]/.test(uu) ? ISOc+n+ISOE+' '+uu : ISOc+n+' '+uu+ISOE; }
   function pc(v,d){ return ISOc+fmt(v,d==null?1:d)+'%'+ISOE; }
-  function money(v,d){ return ISOc+fixed(v,d==null?0:d)+' '+T('EGP','جنيه')+ISOE; }
+  function money(v,d){ return uv(v, T('EGP','جنيه'), d==null?0:d); }
   function mlU(v,d){ return uv(v, T('ml','مل'), d==null?0:d); }
   function kgU(v,d){ return uv(v, T('kg','كجم'), d==null?1:d); }
   function kU(v,d){ return uv(v, T('L','لتر'), d==null?1:d); }

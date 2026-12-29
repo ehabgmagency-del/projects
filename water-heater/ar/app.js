@@ -13,7 +13,8 @@
   function LTR(x){ return '\u2066'+x+'\u2069'; }
   function FX(expr){ return '<span class="fx">'+expr+'</span>'; }
   function twoLines(prose,formula){ return '<span class="ar">'+prose+'</span><span class="fxl" dir="ltr">'+formula+'</span>'; }
-  function uv(v,u,d){ var n=fmt(v,d); return /[\u0600-\u06FF]/.test(u) ? ISOc+n+ISOE+' '+u : ISOc+n+' '+u+ISOE; }
+  var PL={cans:'can',boxes:'box',bags:'bag',rolls:'roll',boards:'board',sheets:'sheet',tiles:'tile',blocks:'block',buckets:'bucket',coats:'coat',layers:'layer',showers:'shower',packs:'pack',bars:'bar',pieces:'piece',screws:'screw',sacks:'sack',tubes:'tube',pipes:'pipe',hours:'hour',days:'day',years:'year',rolls_:'roll',pans:'pan',pots:'pot',bottles:'bottle',cartons:'carton',boxes_:'box'};
+  function uv(v,u,d){ var n=fmt(v,d); var uu=(Math.abs(v-1)<1e-9 && PL[u])?PL[u]:u; return /[\u0600-\u06FF]/.test(uu) ? ISOc+n+ISOE+' '+uu : ISOc+n+' '+uu+ISOE; }
   function pc(v,d){ return ISOc+fmt(v,d==null?1:d)+'%'+ISOE; }
   function money(v,d){ return uv(v, T('EGP','جنيه'), d==null?0:d); }
   function lU(v,d){ return uv(v, T('L','لتر'), d==null?0:d); }
@@ -114,7 +115,7 @@
         [T('Hot water','مية سخنة'), lU(c.hot,0), T('out of the tank','من الخزان')],
         [T('Electricity','كهربا'), kwhU(c.kwhS), T('a shower','للدش')],
         [T('A shower','الدش'), money(c.costS,2), T('at this tariff','على التعريفة')],
-        [T('One tank gives','الخزان بيدي'), LTR(fixed(c.perTank,1))+T(' showers',' دش'), T('at this mix','على الخلط ده')]
+        [T('One tank gives','الخزان بيدي'), uv(c.perTank,'showers',1), T('at this mix','على الخلط ده')]
       ]);
     noteS.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: السخن في الدش = '+FX(fixed(c.hot,0))+' لتر، والكهربا = '+FX(fixed(c.kwhS,2))+' ك.و.س، والدش بـ'+FX(fixed(c.costS,2))+' جنيه.',
