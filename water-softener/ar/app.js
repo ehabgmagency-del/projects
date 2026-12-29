@@ -59,33 +59,34 @@
 
   function calc(s){
     var cap=capacityG(s.resin,s.cap);
+    var usable=cap*s.eff/100;
     var load=loadG(s.use,s.hard);
-    var days=daysBetween(cap,load);
+    var days=daysBetween(usable,load);
     var saltKg=saltPerRegenKg(s.resin,s.saltg);
     var regens=regensPerMonth(days);
     var saltMonth=saltKg*regens;
     var costMonth=saltMonth*s.sprice;
     var m3=m3Between(s.use,days);
     var costM3=m3>0?(saltKg*s.sprice)/m3:0;
-    return {cap:cap, load:load, days:days, saltKg:saltKg, saltEff:saltKg*s.eff/100, regens:regens, saltMonth:saltMonth,
+    return {cap:cap, usable:usable, load:load, days:days, saltKg:saltKg, saltEff:saltKg*s.eff/100, regens:regens, saltMonth:saltMonth,
       costMonth:costMonth, costYear:costMonth*12, m3:m3, costM3:costM3, m3Month:s.use*30/1000};
   }
 
   function renderResin(s,c){
     outR.innerHTML = verdict('v-ok', T('The resin','الراتنج'),
-        T(lU(s.resin,0)+' of resin holds '+gU(c.cap)+' of hardness, and the water brings '+gU(c.load)+' a day, so it goes '+dayU(c.days)+' between regenerations.',
-          lU(s.resin,0)+' راتنج بيشيلوا '+gU(c.cap)+' عسرة، والمية بتجيب '+gU(c.load)+' في اليوم، فبيقعد '+dayU(c.days)+' بين كل تنشيط.'),
+        T(lU(s.resin,0)+' of resin holds '+gU(c.cap)+', and a regeneration at '+pc(s.eff,0)+' leaves '+gU(c.usable)+' of that usable, so at '+gU(c.load)+' a day it goes '+dayU(c.days)+' between regenerations.',
+          lU(s.resin,0)+' راتنج بيشيلوا '+gU(c.cap)+'، والتنشيط على '+pc(s.eff,0)+' بيسيب '+gU(c.usable)+' منهم قابلين للاستخدام، فعلى '+gU(c.load)+' في اليوم بيقعد '+dayU(c.days)+' بين كل تنشيط.'),
         T('The capacity is '+LTR(fixed(s.resin,0))+' litres times '+LTR(fixed(s.cap,0))+' grams, and the load is '+LTR(fixed(s.use,0))+' litres at '+LTR(fixed(s.hard,0))+' milligrams, which is '+LTR(fixed(c.load,0))+' grams a day. Between two regenerations it treats '+m3U(c.m3)+'.',
           'السعة '+LTR(fixed(s.resin,0))+' لتر × '+LTR(fixed(s.cap,0))+' جرام، والحمل '+LTR(fixed(s.use,0))+' لتر على '+LTR(fixed(s.hard,0))+' ملليجرام، يعني '+LTR(fixed(c.load,0))+' جرام في اليوم. وبين كل تنشيط بيعالج '+m3U(c.m3)+'.'))
       + kpis([
-        [T('Capacity','السعة'), gU(c.cap), T('as CaCO₃','كربونات كالسيوم')],
+        [T('Usable capacity','السعة المتاحة'), gU(c.usable), gU(c.cap)+T(' nominal',' اسمي')],
         [T('Coming in','الداخل'), gU(c.load), T('a day','في اليوم')],
         [T('Between salts','بين الملحين'), dayU(c.days), T('at this use','على الاستهلاك ده')],
         [T('Water between','مية بين التنشيطين'), m3U(c.m3), T('softened','ناعمة')]
       ]);
     noteR.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: السعة = '+FX(fixed(c.cap,0))+' جم، والحمل = '+FX(fixed(c.load,0))+' جم في اليوم، يعني '+FX(fixed(c.days,1))+' يوم بين كل تنشيط، و'+FX(fixed(c.m3,1))+' م³ بينهم.',
-          'capacity '+fixed(s.resin,0)+' × '+fixed(s.cap,0)+' = '+fixed(c.cap,0)+' g · load '+fixed(s.use,0)+' × '+fixed(s.hard,0)+' ÷ 1000 = '+fixed(c.load,0)+' g/day · days '+fixed(c.cap,0)+' ÷ '+fixed(c.load,0)+' = '+fixed(c.days,2)+' · water '+fixed(s.use,0)+' × '+fixed(c.days,2)+' ÷ 1000 = '+fixed(c.m3,2)+' m³')
+          'capacity '+fixed(s.resin,0)+' × '+fixed(s.cap,0)+' = '+fixed(c.cap,0)+' g × '+fixed(s.eff/100,2)+' = '+fixed(c.usable,0)+' g usable · load '+fixed(s.use,0)+' × '+fixed(s.hard,0)+' ÷ 1000 = '+fixed(c.load,0)+' g/day · days '+fixed(c.cap,0)+' ÷ '+fixed(c.load,0)+' = '+fixed(c.days,2)+' · water '+fixed(s.use,0)+' × '+fixed(c.days,2)+' ÷ 1000 = '+fixed(c.m3,2)+' m³')
       : 'With your numbers: capacity = '+LTR(fixed(s.resin,0))+' × '+LTR(fixed(s.cap,0))+' = '+LTR(fixed(c.cap,0))+' g. Load = '+LTR(fixed(s.use,0))+' × '+LTR(fixed(s.hard,0))+' ÷ 1000 = '+LTR(fixed(c.load,0))+' g a day. Days = '+LTR(fixed(c.days,2))+'. Water between = '+LTR(fixed(c.m3,2))+' m³.';
     var list=[150,200,300,400,500,600], tr=[];
     list.forEach(function(h){
