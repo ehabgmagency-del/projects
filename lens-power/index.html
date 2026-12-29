@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens power · what a dioptre actually magnifies</title>
+<meta name="title-en" data-title-en="Lens power · what a dioptre actually magnifies" data-title-ar="قوة العدسة · الديوبتر بيكبّر كام فعلاً">
+<meta name="description" content="Free lens calculator: what a dioptre means in focal length and magnification, the reading add you need for a working distance, and what a gap does to two stacked lenses.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/lens-power/">
+<meta property="og:title" content="What a dioptre actually magnifies">
+<meta property="og:description" content="Dioptres, focal length, magnification, reading adds and stacked lenses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/lens-power/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lens power","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"What a dioptre means in focal length and magnification, the reading add you need for a working distance, and what a gap does to two stacked lenses.","url":"https://ehabgmagency-del.github.io/projects/lens-power/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"What does 4 dioptres mean on a magnifier?","acceptedAnswer":{"@type":"Answer","text":"Four dioptres is a focal length of one metre divided by four, which is 250 mm. Held at that distance it makes print look 25 divided by 25, so 1.0 times bigger, and with the eye also working at 25 cm it is 2.0 times. A dioptre is one over the focal length in metres."}},
+{"@type":"Question","name":"What reading add do I need to read at 40 cm?","acceptedAnswer":{"@type":"Answer","text":"If your nearest clear point is 100 cm, reading at 40 cm needs 1 over 0.40 minus 1 over 1.00, which is 2.5 minus 1.0, so +1.5 dioptres. With that add the clear band runs from 40 cm to 67 cm, which is why reading glasses cannot be worn for walking."}},
+{"@type":"Question","name":"Do two magnifiers stacked add up?","acceptedAnswer":{"@type":"Answer","text":"Almost. The powers add and then lose a little for the gap between them: 4 D and 2 D 20 mm apart give 5.84 D rather than 6, because the first lens bends the light before the second one sees it. Touching, they give the full 6 D."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a dioptre actually magnifies" data-ar="الديوبتر بيكبّر كام فعلاً">What a dioptre actually magnifies</h1>
+  <p class="sub" data-en="A lens is sold by its dioptre, and a dioptre is one over the focal length in metres, so the number on the packet already tells you where to hold it and how much bigger things get. The same arithmetic says what add you need to read at the distance you actually work at, and what happens when two lenses sit in front of each other. This is lens arithmetic, not an eye test." data-ar="العدسة بتتباع بالديوبتر، والديوبتر هو واحد على البعد البؤري بالمتر، فالرقم اللي على العلبة بيقولك تحطها فين والدنيا بتكبر قد إيه. ونفس الحساب بيقولك محتاج إضافة قد إيه تقرا على المسافة اللي بتشتغل عليها فعلاً، وإيه اللي بيحصل لما عدستين يقعدوا قدام بعض. ده حساب عدسات، مش كشف نظر.">A lens is sold by its dioptre, and a dioptre is one over the focal length in metres, so the number on the packet already tells you where to hold it and how much bigger things get. The same arithmetic says what add you need to read at the distance you actually work at, and what happens when two lenses sit in front of each other. This is lens arithmetic, not an eye test.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="power" data-en="Lens power (dioptres)" data-ar="قوة العدسة (ديوبتر)">Lens power (dioptres)</label><input type="number" id="power" value="4" min="0.5" max="40" step="0.25"></div>
+      <div class="field"><label for="near" data-en="Your nearest clear point (cm)" data-ar="أقرب نقطة واضحة عندك (سم)">Your nearest clear point (cm)</label><input type="number" id="near" value="100" min="15" max="500" step="5"></div>
+      <div class="field"><label for="want" data-en="Read at (cm)" data-ar="القراية على (سم)">Read at (cm)</label><input type="number" id="want" value="40" min="15" max="200" step="5"></div>
+      <div class="field"><label for="power2" data-en="Second lens (dioptres)" data-ar="العدسة التانية (ديوبتر)">Second lens (dioptres)</label><input type="number" id="power2" value="2" min="0" max="40" step="0.25"></div>
+      <div class="field"><label for="gap" data-en="Gap between them (mm)" data-ar="المسافة بينهم (مم)">Gap between them (mm)</label><input type="number" id="gap" value="20" min="0" max="200" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="lens" aria-pressed="true" data-en="The lens" data-ar="العدسة">The lens</button>
+      <button data-tab="eye" aria-pressed="false" data-en="The eye" data-ar="العين">The eye</button>
+      <button data-tab="pair" aria-pressed="false" data-en="The pair" data-ar="الاتنين">The pair</button>
+    </div>
+
+    <div id="pane-lens">
+      <p class="hint" data-en="A dioptre is one divided by the focal length in metres, so 4 D is 250 mm and 10 D is 100 mm. Hold a lens at its focal length and the print looks 25 divided by that focal length in cm bigger, because you compare it with what the bare eye sees at 25 cm. Hold it closer and let the eye pull in to 25 cm and you get one more than that. Both numbers are shown, because shops quote whichever one sounds bigger." data-ar="الديوبتر هو واحد مقسوم على البعد البؤري بالمتر، يعني 4 ديوبتر = 250 مم و10 ديوبتر = 100 مم. حط العدسة على بعدها البؤري والكتابة بتبان أكبر 25 مقسوم على البعد البؤري بالسم، لأنك بتقارنها باللي العين شايفاه على 25 سم. ولو قربتها وخليت العين تشد لـ25 سم بتاخد واحدة زيادة. الرقمين معروضين، لأن المحلات بتقول الرقم اللي يبان أكبر.">A dioptre is one divided by the focal length in metres, so 4 D is 250 mm and 10 D is 100 mm. Hold a lens at its focal length and the print looks 25 divided by that focal length in cm bigger, because you compare it with what the bare eye sees at 25 cm. Hold it closer and let the eye pull in to 25 cm and you get one more than that. Both numbers are shown, because shops quote whichever one sounds bigger.</p>
+      <div class="out" id="out-lens"></div>
+      <p class="note" id="note-lens"></p>
+      <div class="tbl-wrap" id="wrap-lens"></div>
+    </div>
+
+    <div id="pane-eye" hidden>
+      <p class="hint" data-en="Your nearest clear point is how close you can still focus, and it moves away with age. To read at a distance nearer than that point you add a lens whose power is the difference between one over the reading distance and one over your nearest clear point, both in metres. The add also sets how far away things stay sharp, which is the reason reading glasses blur the room." data-ar="أقرب نقطة واضحة عندك هي أقرب حاجة لسه تقدر تركز عليها، وبتتحرك بعيد مع السن. وعشان تقرا على مسافة أقرب من النقطة دي بتضيف عدسة قوتها الفرق بين واحد على مسافة القراية وواحد على أقرب نقطة واضحة، الاتنين بالمتر. والإضافة كمان بتحدد أبعد مسافة تفضل واضحة، وعشان كده نظارة القراية بتضبب الأوضة.">Your nearest clear point is how close you can still focus, and it moves away with age. To read at a distance nearer than that point you add a lens whose power is the difference between one over the reading distance and one over your nearest clear point, both in metres. The add also sets how far away things stay sharp, which is the reason reading glasses blur the room.</p>
+      <div class="out" id="out-eye"></div>
+      <p class="note" id="note-eye"></p>
+      <div class="tbl-wrap" id="wrap-eye"></div>
+    </div>
+
+    <div id="pane-pair" hidden>
+      <p class="hint" data-en="Two lenses in a row do not simply add: each one bends the light before the next one sees it, so the powers add and then lose a little for the distance between them. Touching, they give the plain sum. A few centimetres apart and the pair is weaker than the label says, which is why a loupe is built as one thick lens rather than two thin ones with air between them." data-ar="عدستين ورا بعض مش بيجمعوا ببساطة: كل واحدة بتكسر النور قبل التانية ما تشوفه، فالقدرات بتتجمع وبعدين تخسر شوية بسبب المسافة بينهم. ولو لازقين في بعض بيدوا المجموع الصافي. ولو بينهم كام سنتيمتر الاتنين أضعف من اللي مكتوب، وعشان كده العدسة المكبّرة بتتعمل عدسة واحدة تخينة مش اتنين رفيعين وبينهم هوا.">Two lenses in a row do not simply add: each one bends the light before the next one sees it, so the powers add and then lose a little for the distance between them. Touching, they give the plain sum. A few centimetres apart and the pair is weaker than the label says, which is why a loupe is built as one thick lens rather than two thin ones with air between them.</p>
+      <div class="out" id="out-pair"></div>
+      <p class="note" id="note-pair"></p>
+      <div class="tbl-wrap" id="wrap-pair"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A dioptre is one over the focal length in metres, so the two things are the same fact written twice: 4 D is 1 ÷ 4 m = 250 mm, and 10 D is 100 mm. Magnification is where people get cheated, because there are two honest conventions. At the focal length the eye is relaxed and the print looks 25 ÷ f bigger, with f in cm, which for 250 mm is 1.0. With the eye pulled in to 25 cm the lens does one more, so 2.0. A shop that sells a 4 D lens as 2× is not lying, and a shop that sells it as 1× is not lying either; they are quoting different conventions." data-ar="الديوبتر واحد على البعد البؤري بالمتر، فالحاجتين نفس الحقيقة مكتوبة مرتين: 4 ديوبتر = 1 ÷ 4 م = 250 مم، و10 ديوبتر = 100 مم. والتكبير هو اللي الناس بتتغش فيه، لأن فيه اصطلاحين أمينين. على البعد البؤري العين مرتاحة والكتابة بتبان أكبر 25 ÷ f، وf بالسم، واللي لـ250 مم تطلع 1.0. ولما العين تقرب لـ25 سم العدسة بتعمل واحدة زيادة، تبقى 2.0. والمحل اللي بيبيع 4 ديوبتر على إنها 2× مش بيكدب، واللي بيبيعها 1× كمان مش بيكدب؛ كل واحد بيقول اصطلاح مختلف.">A dioptre is one over the focal length in metres, so the two things are the same fact written twice: 4 D is 1 ÷ 4 m = 250 mm, and 10 D is 100 mm. Magnification is where people get cheated, because there are two honest conventions. At the focal length the eye is relaxed and the print looks 25 ÷ f bigger, with f in cm, which for 250 mm is 1.0. With the eye pulled in to 25 cm the lens does one more, so 2.0. A shop that sells a 4 D lens as 2× is not lying, and a shop that sells it as 1× is not lying either; they are quoting different conventions.</p>
+    <p data-en="The reading add is a subtraction of powers. A nearest clear point of 100 cm is a power of 1 ÷ 1.00 = 1.0 D, reading at 40 cm needs 1 ÷ 0.40 = 2.5 D, and the difference is +1.5 D. Put that lens on and the nearest clear point comes in to 40 cm, but the farthest clear point comes in to 1 ÷ 1.5 = 67 cm, so the clear band is 27 cm deep and everything past it is soft. That single number explains why readers get taken off for driving and why a stronger add buys a closer read at the cost of a shorter band: at 25 cm the band is 8 cm wide." data-ar="إضافة القراية هي طرح قدرات. أقرب نقطة واضحة 100 سم يعني قدرة 1 ÷ 1.00 = 1.0 ديوبتر، والقراية على 40 سم محتاجة 1 ÷ 0.40 = 2.5 ديوبتر، والفرق +1.5 ديوبتر. لو حطيت العدسة دي أقرب نقطة واضحة تيجي على 40 سم، بس أبعد نقطة واضحة تيجي على 1 ÷ 1.5 = 67 سم، فمدى الوضوح 27 سم وكل اللي بعده مش واضح. والرقم الواحد ده بيفسر ليه بتشيل نظارة القراية قبل السواقة، وليه إضافة أقوى بتجيب قراية أقرب بس بمدى أضيق: على 25 سم المدى 8 سم.">The reading add is a subtraction of powers. A nearest clear point of 100 cm is a power of 1 ÷ 1.00 = 1.0 D, reading at 40 cm needs 1 ÷ 0.40 = 2.5 D, and the difference is +1.5 D. Put that lens on and the nearest clear point comes in to 40 cm, but the farthest clear point comes in to 1 ÷ 1.5 = 67 cm, so the clear band is 27 cm deep and everything past it is soft. That single number explains why readers get taken off for driving and why a stronger add buys a closer read at the cost of a shorter band: at 25 cm the band is 8 cm wide.</p>
+    <p data-en="Stacked lenses follow the same power arithmetic with one correction: the effective power is the two powers added minus the gap in metres times both powers. At 4 D and 2 D the plain sum is 6 D, and 20 mm of air between them costs 0.02 × 4 × 2 = 0.16 D, so the pair is 5.84 D and focuses at 171 mm. What it leaves out: astigmatism, which is a different power in different directions and no single number describes it; the pupil, since a small pupil hides blur and a wide one shows it; the field of view, which shrinks as the power climbs; lens thickness and the distance from the lens to the eye, which change the numbers by a few per cent; and the eye's own focus, which is assumed to reach infinity here. Use it to size a lens or a working distance, then let an optician measure the eye." data-ar="العدسات المتراكبة بتمشي بنفس حساب القدرات مع تصحيح واحد: القدرة الفعلية هي القدرتين مجموعين ناقص المسافة بينهم بالمتر مضروبة في الاتنين. على 4 و2 ديوبتر المجموع الصافي 6 ديوبتر، و20 مم هوا بينهم بيكلفوا 0.02 × 4 × 2 = 0.16 ديوبتر، فالاتنين 5.84 ديوبتر وبيتركزوا على 171 مم. واللي بتسيبه: الاستجماتيزم، وهو قدرة مختلفة في اتجاهات مختلفة ومفيش رقم واحد بيوصفه؛ والبؤبؤ، لأن البؤبؤ الضيق بيخفي الضباب والواسع بيبينه؛ ومجال الرؤية، اللي بيضيق كل ما القدرة تزيد؛ وتخانة العدسة والمسافة بينها وبين العين، وبيغيروا الأرقام بكام في المية؛ وتركيز العين نفسها، واللي مفترض هنا إنه بيوصل لما لا نهاية. استخدمه تحدد عدسة أو مسافة شغل، وبعدين خلي بصريات يقيس العين.">Stacked lenses follow the same power arithmetic with one correction: the effective power is the two powers added minus the gap in metres times both powers. At 4 D and 2 D the plain sum is 6 D, and 20 mm of air between them costs 0.02 × 4 × 2 = 0.16 D, so the pair is 5.84 D and focuses at 171 mm. What it leaves out: astigmatism, which is a different power in different directions and no single number describes it; the pupil, since a small pupil hides blur and a wide one shows it; the field of view, which shrinks as the power climbs; lens thickness and the distance from the lens to the eye, which change the numbers by a few per cent; and the eye's own focus, which is assumed to reach infinity here. Use it to size a lens or a working distance, then let an optician measure the eye.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
