@@ -15,7 +15,7 @@
     return (neg?'-':'')+s;
   }
   function q(v,d){ var s=fmt(v,d); return L()==='ar'?ISOc+s+ISOE:s; }
-  function uv(v,u,d){ return ISOc+fmt(v,d)+' '+u+ISOE; }
+  function uv(v,u,d){ var n=fmt(v,d); return /[\u0600-\u06FF]/.test(u) ? ISOc+n+ISOE+' '+u : ISOc+n+' '+u+ISOE; }
   function money(v,d){ return uv(v, L()==='ar'?CUR_AR:CUR_EN, d==null?0:d); }
   function m2(v,d){ return uv(v, L()==='ar'?'م²':'m²', d==null?1:d); }
   function kg(v,d){ return uv(v, L()==='ar'?'كجم':'kg', d==null?1:d); }
