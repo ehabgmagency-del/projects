@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key bitting · how many keys a lock really has</title>
+<meta name="title-en" data-title-en="Key bitting · how many keys a lock really has" data-title-ar="تعريق المفاتيح · القفل عنده كام مفتاح مختلف فعلاً">
+<meta name="description" content="Free key bitting calculator: the combinations a pin tumbler key has from its cuts and depths, how many survive the MACS rule, and how many keys before two of them open the same lock.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/key-bitting/">
+<meta property="og:title" content="How many different keys a lock really has">
+<meta property="og:description" content="Cuts, depths, the MACS rule and the chance two keys match.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/key-bitting/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Key bitting","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The combinations a pin tumbler key has from its cuts and depths, how many survive the MACS rule, and how many keys before two of them open the same lock.","url":"https://ehabgmagency-del.github.io/projects/key-bitting/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How many different keys can a 5 pin lock have?","acceptedAnswer":{"@type":"Answer","text":"Seven thousand seven hundred and seventy six if every pin has six depths and any combination is allowed, but only 1,748 of those are usable when neighbouring cuts cannot differ by more than 2. That is 22 per cent of the space."}},
+{"@type":"Question","name":"How many keys before two of them are the same?","acceptedAnswer":{"@type":"Answer","text":"On 1,748 usable bittings the chance of a repeat reaches half at about 49 keys, and at 200 keys you should expect about 11 pairs that open each other's locks."}},
+{"@type":"Question","name":"What is MACS on a key?","acceptedAnswer":{"@type":"Answer","text":"The maximum adjacent cut difference: how far two neighbouring cuts are allowed to step. A big step makes a key stiff to turn and easier to pick, so locksmiths cap it, and the cap removes most of the combinations."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many different keys a lock really has" data-ar="القفل عنده كام مفتاح مختلف فعلاً">How many different keys a lock really has</h1>
+  <p class="sub" data-en="A pin tumbler key is a row of cuts, and the number of keys it could be is the depths to the power of the cuts. Then the MACS rule takes most of them away, because two neighbouring cuts are not allowed to step too far. What is left is the real space, and it decides how many keys you can hand out before two of them open the same lock. This is arithmetic on the numbers you enter, not a picking or a security assessment." data-ar="مفتاح البين هو صف تعريقات، وعدد المفاتيح الممكنة هو عدد الأعماق أُس عدد التعريقات. وبعدين قاعدة MACS بتشيل معظمهم، لأن تعريقتين جنب بعض مش مسموح يبقى بينهم فرق كبير. واللي يفضل هو المساحة الحقيقية، وهي اللي بتحدد تقدر تدي كام مفتاح قبل ما اتنين يفتحوا نفس القفل. ده حساب على الأرقام اللي إنت بتدخلها، ومش تقييم أمان ولا تعليم فتح أقفال.">A pin tumbler key is a row of cuts, and the number of keys it could be is the depths to the power of the cuts. Then the MACS rule takes most of them away, because two neighbouring cuts are not allowed to step too far. What is left is the real space, and it decides how many keys you can hand out before two of them open the same lock. This is arithmetic on the numbers you enter, not a picking or a security assessment.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="cuts" data-en="Cuts a key" data-ar="تعريقات المفتاح">Cuts a key</label><input type="number" id="cuts" value="5" min="2" max="12" step="1"></div>
+      <div class="field"><label for="depths" data-en="Depths a cut" data-ar="أعماق التعريقة">Depths a cut</label><input type="number" id="depths" value="6" min="2" max="12" step="1"></div>
+      <div class="field"><label for="macs" data-en="MACS" data-ar="MACS">MACS</label><input type="number" id="macs" value="2" min="0" max="6" step="1"></div>
+      <div class="field"><label for="keys" data-en="Keys in circulation" data-ar="مفاتيح متداولة">Keys in circulation</label><input type="number" id="keys" value="200" min="1" max="100000" step="10"></div>
+      <div class="field"><label for="locks" data-en="Locks in the system" data-ar="أقفال في النظام">Locks in the system</label><input type="number" id="locks" value="200" min="1" max="100000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="space" aria-pressed="true" data-en="The space" data-ar="المساحة">The space</button>
+      <button data-tab="keys" aria-pressed="false" data-en="The keys" data-ar="المفاتيح">The keys</button>
+      <button data-tab="system" aria-pressed="false" data-en="The system" data-ar="النظام">The system</button>
+    </div>
+
+    <div id="pane-space">
+      <p class="hint" data-en="Depths to the power of cuts is every bitting the key could physically be. The MACS rule cuts most of them: it says two neighbouring cuts may only step so far, because a big step makes the key stiff to turn and easier to pick, so a real lockmaker's space is much smaller than the power suggests. This counts the real space exactly, pin by pin, rather than estimating it." data-ar="الأعماق أُس التعريقات هي كل تعريقة ممكن المفتاح يبقى عليها فيزيائياً. وقاعدة MACS بتقص معظمهم: بتقول إن تعريقتين جنب بعض مسموح يبقى بينهم فرق محدود، لأن الفرق الكبير بيخلي المفتاح تقيل في اللف وأسهل في الفتح، فمساحة صانع الأقفال الحقيقية أصغر بكتير من الأس. والحساب ده بيعد المساحة الحقيقية بالظبط، بين بين، مش تقدير.">Depths to the power of cuts is every bitting the key could physically be. The MACS rule cuts most of them: it says two neighbouring cuts may only step so far, because a big step makes the key stiff to turn and easier to pick, so a real lockmaker's space is much smaller than the power suggests. This counts the real space exactly, pin by pin, rather than estimating it.</p>
+      <div class="out" id="out-space"></div>
+      <p class="note" id="note-space"></p>
+      <div class="tbl-wrap" id="wrap-space"></div>
+    </div>
+
+    <div id="pane-keys">
+      <p class="hint" data-en="This is the birthday problem on a key ring: every new key is a draw from the space, and the chance that some two of them match grows with the square of the number of keys, not with the number itself. The pairs shown are the expected number of matching pairs, and the chance is the share of the time at least one pair exists, which is close to one minus e to the minus the pairs." data-ar="دي مسألة عيد الميلاد على حلقة مفاتيح: كل مفتاح جديد سحب من المساحة، وفرصة إن اتنين منهم يتطابقوا بتزيد بمربع عدد المفاتيح مش بالعدد نفسه. والأزواج اللي بتظهر هي عدد الأزواج المتطابقة المتوقع، والفرصة هي نسبة المرات اللي فيها زوج واحد على الأقل، وهي قريبة من واحد ناقص e أُس سالب عدد الأزواج.">This is the birthday problem on a key ring: every new key is a draw from the space, and the chance that some two of them match grows with the square of the number of keys, not with the number itself. The pairs shown are the expected number of matching pairs, and the chance is the share of the time at least one pair exists, which is close to one minus e to the minus the pairs.</p>
+      <div class="out" id="out-keys"></div>
+      <p class="note" id="note-keys"></p>
+      <div class="tbl-wrap" id="wrap-keys"></div>
+    </div>
+
+    <div id="pane-system" hidden>
+      <p class="hint" data-en="A system is a number of locks that must all open with different keys, so it is the same question with the number of locks in place of the keys. If the system takes a big share of the space, two unrelated locks will open each other and nobody will notice until a tenant tries the wrong door. More cuts or more depths is the arithmetic fix, and the table shows what each one buys." data-ar="النظام هو عدد أقفال كلها لازم تفتح بمفاتيح مختلفة، فالسؤال نفسه بعدد الأقفال بدل المفاتيح. ولو النظام خد نصيب كبير من المساحة، قفلين مالهمش علاقة هيفتحوا على بعض ومحدش هيلاحظ غير لما ساكن يجرب باب غلط. وزيادة التعريقات أو الأعماق هي الحل الحسابي، والجدول بيوضح كل واحدة بتجيب إيه.">A system is a number of locks that must all open with different keys, so it is the same question with the number of locks in place of the keys. If the system takes a big share of the space, two unrelated locks will open each other and nobody will notice until a tenant tries the wrong door. More cuts or more depths is the arithmetic fix, and the table shows what each one buys.</p>
+      <div class="out" id="out-system"></div>
+      <p class="note" id="note-system"></p>
+      <div class="tbl-wrap" id="wrap-system"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Five cuts on six depths is 7,776 bittings, and the MACS rule of 2 leaves 1,748 of them: 22 per cent. That is the number people miss, because the power is the number they quote. At 1,748 usable bittings, 200 keys in circulation make about 11 matching pairs, and the chance that at least one pair exists is as good as certain. The chance of a repeat reaches half at 49 keys, which is the square root of the space times a constant, and that is why a key space is judged in the hundreds and not in the thousands." data-ar="خمس تعريقات على ستة أعماق يعني 7,776 تعريقة، وقاعدة MACS بـ2 بتسيب 1,748 منهم: 22%. وده الرقم اللي الناس بتفوته، لأن الأس هو الرقم اللي بيقولوه. وعلى 1,748 تعريقة صالحة، 200 مفتاح متداول بيعملوا حوالي 11 زوج متطابق، وفرصة وجود زوج واحد على الأقل زي ما تكون أكيدة. والفرصة بتوصل للنص عند 49 مفتاح، وهو جذر المساحة × ثابت، وعشان كده مساحة المفاتيح بتتحكم بالمئات مش بالآلاف.">Five cuts on six depths is 7,776 bittings, and the MACS rule of 2 leaves 1,748 of them: 22 per cent. That is the number people miss, because the power is the number they quote. At 1,748 usable bittings, 200 keys in circulation make about 11 matching pairs, and the chance that at least one pair exists is as good as certain. The chance of a repeat reaches half at 49 keys, which is the square root of the space times a constant, and that is why a key space is judged in the hundreds and not in the thousands.</p>
+    <p data-en="The fix is cheap arithmetic. The same 200 keys on a six cut key sit in 7,310 usable bittings and the half chance moves to 101 keys; on seven cuts it is 30,570 and 206 keys. Doubling the depths does less than one more cut, because the cuts multiply and the depths only raise the base. A locksmith who hands out 200 keys on a 5 pin 6 depth profile has not given you 200 different keys, they have given you 200 keys with about 11 pairs that cross." data-ar="والحل حساب رخيص. نفس الـ200 مفتاح على مفتاح 6 تعريقات بيقعدوا في 7,310 تعريقة صالحة والفرصة النصية تتنقل لـ101 مفتاح؛ وعلى 7 تعريقات تبقى 30,570 و206 مفتاح. ومضاعفة الأعماق بتجيب أقل من تعريقة زيادة، لأن التعريقات بتضرب والأعماق بترفع الأساس بس. والصنايعي اللي بيدي 200 مفتاح على بروفايل 5 تعريقات و6 أعماق ميديكش 200 مفتاح مختلف، إده لك 200 مفتاح فيهم حوالي 11 زوج بيتقاطعوا.">The fix is cheap arithmetic. The same 200 keys on a six cut key sit in 7,310 usable bittings and the half chance moves to 101 keys; on seven cuts it is 30,570 and 206 keys. Doubling the depths does less than one more cut, because the cuts multiply and the depths only raise the base. A locksmith who hands out 200 keys on a 5 pin 6 depth profile has not given you 200 different keys, they have given you 200 keys with about 11 pairs that cross.</p>
+    <p data-en="What it leaves out: the profile, the warding and the keyway, which stop most of these keys fitting at all and are the first line of defence; the security pins, the pick resistance and the physical strength of the lock; whether the keys are actually cut at the extremes, since many workshops avoid the deepest and shallowest cuts; and the fact that a master keyed system changes the arithmetic again, because a master key is a key that works on many locks by design. Use this to size a key space, then talk to a locksmith about the profile." data-ar="واللي بتسيبه: البروفايل والزوايا ومجرى المفتاح، ودي بتمنع معظم المفاتيح دي إنها تدخل أصلاً وهي خط الدفاع الأول؛ والبينات الأمنية ومقاومة الفتح وقوة القفل نفسها؛ وهل المفاتيح فعلاً بتتقص على الأطراف، لأن ورش كتير بتتجنب أعمق وأقل تعريقة؛ وإن نظام المفتاح الماستر بيغير الحساب تاني، لأن المفتاح الماستر مفتاح بيفتح أقفال كتير بالتصميم. استخدم ده تحدد مساحة المفاتيح، وبعدين اتكلم مع صنايعي على البروفايل.">What it leaves out: the profile, the warding and the keyway, which stop most of these keys fitting at all and are the first line of defence; the security pins, the pick resistance and the physical strength of the lock; whether the keys are actually cut at the extremes, since many workshops avoid the deepest and shallowest cuts; and the fact that a master keyed system changes the arithmetic again, because a master key is a key that works on many locks by design. Use this to size a key space, then talk to a locksmith about the profile.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
