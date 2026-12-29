@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://ehabgmagency-del.github.io/projects/appliance-cost/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/appliance-cost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/appliance-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/appliance-cost/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/appliance-cost/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/appliance-cost/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/appliance-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/appliance-cost/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/appliance-cost/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/cold-box/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/cold-box/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/cold-box/ar/"/>
@@ -137,7 +144,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/interlock/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/interlock/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/interlock/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/paint-calculator/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/paint-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/paint-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/paint-calculator/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/paint-calculator/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/paint-calculator/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/paint-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/paint-calculator/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/paint-calculator/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/paint-walls/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/paint-walls/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/paint-walls/ar/"/>
@@ -418,8 +432,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/anchor-rode/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/anchor-rode/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/anchor-rode/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/flight-arrival/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/fuel-cost/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/flight-arrival/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/flight-arrival/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/flight-arrival/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/flight-arrival/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/flight-arrival/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/flight-arrival/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/flight-arrival/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/flight-arrival/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/fuel-cost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/fuel-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/fuel-cost/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/fuel-cost/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/fuel-cost/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/fuel-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/fuel-cost/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/fuel-cost/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/moto-gearing/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/moto-gearing/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/moto-gearing/ar/"/>
@@ -468,7 +496,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/gas-cylinder/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/gas-cylinder/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/gas-cylinder/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/pan-converter/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/pan-converter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/pan-converter/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/pan-converter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/pan-converter/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/pan-converter/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/pan-converter/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/pan-converter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/pan-converter/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/pet-planner/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/pet-planner/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/pet-planner/ar/"/>
@@ -527,6 +562,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/unit-switch/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/unit-switch/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/unit-switch/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/plant-spacing/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/plant-spacing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/plant-spacing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/plant-spacing/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/plant-spacing/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/plant-spacing/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/plant-spacing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/plant-spacing/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/plant-spacing/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/</loc></url>
 </urlset>
