@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookbinding · signatures, spine and the case</title>
+<meta name="title-en" data-title-en="Bookbinding · signatures, spine and the case" data-title-ar="تجليد الكتب · الملازم والكعب والغلاف">
+<meta name="description" content="Free bookbinding calculator: the sections a page count folds into, the sheets of paper it takes, the spine width from the paper caliper, the board and cloth sizes for the case, and the cost of a copy.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/book-binding/">
+<meta property="og:title" content="Signatures, spine and case for a book">
+<meta property="og:description" content="Sections, sheets, spine width, boards, cloth and the cost of a copy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/book-binding/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bookbinding calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Sections and sheets from a page count, the spine width from paper caliper, the board and cloth sizes for the case, and the cost of a bound copy.","url":"https://ehabgmagency-del.github.io/projects/book-binding/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How wide is the spine of a 200 page book?","acceptedAnswer":{"@type":"Answer","text":"Two hundred pages is 100 leaves, and at a caliper of 0.1 mm a leaf the text block is 10 mm. A hardback case adds one board on each side, so with 2 mm boards the spine board is 14 mm."}},
+{"@type":"Question","name":"How many sheets of paper is a 200 page book?","acceptedAnswer":{"@type":"Answer","text":"Fifty A4 sheets folded once, because each sheet makes four pages. That is 100 leaves, and at 16 pages a section it folds into 12 full sections and one of 8 pages."}},
+{"@type":"Question","name":"How big do the cover boards need to be?","acceptedAnswer":{"@type":"Answer","text":"The trim size plus the squares on every edge. A 148 by 210 mm page with 3 mm squares takes a 154 by 216 mm board."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Signatures, spine and the case" data-ar="الملازم والكعب والغلاف">Signatures, spine and the case</h1>
+  <p class="sub" data-en="A bound book is a page count turned into sections, a stack of leaves measured into a spine, and boards cut to the page with a square all round. Put in your page count, your paper and your trim size, and you get the sections, the sheets, the spine width, the board and cloth sizes and what a copy costs. The numbers are computed from yours: the caliper of your paper is the one thing only you can measure." data-ar="الكتاب المجلد هو عدد صفحات بيتحول ملازم، ورصة ورق بتتقاس كعب، وألواح بتتقص على الصفحة بزيادة حوالين. دخّل عدد صفحاتك وورقك ومقاس القص، وتطلعلك الملازم والأفرخ وعرض الكعب ومقاسات الألواح والقماقم وتكلفة النسخة. والأرقام محسوبة من أرقامك: وسُم ورقك هو الحاجة الوحيدة اللي إنت بس اللي تقدر تقيسها.">A bound book is a page count turned into sections, a stack of leaves measured into a spine, and boards cut to the page with a square all round. Put in your page count, your paper and your trim size, and you get the sections, the sheets, the spine width, the board and cloth sizes and what a copy costs. The numbers are computed from yours: the caliper of your paper is the one thing only you can measure.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="pages" data-en="Pages (sides)" data-ar="الصفحات (أوجه)">Pages (sides)</label><input type="number" id="pages" value="200" min="8" max="2000" step="4"></div>
+      <div class="field"><label for="pps" data-en="Pages a section" data-ar="صفحات في الملزمة">Pages a section</label><input type="number" id="pps" value="16" min="4" max="64" step="4"></div>
+      <div class="field"><label for="trimw" data-en="Trim width (mm)" data-ar="عرض القص (مم)">Trim width (mm)</label><input type="number" id="trimw" value="148" min="50" max="500" step="1"></div>
+      <div class="field"><label for="trimh" data-en="Trim height (mm)" data-ar="طول القص (مم)">Trim height (mm)</label><input type="number" id="trimh" value="210" min="50" max="500" step="1"></div>
+      <div class="field"><label for="cal" data-en="Paper a leaf (mm)" data-ar="وسم الورقة (مم)">Paper a leaf (mm)</label><input type="number" id="cal" value="0.1" min="0.03" max="0.5" step="0.01"></div>
+      <div class="field"><label for="squares" data-en="Squares (mm)" data-ar="الزيادة (مم)">Squares (mm)</label><input type="number" id="squares" value="3" min="0" max="12" step="0.5"></div>
+      <div class="field"><label for="board" data-en="Board (mm)" data-ar="اللوح (مم)">Board (mm)</label><input type="number" id="board" value="2" min="0.5" max="6" step="0.5"></div>
+      <div class="field"><label for="sheetprice" data-en="A sheet of paper" data-ar="سعر فرخ الورق">A sheet of paper</label><input type="number" id="sheetprice" value="3" min="0" max="500" step="0.5"></div>
+      <div class="field"><label for="coverm2" data-en="Cover cloth a m²" data-ar="سعر متر القماش">Cover cloth a m²</label><input type="number" id="coverm2" value="250" min="0" max="20000" step="10"></div>
+      <div class="field"><label for="copies" data-en="Copies" data-ar="عدد النسخ">Copies</label><input type="number" id="copies" value="10" min="1" max="5000" step="1"></div>
+      <div class="field"><label for="waste" data-en="Waste (%)" data-ar="الهالك (%)">Waste (%)</label><input type="number" id="waste" value="5" min="0" max="40" step="1"></div>
+      <div class="field"><label for="mins" data-en="Minutes a book" data-ar="دقايق للكتاب">Minutes a book</label><input type="number" id="mins" value="45" min="0" max="1000" step="5"></div>
+      <div class="field"><label for="rate" data-en="Your hour" data-ar="سعر ساعتك">Your hour</label><input type="number" id="rate" value="60" min="0" max="2000" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="sigs" aria-pressed="true" data-en="The signatures" data-ar="الملازم">The signatures</button>
+      <button data-tab="case" aria-pressed="false" data-en="The case" data-ar="الغلاف">The case</button>
+      <button data-tab="run" aria-pressed="false" data-en="The run" data-ar="الدفعة">The run</button>
+    </div>
+
+    <div id="pane-sigs">
+      <p class="hint" data-en="One sheet folded once makes four pages, so the sheets are the pages divided by four and the leaves are the pages divided by two. Sections are the pages divided by the pages a section, rounded up, which almost never comes out even: the last section is thin and that is normal, it is the one that gets the extra endpaper. A section also has to be a multiple of four pages, because folding only gives pages in fours." data-ar="الفرخ المطوي مرة بيعمل أربع صفحات، فالأفرخ هي الصفحات ÷ 4 والأوراق هي الصفحات ÷ 2. والملازم هي الصفحات ÷ صفحات الملزمة مقرّبة لفوق، وده تقريباً عمرو ما يطلع مظبوط: آخر ملزمة بتبقى رفيعة وده عادي، وهي اللي بتاخد الورقة الزيادة. والملزمة كمان لازم تبقى من مضاعفات 4 صفحات، لأن الطي بيدي صفحات بالرباعي بس.">One sheet folded once makes four pages, so the sheets are the pages divided by four and the leaves are the pages divided by two. Sections are the pages divided by the pages a section, rounded up, which almost never comes out even: the last section is thin and that is normal, it is the one that gets the extra endpaper. A section also has to be a multiple of four pages, because folding only gives pages in fours.</p>
+      <div class="out" id="out-sigs"></div>
+      <p class="note" id="note-sigs"></p>
+      <div class="tbl-wrap" id="wrap-sigs"></div>
+    </div>
+
+    <div id="pane-case">
+      <p class="hint" data-en="The text block is the leaves times the caliper of one leaf, and that is the number that decides everything else. A hardback case is that block plus a board on each side, and the boards are the trim size plus a square on every edge. The cloth has to wrap both boards, the spine between them and a turn-in of 15 mm all round, which is why the cloth is much bigger than the book looks." data-ar="الكتلة هي الأوراق × وسم الورقة الواحدة، والرقم ده هو اللي بيحدد كل حاجة بعده. والغلاف المقوى هو الكتلة دي زايد لوح على كل ناحية، والألواح هي مقاس القص زايد الزيادة على كل حرف. والقماش لازم يلف اللوحين والكعب اللي بينهم و15 مم داخلة حوالين، وعشان كده القماش أكبر بكتير من شكل الكتاب.">The text block is the leaves times the caliper of one leaf, and that is the number that decides everything else. A hardback case is that block plus a board on each side, and the boards are the trim size plus a square on every edge. The cloth has to wrap both boards, the spine between them and a turn-in of 15 mm all round, which is why the cloth is much bigger than the book looks.</p>
+      <div class="out" id="out-case"></div>
+      <p class="note" id="note-case"></p>
+      <div class="tbl-wrap" id="wrap-case"></div>
+    </div>
+
+    <div id="pane-run" hidden>
+      <p class="hint" data-en="A run is the sheets for every copy plus the waste, the cloth for every cover, and your hours. Waste is not optional in binding: a mis-folded section, a board cut short and a cloth spoiled are one copy each, so the waste percentage is the honest way to buy paper. The labour is per book and does not fall with the run, which is what makes a bound copy expensive next to a printed one." data-ar="الدفعة هي أفرخ كل نسخة زايد الهالك، وقماش كل غلاف، وساعاتك. والهالك مش اختياري في التجليد: ملزمة اتطوت غلط ولوح اتقص قصير وقماش اتلف كل واحد منهم نسخة، فنسبة الهالك هي الطريقة الأمينة لشراء الورق. والشغل لكل كتاب ومش بيقل مع الدفعة، وده اللي بيخلي النسخة المجلدة غالية جنب المطبوعة.">A run is the sheets for every copy plus the waste, the cloth for every cover, and your hours. Waste is not optional in binding: a mis-folded section, a board cut short and a cloth spoiled are one copy each, so the waste percentage is the honest way to buy paper. The labour is per book and does not fall with the run, which is what makes a bound copy expensive next to a printed one.</p>
+      <div class="out" id="out-run"></div>
+      <p class="note" id="note-run"></p>
+      <div class="tbl-wrap" id="wrap-run"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="Two hundred pages is 100 leaves and 50 A4 sheets folded once, and at 16 pages a section it folds into 12 full sections and one of 8 pages. At a caliper of 0.1 mm a leaf the text block is 10 mm, and a case with 2 mm boards puts 14 mm of board across the spine. The boards are the trim plus the square: 148 by 210 with 3 mm squares is 154 by 216, and the cloth that wraps both boards, the spine and a 15 mm turn-in is 352 by 246 mm, which is 0.0866 of a square metre for a book whose pages are 0.031." data-ar="ميتين صفحة يعني 100 ورقة و50 فرخ A4 مطويين مرة، وعلى 16 صفحة للملزمة بتتطوى 12 ملزمة كاملة وواحدة بـ8 صفحات. وعلى وسم 0.1 مم للورقة الكتلة تبقى 10 مم، والغلاف بألواح 2 مم بيحط 14 مم لوح على الكعب. والألواح هي القص زايد الزيادة: 148 في 210 بزيادة 3 مم تبقى 154 في 216، والقماش اللي بيلف اللوحين والكعب و15 مم داخلة هو 352 في 246 مم، يعني 0.0866 متر مربع لكتاب صفحاته 0.031.">Two hundred pages is 100 leaves and 50 A4 sheets folded once, and at 16 pages a section it folds into 12 full sections and one of 8 pages. At a caliper of 0.1 mm a leaf the text block is 10 mm, and a case with 2 mm boards puts 14 mm of board across the spine. The boards are the trim plus the square: 148 by 210 with 3 mm squares is 154 by 216, and the cloth that wraps both boards, the spine and a 15 mm turn-in is 352 by 246 mm, which is 0.0866 of a square metre for a book whose pages are 0.031.</p>
+    <p data-en="Ten copies is 525 sheets once 5 per cent waste is added, which at 3 a sheet is 1,575 of paper, 216.48 of cloth and 450 of your time at 45 minutes a book: 2,241.48, or 224.15 a copy with the paper 70 per cent of it. The caliper is the whole answer and the one number you have to measure, because a coated sheet and an uncoated one of the same weight are not the same thickness, and a sewn book does not measure the same as a glued one." data-ar="عشر نسخ يعني 525 فرخ بعد ما تضيف 5% هالك، وعلى 3 للفرخ تبقى 1,575 ورق و216.48 قماش و450 وقتك على 45 دقيقة للكتاب: 2,241.48، يعني 224.15 للنسخة والورق 70% منها. والوسم هو الإجابة كلها والرقم الوحيد اللي لازم تقيسه، لأن الفرخ المطلي وغير المطلي من نفس الوزن مش نفس السمك، والكتاب المخيط مش بيتقاس زي الملزوق.">Ten copies is 525 sheets once 5 per cent waste is added, which at 3 a sheet is 1,575 of paper, 216.48 of cloth and 450 of your time at 45 minutes a book: 2,241.48, or 224.15 a copy with the paper 70 per cent of it. The caliper is the whole answer and the one number you have to measure, because a coated sheet and an uncoated one of the same weight are not the same thickness, and a sewn book does not measure the same as a glued one.</p>
+    <p data-en="What it leaves out: the grain direction, which decides whether the book opens flat and fights you if it runs the wrong way; the endpapers, the headbands and the rounding and backing that a sewn book needs; the fact that a thin last section usually gets trimmed down to 4 or 8 pages or padded out to a full one; and the glue, thread and board wastage, which are counted as your waste percentage rather than priced. Measure a leaf with a caliper or stack 20 and divide, and treat the spine as the number to check against a dummy before you cut a hundred boards." data-ar="واللي بتسيبه: اتجاه ألياف الورق، وهو اللي بيحدد إذا كان الكتاب بيفتح مسطح ولا بيقاومك لو مشي في الاتجاه الغلط؛ والأوراق الملونة والشرايط والتدوير والتقوية اللي الكتاب المخيط محتاجها؛ وإن آخر ملزمة رفيعة عادةً بتتقص لـ4 أو 8 صفحات أو بتتزود لملزمة كاملة؛ والغرا والخيط وهالك الألواح، ودي محسوبة في نسبة الهالك بتاعتك مش متسعّرة. وقيس ورقة بوسم أو كدّس 20 واقسم، وخد الكعب كرقم تتأكد منه على نموذج قبل ما تقص مية لوح.">What it leaves out: the grain direction, which decides whether the book opens flat and fights you if it runs the wrong way; the endpapers, the headbands and the rounding and backing that a sewn book needs; the fact that a thin last section usually gets trimmed down to 4 or 8 pages or padded out to a full one; and the glue, thread and board wastage, which are counted as your waste percentage rather than priced. Measure a leaf with a caliper or stack 20 and divide, and treat the spine as the number to check against a dummy before you cut a hundred boards.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
