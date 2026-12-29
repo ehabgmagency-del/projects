@@ -184,7 +184,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/duct-air/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/duct-air/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/duct-air/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/lift-sizing/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/lift-sizing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/lift-sizing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/lift-sizing/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/lift-sizing/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/lift-sizing/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/lift-sizing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/lift-sizing/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/lift-sizing/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/plot-area/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/plot-area/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/plot-area/ar/"/>
@@ -389,7 +396,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/loan-payment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/loan-payment/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/loan-payment/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/working-days/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/working-days/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/working-days/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/working-days/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/working-days/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/working-days/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/working-days/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/working-days/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/working-days/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/kid-growth/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/kid-growth/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/kid-growth/ar/"/>
@@ -398,8 +412,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/kid-growth/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/kid-growth/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/kid-growth/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/one-rep-max/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/pace-calculator/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/one-rep-max/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/one-rep-max/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/one-rep-max/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/one-rep-max/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/one-rep-max/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/one-rep-max/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/one-rep-max/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/one-rep-max/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/pace-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/pace-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/pace-calculator/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/pace-calculator/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/pace-calculator/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/pace-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/pace-calculator/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/pace-calculator/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/sleep-planner/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/sleep-planner/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/sleep-planner/ar/"/>
@@ -536,8 +564,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/room-reverb/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/room-reverb/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/room-reverb/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/download-time/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/final-grade/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/download-time/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/download-time/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/download-time/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/download-time/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/download-time/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/download-time/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/download-time/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/download-time/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/final-grade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/final-grade/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/final-grade/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/final-grade/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/final-grade/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/final-grade/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/final-grade/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/final-grade/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/language-hours/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/language-hours/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/language-hours/ar/"/>

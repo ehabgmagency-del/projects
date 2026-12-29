@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة أيام العمل · عد وإضافة وعد بالعكس</title>
+<meta name="title-en" data-title-en="Working days calculator · count, add and count back" data-title-ar="حاسبة أيام العمل · اعدّ وأضف وارجع بالتاريخ">
+<meta name="description" content="حاسبة أيام العمل بويك إند على مزاجك: عد أيام العمل بين تاريخين، ولاقي التاريخ بعد عدد أيام عمل من النهارده، وآخر يوم تبدأ فيه عشان تلحق ميعاد.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/working-days/ar/">
+<meta property="og:title" content="حاسبة أيام العمل · عد وإضافة وعد بالعكس">
+<meta property="og:description" content="حاسبة أيام العمل بويك إند على مزاجك: عد أيام العمل بين تاريخين، ولاقي التاريخ بعد عدد أيام عمل من النهارده، وآخر يوم تبدأ فيه عشان تلحق ميعاد.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/working-days/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:34px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);margin:0 0 10px}
+  .chk input{width:16px;height:16px;accent-color:var(--acc)}
+  input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=date]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Working days calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Count working days between two dates with your own weekend, find the date N working days from a start, and the latest start date for a deadline.","url":"https://ehabgmagency-del.github.io/projects/working-days/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"inLanguage": "ar",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "الويك إند الجمعة والسبت؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "في مصر وأغلب الخليج أيوه. وفي أوروبا والأمريكتين السبت والأحد. الحاسبة بتاخد الويك إند كإدخال مش افتراض، فالعد بيطابق البلد اللي الشغل بيحصل فيه."
+}
+},
+{
+"@type": "Question",
+"name": "العد بيشمل أول يوم وآخر يوم؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "انت اللي تختار. الطرفين داخلين افتراضياً، فالاثنين للجمعة يبقى خمسة أيام عمل. اقفل أي طرف والعد يقل واحد، وده اللي عايزه لما بتعد الأيام اللي بين تاريخين مش الأيام اللي عليهم."
+}
+},
+{
+"@type": "Question",
+"name": "الأعياد الرسمية بتتحسب إزاي؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "اكتب كام عيد رسمي واقع في يوم عمل جوه الفترة والحاسبة بتشيلهم. والأعياد اللي بتقع في الويك إند مش محسوبة أصلاً، فمش هتتحسب مرتين."
+}
+}
+]
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/working-days/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/working-days/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/working-days/">
+<!--seo-graph--><script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.ehabgmagency.online/#org", "name": "EhabGM & El7elm", "alternateName": "EhabGM Agency", "url": "https://www.ehabgmagency.online", "founder": {"@id": "https://www.ehabgmagency.online/#ehab"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+201022679250", "contactType": "customer service", "areaServed": "EG"}, "sameAs": ["https://www.ehabgmagency.online"]}, {"@type": "Person", "@id": "https://www.ehabgmagency.online/#ehab", "name": "Ehab Mohamed", "jobTitle": "Founder, EhabGM Agency", "url": "https://www.ehabgmagency.online", "worksFor": {"@id": "https://www.ehabgmagency.online/#org"}}, {"@type": "WebApplication", "name": "Working days calculator · count, add and count back", "alternateName": "حاسبة أيام العمل", "url": "https://ehabgmagency-del.github.io/projects/working-days/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": ["ar", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "بين تاريخين كام يوم عمل ولو عايز ميعاد بعد كام يوم.", "author": {"@id": "https://www.ehabgmagency.online/#ehab"}, "publisher": {"@id": "https://www.ehabgmagency.online/#org"}, "isPartOf": {"@type": "WebSite", "name": "EhabGM tools", "url": "https://ehabgmagency-del.github.io/projects/"}, "about": [{"@type": "WebApplication", "name": "حاسبة نقطة التعادل", "url": "https://ehabgmagency-del.github.io/projects/break-even/"}, {"@type": "WebApplication", "name": "حاسبة القرض", "url": "https://ehabgmagency-del.github.io/projects/loan-payment/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدوات EhabGM", "item": "https://ehabgmagency-del.github.io/projects/"}, {"@type": "ListItem", "position": 2, "name": "فلوس وشغل", "item": "https://ehabgmagency-del.github.io/projects/#money"}, {"@type": "ListItem", "position": 3, "name": "حاسبة أيام العمل", "item": "https://ehabgmagency-del.github.io/projects/working-days/"}]}]}
+</script><!--/seo-graph-->
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many working days is that?" data-ar="ده كام يوم عمل؟">ده كام يوم عمل؟</h1>
+  <p class="sub" data-en="Count the working days between two dates, find the date ten working days from now, or work back from a deadline to the day you have to start. The weekend is yours to set: Friday and Saturday here, Saturday and Sunday there." data-ar="اعدّ أيام العمل بين تاريخين، أو اعرف التاريخ بعد 10 أيام عمل من النهارده، أو ارجع من الموعد النهائي لآخر يوم تقدر تبدأ فيه. الأجازة الأسبوعية انت اللي بتحددها: الجمعة والسبت هنا، والسبت والأحد هناك.">اعدّ أيام العمل بين تاريخين، أو اعرف التاريخ بعد 10 أيام عمل من النهارده، أو ارجع من الموعد النهائي لآخر يوم تقدر تبدأ فيه. الأجازة الأسبوعية انت اللي بتحددها: الجمعة والسبت هنا، والسبت والأحد هناك.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field" id="f-from">
+        <label for="from" data-en="From" data-ar="من">من</label>
+        <input type="date" id="from">
+      </div>
+      <div class="field" id="f-to">
+        <label for="to" data-en="To" data-ar="إلى">إلى</label>
+        <input type="date" id="to">
+      </div>
+      <div class="field" id="f-weekend">
+        <label for="weekend" data-en="Weekend" data-ar="الأجازة الأسبوعية">الأجازة الأسبوعية</label>
+        <select id="weekend">
+          <option value="frisat" data-en="Friday and Saturday" data-ar="الجمعة والسبت">الجمعة والسبت</option>
+          <option value="satsun" data-en="Saturday and Sunday" data-ar="السبت والأحد">السبت والأحد</option>
+          <option value="fri" data-en="Friday only" data-ar="الجمعة بس">الجمعة بس</option>
+          <option value="sun" data-en="Sunday only" data-ar="الأحد بس">الأحد بس</option>
+          <option value="none" data-en="No weekend" data-ar="من غير أجازة">من غير أجازة</option>
+        </select>
+      </div>
+      <div class="field" id="f-holidays">
+        <label for="holidays" data-en="Public holidays on a working day" data-ar="أعياد رسمية في يوم عمل">أعياد رسمية في يوم عمل</label>
+        <input type="number" id="holidays" min="0" step="1" value="0" inputmode="numeric">
+      </div>
+      <div class="field" id="f-hours">
+        <label for="hours" data-en="Working hours per day" data-ar="ساعات العمل في اليوم">ساعات العمل في اليوم</label>
+        <input type="number" id="hours" min="0" step="0.5" value="8" inputmode="decimal">
+      </div>
+      <div class="field" id="f-n">
+        <label for="n" data-en="Working days" data-ar="أيام العمل">أيام العمل</label>
+        <input type="number" id="n" min="1" step="1" value="10" inputmode="numeric">
+      </div>
+      <div class="field" id="f-deadline" hidden>
+        <label for="deadline" data-en="Deadline" data-ar="الموعد النهائي">الموعد النهائي</label>
+        <input type="date" id="deadline">
+      </div>
+    </div>
+    <div id="opts">
+      <label class="chk" id="opt-start"><input type="checkbox" id="incStart" checked><span data-en="Count the first day" data-ar="احسب أول يوم">احسب أول يوم</span></label>
+      <label class="chk" id="opt-end"><input type="checkbox" id="incEnd" checked><span data-en="Count the last day" data-ar="احسب آخر يوم">احسب آخر يوم</span></label>
+      <label class="chk" id="opt-day1" hidden><input type="checkbox" id="countDay1"><span data-en="Count the start date as day one" data-ar="احسب يوم البداية كأول يوم">احسب يوم البداية كأول يوم</span></label>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="The weekend is not the same everywhere" data-ar="الأجازة الأسبوعية مش زي بعضها في كل مكان">الأجازة الأسبوعية مش زي بعضها في كل مكان</h2>
+    <p data-en="A count that assumes Saturday and Sunday is wrong by two days a week in Egypt, and wrong in the other direction for anyone in Europe working with a Cairo office. That is why the weekend is an input here: pick Friday and Saturday, Saturday and Sunday, one day, or none. The rest is counting." data-ar="أي حساب بيفترض إن الأجازة السبت والأحد بيبقى غلط بيومين في الأسبوع في مصر، وغلط في الاتجاه التاني لأي حد في أوروبا بيشتغل مع مكتب في القاهرة. عشان كده الأجازة خانة انت بتحددها: الجمعة والسبت، أو السبت والأحد، أو يوم واحد، أو مفيش. والباقي عدّ.">أي حساب بيفترض إن الأجازة السبت والأحد بيبقى غلط بيومين في الأسبوع في مصر، وغلط في الاتجاه التاني لأي حد في أوروبا بيشتغل مع مكتب في القاهرة. عشان كده الأجازة خانة انت بتحددها: الجمعة والسبت، أو السبت والأحد، أو يوم واحد، أو مفيش. والباقي عدّ.</p>
+
+    <h2 style="margin-top:26px" data-en="Including the ends changes the answer by two" data-ar="حساب الطرفين بيفرق يومين">حساب الطرفين بيفرق يومين</h2>
+    <p data-en="“Monday to Friday” is five working days if you count both ends, and three if you count the days strictly between them. Both are correct answers to different questions, and the difference is exactly where most deadline arguments come from. Both switches are here so you can say which one you mean." data-ar="«من الاثنين للجمعة» خمس أيام عمل لو حسبت الطرفين، وتلاتة لو حسبت الأيام اللي بينهم بس. الاتنين صح لسؤالين مختلفين، والفرق ده بالظبط هو مصدر أغلب خلافات المواعيد. المفتاحين موجودين عشان تحدد انت قصدك إيه.">«من الاثنين للجمعة» خمس أيام عمل لو حسبت الطرفين، وتلاتة لو حسبت الأيام اللي بينهم بس. الاتنين صح لسؤالين مختلفين، والفرق ده بالظبط هو مصدر أغلب خلافات المواعيد. المفتاحين موجودين عشان تحدد انت قصدك إيه.</p>
+
+    <h2 style="margin-top:26px" data-en="What it does not know" data-ar="الأداة مش عارفاها إيه">الأداة مش عارفاها إيه</h2>
+    <ul>
+      <li data-en="Which holidays your country actually takes, and any that move with the moon. Put the number in yourself; the calculator subtracts what you tell it." data-ar="أنهي أعياد بلدك بتاخدها فعلًا، وأي عيد بيتحرك مع القمر. اكتب العدد بنفسك، والأداة بتخصم اللي انت قلته.">أنهي أعياد بلدك بتاخدها فعلًا، وأي عيد بيتحرك مع القمر. اكتب العدد بنفسك، والأداة بتخصم اللي انت قلته.</li>
+      <li data-en="Half days, shift work and overtime. A working day here is a whole day; if the work is three quarters of a day, count the hours instead." data-ar="أنصاف الأيام والشيفتات والإضافي. يوم العمل هنا يوم كامل؛ لو الشغل تلات أرباع يوم، احسب بالساعات.">أنصاف الأيام والشيفتات والإضافي. يوم العمل هنا يوم كامل؛ لو الشغل تلات أرباع يوم، احسب بالساعات.</li>
+      <li data-en="How long the work takes. Ten working days is a calendar fact; whether ten days is enough for the job is a different question." data-ar="الشغل بياخد قد إيه. عشرة أيام عمل حقيقة في التقويم؛ إن العشرة كفاية للشغل ده سؤال تاني.">الشغل بياخد قد إيه. عشرة أيام عمل حقيقة في التقويم؛ إن العشرة كفاية للشغل ده سؤال تاني.</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">أسئلة بتتكرر</h2>
+    <p><b data-en="Why does adding days sometimes skip a weekend twice?" data-ar="ليه أحيانًا بيعدّي أجازتين؟">ليه أحيانًا بيعدّي أجازتين؟</b><br>
+      <span data-en="Because ten working days is two full weeks: five days, a weekend, five more, another weekend. If the start date lands on a weekend, the count begins on the next working day, which can push the result out again." data-ar="لأن عشرة أيام عمل أسبوعين كاملين: خمسة أيام، أجازة، خمسة كمان، أجازة تانية. ولو تاريخ البداية وقع في الأجازة، العدّ بيبدأ من أول يوم عمل بعده، وده ممكن يزحّط النتيجة تاني.">لأن عشرة أيام عمل أسبوعين كاملين: خمسة أيام، أجازة، خمسة كمان، أجازة تانية. ولو تاريخ البداية وقع في الأجازة، العدّ بيبدأ من أول يوم عمل بعده، وده ممكن يزحّط النتيجة تاني.</span></p>
+    <p><b data-en="How do I count back from a deadline?" data-ar="أرجع من الموعد النهائي إزاي؟">أرجع من الموعد النهائي إزاي؟</b><br>
+      <span data-en="Use the third tab. The deadline counts as the last working day, so it gives the latest date you can start and still finish on time, which is the number to put in a plan." data-ar="استخدم التاب التالت. الموعد النهائي بيتحسب آخر يوم عمل، فالأداة بتطلعلك آخر يوم تقدر تبدأ فيه وتخلص في الوقت، وده الرقم اللي تحطه في الخطة.">استخدم التاب التالت. الموعد النهائي بيتحسب آخر يوم عمل، فالأداة بتطلعلك آخر يوم تقدر تبدأ فيه وتخلص في الوقت، وده الرقم اللي تحطه في الخطة.</span></p>
+    <p><b data-en="Do holidays that fall on the weekend count?" data-ar="الأعياد اللي بتقع في الأجازة بتتحسب؟">الأعياد اللي بتقع في الأجازة بتتحسب؟</b><br>
+      <span data-en="No. They are already outside the count, so subtracting them again would remove a day twice. Enter only the holidays that fall on a day you would otherwise be working." data-ar="لأ. هي أصلًا بره الحساب، فخصمها تاني بيشيل يوم مرتين. اكتب بس الأعياد اللي بتقع في يوم كنت هتشتغل فيه.">لأ. هي أصلًا بره الحساب، فخصمها تاني بيشيل يوم مرتين. اكتب بس الأعياد اللي بتقع في يوم كنت هتشتغل فيه.</span></p>
+  </section>
+</main>
+
+<!--seo-links--><section class="byline" style="margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fbfbfd"><p style="margin:0 0 10px;font-size:14.5px;line-height:1.6" data-en="Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup." data-ar="الأداة دي صنعها EhabGM، مطبعة واستوديو تصميم في حلوان، القاهرة، وبيعمل الأدوات دي بين الشغل. كل رقم بيتحسب جوه المتصفح: مفيش حاجة بتتبعت ولا فيه تسجيل.">Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup.</p><p style="margin:0;font-size:14px" data-en="Related: " data-ar="أدوات قريبة: ">Related: </p><p style="margin:8px 0 0;font-size:14px;display:flex;gap:14px;flex-wrap:wrap"><a href="../break-even/" data-en="Break-even &amp; profit calculator" data-ar="حاسبة نقطة التعادل">حاسبة نقطة التعادل</a><a href="../loan-payment/" data-en="Loan &amp; instalment calculator" data-ar="حاسبة القرض">حاسبة القرض</a><a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a><a href="https://www.ehabgmagency.online" data-en="EhabGM services" data-ar="خدمات EhabGM">EhabGM services</a></p></section><!--/seo-links-->
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), tabsEl=document.getElementById('tabs'), hintEl=document.getElementById('hint');
+  var elFrom=document.getElementById('from'), elTo=document.getElementById('to'),
+      elWeekend=document.getElementById('weekend'), elHolidays=document.getElementById('holidays'),
+      elHours=document.getElementById('hours'), elN=document.getElementById('n'),
+      elDeadline=document.getElementById('deadline');
+  var incStart=document.getElementById('incStart'), incEnd=document.getElementById('incEnd'), countDay1=document.getElementById('countDay1');
+  var optStart=document.getElementById('opt-start'), optEnd=document.getElementById('opt-end'), optDay1=document.getElementById('opt-day1');
+  var fTo=document.getElementById('f-to'), fHolidays=document.getElementById('f-holidays'),
+      fHours=document.getElementById('f-hours'), fN=document.getElementById('f-n'), fDeadline=document.getElementById('f-deadline');
+  var state={tab:'count'};
+
+  var DAY=86400000;
+  var WEEKENDS={frisat:[5,6], satsun:[6,0], fri:[5], sun:[0], none:[]};
+
+  var T={
+    en:{
+      tabCount:'Days between', tabAdd:'Add working days', tabBack:'Count back from a deadline',
+      badgeCount:'Range', badgeAdd:'Landing date', badgeBack:'Start date',
+      hintCount:'Both ends are counted by default, so Monday to Friday is five working days.',
+      hintAdd:'The count starts from this date and skips your weekend. Ten working days is two weeks.',
+      hintBack:'The deadline counts as the last working day, so this gives the latest day to start.',
+      from:'From', to:'To',
+      countV:'{n} working days from {a} to {b}',
+      countV1:'{n} working day from {a} to {b}',
+      countV1:'{n} working days',
+      countSub:'Out of {cal} calendar days: {wk} on the weekend, {hol} of public holiday. At {h} hours a day that is {hrs} of work.',
+      countZero:'No working days in that range',
+      countZeroSub:'Every day in it falls on your weekend, or the holidays you entered use up the working days. Check the dates, the weekend setting and the holiday count.',
+      kWork:'Working days', kCal:'Calendar days', kWeekend:'Weekend days', kHoliday:'Holidays', kHours:'Working hours',
+      addV:'{n} working days from {a} lands on {b}',
+      addSub:'That is {cal} calendar days, {wk} of them weekend, and {hrs} of work at {h} hours a day.',
+      addSame:'The start date is not a working day, so the count begins on the next one.',
+      backV:'To finish {n} working days by {d}, start on {a}',
+      backSub:'That gives you {cal} calendar days, {wk} of them weekend, and {hrs} of work at {h} hours a day.',
+      backImpossible:'That deadline is too close',
+      backImpossibleSub:'{n} working days do not fit before {d} even starting today.',
+      tableH:'What the range is made of', colDay:'Day', colTimes:'Times in range', colType:'Type',
+      typeWork:'Working', typeWeekend:'Weekend',
+      note:'Counting goes day by day, so a leap day and a month boundary are handled the same way as any other day.',
+      bad:'Pick a start and an end date, with the end on or after the start.',
+      badN:'Enter a number of working days above zero.',
+      badDate:'Pick a date.',
+      day:'day', days:'days'
+    },
+    ar:{
+      tabCount:'أيام بين تاريخين', tabAdd:'ضيف أيام عمل', tabBack:'ارجع من الموعد النهائي',
+      badgeCount:'المدة', badgeAdd:'تاريخ الوصول', badgeBack:'تاريخ البداية',
+      hintCount:'الطرفين بيتحسبوا افتراضيًا، فالاثنين للجمعة خمس أيام عمل.',
+      hintAdd:'العدّ بيبدأ من التاريخ ده وبيتخطى الأجازة. عشرة أيام عمل أسبوعين.',
+      hintBack:'الموعد النهائي بيتحسب آخر يوم عمل، فالأداة بتطلعلك آخر يوم تبدأ فيه.',
+      from:'من', to:'إلى',
+      countV:'{n} يوم عمل من {a} لـ{b}',
+      countV1:'{n} يوم عمل من {a} لـ{b}',
+      countV1:'{n} يوم عمل',
+      countSub:'من أصل {cal} يوم في التقويم: {wk} في الأجازة، و{hol} عيد رسمي. وبـ{h} ساعة في اليوم يبقى ده {hrs} شغل.',
+      countZero:'مفيش أيام عمل في المدة دي',
+      countZeroSub:'كل يوم فيها واقع في الأجازة، أو الأعياد اللي كتبتها استهلكت أيام العمل. راجع التواريخ وإعداد الأجازة وعدد الأعياد.',
+      kWork:'أيام العمل', kCal:'أيام التقويم', kWeekend:'أيام الأجازة', kHoliday:'أعياد', kHours:'ساعات العمل',
+      addV:'{n} يوم عمل من {a} بتوصل لـ{b}',
+      addSub:'يعني {cal} يوم في التقويم، منهم {wk} أجازة، و{hrs} شغل بـ{h} ساعة في اليوم.',
+      addSame:'تاريخ البداية مش يوم عمل، فالعدّ بيبدأ من أول يوم عمل بعده.',
+      backV:'عشان تخلص {n} يوم عمل قبل {d}، ابدأ {a}',
+      backSub:'ده بيديك {cal} يوم في التقويم، منهم {wk} أجازة، و{hrs} شغل بـ{h} ساعة في اليوم.',
+      backImpossible:'الموعد ده قريب أوي',
+      backImpossibleSub:'{n} يوم عمل مش هيتلحقوا قبل {d} حتى لو بدأت النهارده.',
+      tableH:'المدة دي مكوّنة من إيه', colDay:'اليوم', colTimes:'عدد المرات في المدة', colType:'النوع',
+      typeWork:'عمل', typeWeekend:'أجازة',
+      note:'العدّ يوم بيوم، فالسنة الكبيسة وتحويل الشهر بيتحسبوا زي أي يوم تاني.',
+      bad:'اختار تاريخ بداية وتاريخ نهاية، والنهاية في نفس اليوم أو بعده.',
+      badN:'اكتب عدد أيام عمل أكبر من صفر.',
+      badDate:'اختار تاريخ.',
+      day:'يوم', days:'أيام'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function t(k){ return T[lang()][k]; }
+  function iso(s){ return '\u2066'+s+'\u2069'; }
+  function fill(s,map){ return s.replace(/\{(\w+)\}/g,function(m,k){ return (k in map)?map[k]:m; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function nf(x,d){ if(!isFinite(x)) return '—';
+    return new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x); }
+  function n0(x){ return nf(x,0); } function n1(x){ return nf(x,1); }
+
+  function parse(s){ if(!s) return NaN; var p=s.split('-'); if(p.length!==3) return NaN;
+    return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+  function wd(ms){ return new Date(ms).getUTCDay(); }
+  function isWk(ms){ return WEEKENDS[elWeekend.value].indexOf(wd(ms))>=0; }
+  function fmt(ms){
+    if(!isFinite(ms)) return '—';
+    var loc = lang()==='ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+    return new Intl.DateTimeFormat(loc,{weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(ms));
+  }
+  function fmtD(ms){
+    if(!isFinite(ms)) return '—';
+    var loc = lang()==='ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+    return new Intl.DateTimeFormat(loc,{day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(ms));
+  }
+  function today(){ var d=new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function isoInput(ms){ var d=new Date(ms);
+    var m=('0'+(d.getUTCMonth()+1)).slice(-2), day=('0'+d.getUTCDate()).slice(-2);
+    return d.getUTCFullYear()+'-'+m+'-'+day; }
+
+  function buildTabs(){
+    tabsEl.innerHTML='';
+    [['count',t('tabCount')],['add',t('tabAdd')],['back',t('tabBack')]].forEach(function(p){
+      var b=document.createElement('button');
+      b.textContent=p[1];
+      b.setAttribute('aria-pressed', state.tab===p[0]);
+      b.onclick=function(){ state.tab=p[0]; buildTabs(); render(); };
+      tabsEl.appendChild(b);
+    });
+    var c=state.tab==='count', a=state.tab==='add', bk=state.tab==='back';
+    document.getElementById('f-from').hidden = !(c||a);
+    fTo.hidden = !c; fHolidays.hidden = !c; fHours.hidden = !c;
+    fN.hidden = !(a||bk); fDeadline.hidden = !bk;
+    optStart.hidden = !c; optEnd.hidden = !c; optDay1.hidden = !a;
+    hintEl.textContent = c?t('hintCount'):(a?t('hintAdd'):t('hintBack'));
+  }
+
+  function badge(){
+    var bd = state.tab==='count'?t('badgeCount'):(state.tab==='add'?t('badgeAdd'):t('badgeBack'));
+    return '<span class="badge">'+esc(bd)+'</span>';
+  }
+  function box(cls,h,p){ return '<div class="verdict v-'+cls+'">'+badge()+'<div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div>'; }
+  function kpi(label,val){ return '<div class="kpi"><span>'+esc(label)+'</span><strong>'+val+'</strong></div>'; }
+  function wdName(i){
+    var loc = lang()==='ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+    // 2024-01-07 is a Sunday
+    var base=Date.UTC(2024,0,7)+i*DAY;
+    return new Intl.DateTimeFormat(loc,{weekday:'long', timeZone:'UTC'}).format(new Date(base));
+  }
+
+  function render(){
+    var hours = parseFloat(elHours.value); if(!isFinite(hours)) hours=0;
+    var html='';
+
+    if(state.tab==='count'){
+      var a=parse(elFrom.value), b=parse(elTo.value);
+      if(!isFinite(a) || !isFinite(b) || b<a){ out.innerHTML=box('bad',esc(t('bad'))); return; }
+      var start = incStart.checked ? a : a+DAY;
+      var end   = incEnd.checked ? b : b-DAY;
+      var work=0, wk=0, cal=0, per=[0,0,0,0,0,0,0];
+      for(var d=start; d<=end; d+=DAY){
+        cal++;
+        per[wd(d)]++;
+        if(isWk(d)) wk++; else work++;
+      }
+      var hol = parseInt(elHolidays.value,10); if(!isFinite(hol)||hol<0) hol=0;
+      if(hol>work) hol=work;
+      var net = work-hol;
+      var hrs = net*hours;
+      if(net<=0){
+        html+=box('bad', esc(t('countZero')), esc(t('countZeroSub')));
+      } else {
+        html+=box('ok', fill(t(net===1?'countV1':'countV'),{n:'<b>'+iso(n0(net))+'</b>', a:iso(fmt(a)), b:iso(fmt(b))}),
+          fill(t('countSub'),{cal:iso(n0(cal)), wk:iso(n0(wk)), hol:iso(n0(hol)), h:iso(n1(hours)), hrs:iso(n1(hrs))}));
+      }
+      html+='<div class="kpis">'
+        + kpi(t('kWork'), iso(n0(net)))
+        + kpi(t('kCal'), iso(n0(cal)))
+        + kpi(t('kWeekend'), iso(n0(wk)))
+        + kpi(t('kHoliday'), iso(n0(hol)))
+        + kpi(t('kHours'), iso(n1(hrs)+' '+(lang()==='ar'?'ساعة':'h')))
+        + '</div>';
+      html+='<h3 class="sec-h">'+esc(t('tableH'))+'</h3>';
+      html+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('colDay'))+'</th><th>'+esc(t('colTimes'))+'</th><th>'+esc(t('colType'))+'</th></tr></thead><tbody>';
+      for(var i=0;i<7;i++){
+        var w = WEEKENDS[elWeekend.value].indexOf(i)>=0;
+        html+='<tr'+(w?' class="own"':'')+'><td>'+esc(wdName(i))+'</td><td class="n">'+iso(n0(per[i]))+'</td><td>'+esc(w?t('typeWeekend'):t('typeWork'))+'</td></tr>';
+      }
+      html+='</tbody></table></div>';
+      html+='<p class="note">'+esc(t('note'))+'</p>';
+      out.innerHTML=html;
+      return;
+    }
+
+    if(state.tab==='add'){
+      var s=parse(elFrom.value), n=parseInt(elN.value,10);
+      if(!isFinite(s)){ out.innerHTML=box('bad',esc(t('badDate'))); return; }
+      if(!isFinite(n) || n<1){ out.innerHTML=box('bad',esc(t('badN'))); return; }
+      var cur=s, counted=0, startNote=false;
+      if(countDay1.checked && !isWk(s)) counted=1;
+      if(isWk(s)) startNote=true;
+      var guard=0;
+      while(counted<n && guard<20000){
+        cur+=DAY; guard++;
+        if(!isWk(cur)) counted++;
+      }
+      var calDays=Math.round((cur-s)/DAY)+1;
+      var wkDays=0; for(var d2=s; d2<=cur; d2+=DAY){ if(isWk(d2)) wkDays++; }
+      html+=box('ok', fill(t('addV'),{n:'<b>'+iso(n0(n))+'</b>', a:iso(fmt(s)), b:'<b>'+iso(fmt(cur))+'</b>'}),
+        fill(t('addSub'),{cal:iso(n0(calDays)), wk:iso(n0(wkDays)), hrs:iso(n1(n*hours)), h:iso(n1(hours))}) + (startNote?' '+esc(t('addSame')):''));
+      html+='<div class="kpis">'
+        + kpi(t('badgeAdd'), iso(fmtD(cur)))
+        + kpi(t('kWork'), iso(n0(n)))
+        + kpi(t('kCal'), iso(n0(calDays)))
+        + kpi(t('kWeekend'), iso(n0(wkDays)))
+        + kpi(t('kHours'), iso(n1(n*hours)+' '+(lang()==='ar'?'ساعة':'h')))
+        + '</div>';
+      out.innerHTML=html;
+      return;
+    }
+
+    if(state.tab==='back'){
+      var dl=parse(elDeadline.value), n3=parseInt(elN.value,10);
+      if(!isFinite(dl)){ out.innerHTML=box('bad',esc(t('badDate'))); return; }
+      if(!isFinite(n3) || n3<1){ out.innerHTML=box('bad',esc(t('badN'))); return; }
+      var cur3=dl, got=0, guard3=0;
+      if(!isWk(cur3)) got=1;
+      while(got<n3 && guard3<20000){
+        cur3-=DAY; guard3++;
+        if(!isWk(cur3)) got++;
+      }
+      if(got<n3){ out.innerHTML=box('bad', esc(t('backImpossible')), fill(t('backImpossibleSub'),{n:iso(n0(n3)), d:iso(fmt(dl))})); return; }
+      var cal3=Math.round((dl-cur3)/DAY)+1;
+      var wk3=0; for(var d3=cur3; d3<=dl; d3+=DAY){ if(isWk(d3)) wk3++; }
+      html+=box('ok', fill(t('backV'),{n:'<b>'+iso(n0(n3))+'</b>', d:iso(fmt(dl)), a:'<b>'+iso(fmt(cur3))+'</b>'}),
+        fill(t('backSub'),{cal:iso(n0(cal3)), wk:iso(n0(wk3)), hrs:iso(n1(n3*hours)), h:iso(n1(hours))}));
+      html+='<div class="kpis">'
+        + kpi(t('badgeBack'), iso(fmtD(cur3)))
+        + kpi(t('kWork'), iso(n0(n3)))
+        + kpi(t('kCal'), iso(n0(cal3)))
+        + kpi(t('kWeekend'), iso(n0(wk3)))
+        + kpi(t('kHours'), iso(n1(n3*hours)+' '+(lang()==='ar'?'ساعة':'h')))
+        + '</div>';
+      out.innerHTML=html;
+      return;
+    }
+  }
+
+  [elFrom,elTo,elHolidays,elHours,elN,elDeadline].forEach(function(el){ el.addEventListener('input',render); el.addEventListener('change',render); });
+  [incStart,incEnd,countDay1].forEach(function(el){ el.addEventListener('change',render); });
+  elWeekend.addEventListener('change',render);
+  document.addEventListener('langchange',function(){ buildTabs(); render(); });
+
+  // defaults: today, +30 days, +30 days deadline
+  var td=today();
+  elFrom.value=isoInput(td);
+  elTo.value=isoInput(td+30*DAY);
+  elDeadline.value=isoInput(td+30*DAY);
+
+  var q=new URLSearchParams(location.search);
+  if(['count','add','back'].indexOf(q.get('tab'))>=0) state.tab=q.get('tab');
+  if(q.get('weekend') && WEEKENDS[q.get('weekend')]) elWeekend.value=q.get('weekend');
+  if(q.get('n')) elN.value=q.get('n');
+
+  buildTabs();
+  render();
+})();
+</script>
+</body></html>
