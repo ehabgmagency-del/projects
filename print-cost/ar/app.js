@@ -21,7 +21,8 @@
   /*MATH-START*/
   function sheetsPerCopy(pages,pps){ return Math.ceil(pages/pps); }
   function sheetsTotal(copies,pages,pps,wastePct){ var base=copies*sheetsPerCopy(pages,pps); return Math.ceil(base*(1+wastePct/100)); }
-  function paperCost(sheets,ream){ return sheets*(ream/500); }
+  function reamsBuy(sheets){ return Math.ceil(sheets/500); }
+  function paperCost(sheets,ream){ return reamsBuy(sheets)*ream; }
   function inkCost(sheets,ink){ return sheets*ink; }
   function labourCost(sheets,mins,rate){ return (sheets/100*mins)/60*rate; }
   function totalCost(copies,pages,pps,waste,ream,ink,mins,rate){
@@ -62,7 +63,7 @@
     var base=d.copies*spc;
     var sh=sheetsTotal(d.copies,d.pages,d.pps,d.waste);
     var wasteSheets=sh-base;
-    var reams=sh/500;
+    var reams=reamsBuy(sh);
     var cost=paperCost(sh,d.ream);
     outP.innerHTML=verdict('v-ok',T('SHEETS','الفرايط'),
       T(q(sh,0)+' sheets for '+q(d.copies,0)+' copies of '+q(d.pages,0)+' pages.', q(sh,0)+' فرخ لـ'+q(d.copies,0)+' نسخة من '+q(d.pages,0)+' صفحة.'),
@@ -71,16 +72,16 @@
       kpis([
         [T('Sheets','الفرايط'), q(sh,0)],
         [T('Before waste','قبل الوَست'), q(base,0)],
-        [T('Reams','الرزم'), q(reams,2)],
+        [T('Reams to buy','الرزم اللي هتشتريها'), q(reams,0)],
         [T('Paper cost','تكلفة الورق'), money(cost)]
       ]);
     noteP.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
-      T(fmt(d.copies,0)+' copies × '+fmt(spc,0)+' sheets = '+fmt(base,0)+' sheets, plus '+fmt(d.waste,0)+'% = '+fmt(sh,0)+'. At '+fmt(d.ream,0)+' a ream that is '+fmt(d.ream/500,2)+' a sheet, so the paper is '+fmt(cost,0)+'.',
-        q(d.copies,0)+' نسخة × '+q(spc,0)+' فرخ = '+q(base,0)+' فرخ، زائد '+q(d.waste,0)+'% = '+q(sh,0)+'. الرزمة بـ'+q(d.ream,0)+' يعني '+q(d.ream/500,2)+' للفرخ، فالورق بـ'+q(cost,0)+'.');
+      T(fmt(d.copies,0)+' copies × '+fmt(spc,0)+' sheets = '+fmt(base,0)+' sheets, plus '+fmt(d.waste,0)+'% = '+fmt(sh,0)+', which is '+fmt(reams,0)+' reams at '+fmt(d.ream,0)+', so the paper is '+fmt(cost,0)+'.',
+        q(d.copies,0)+' نسخة × '+q(spc,0)+' فرخ = '+q(base,0)+' فرخ، زائد '+q(d.waste,0)+'% = '+q(sh,0)+'، يعني '+q(reams,0)+' رزمة على '+q(d.ream,0)+'، فالورق بـ'+q(cost,0)+'.');
     var rows=[100,250,500,1000,2500,5000].map(function(c){
       var s=sheetsTotal(c,d.pages,d.pps,d.waste);
       var mark=c===d.copies?' style="font-weight:700"':'';
-      return '<tr'+mark+'><td class="n">'+q(c,0)+'</td><td class="n">'+q(s,0)+'</td><td class="n">'+q(s/500,2)+'</td><td class="n">'+q(paperCost(s,d.ream),0)+'</td></tr>';
+      return '<tr'+mark+'><td class="n">'+q(c,0)+'</td><td class="n">'+q(s,0)+'</td><td class="n">'+q(reamsBuy(s),0)+'</td><td class="n">'+q(paperCost(s,d.ream),0)+'</td></tr>';
     }).join('');
     wrapP.innerHTML='<table class="tbl"><thead><tr><th>'+T('Copies','النسخ')+'</th><th>'+T('Sheets','الفرايط')+'</th><th>'+T('Reams','الرزم')+'</th><th>'+T('Paper cost','تكلفة الورق')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<p class="note">'+T('The same job at six run lengths. Paper is nearly linear, which is why long runs are cheap and short runs are not: the waste percentage and the setup time do not shrink with the order.','نفس الشغل على ست أطوال. الورق شبه خط مستقيم، وعشان كده الشغل الطويل رخيص والقصير لأ: نسبة الوَست ووقت التجهيز مش بيقلّوا مع الأوردر.')+'</p>';
@@ -101,8 +102,8 @@
         [T('Labour','المصنعية'), money(t.labour), q(pct(t.labour),0)+'%']
       ]);
     noteC.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
-      T('paper '+fmt(t.sheets,0)+' × '+fmt(d.ream/500,2)+' = '+fmt(t.paper,0)+', ink '+fmt(t.sheets,0)+' × '+fmt(d.ink,2)+' = '+fmt(t.ink,0)+', labour '+fmt(t.sheets/100*d.mins,0)+' minutes at '+fmt(d.rate,0)+' an hour = '+fmt(t.labour,0)+'. Total '+fmt(t.total,0)+'.',
-        'ورق '+q(t.sheets,0)+' × '+q(d.ream/500,2)+' = '+q(t.paper,0)+'، حبر '+q(t.sheets,0)+' × '+q(d.ink,2)+' = '+q(t.ink,0)+'، مصنعية '+q(t.sheets/100*d.mins,0)+' دقيقة على '+q(d.rate,0)+' في الساعة = '+q(t.labour,0)+'. الإجمالي '+q(t.total,0)+'.');
+      T('paper '+fmt(reamsBuy(t.sheets),0)+' reams × '+fmt(d.ream,0)+' = '+fmt(t.paper,0)+', ink '+fmt(t.sheets,0)+' × '+fmt(d.ink,2)+' = '+fmt(t.ink,0)+', labour '+fmt(t.sheets/100*d.mins,0)+' minutes at '+fmt(d.rate,0)+' an hour = '+fmt(t.labour,0)+'. Total '+fmt(t.total,0)+'.',
+        'ورق '+q(reamsBuy(t.sheets),0)+' رزمة × '+q(d.ream,0)+' = '+q(t.paper,0)+'، حبر '+q(t.sheets,0)+' × '+q(d.ink,2)+' = '+q(t.ink,0)+'، مصنعية '+q(t.sheets/100*d.mins,0)+' دقيقة على '+q(d.rate,0)+' في الساعة = '+q(t.labour,0)+'. الإجمالي '+q(t.total,0)+'.');
     var rows=[0,2,5,10,20].map(function(w){
       var tt=totalCost(d.copies,d.pages,d.pps,w,d.ream,d.ink,d.mins,d.rate);
       var mark=Math.abs(w-d.waste)<0.5?' style="font-weight:700"':'';
