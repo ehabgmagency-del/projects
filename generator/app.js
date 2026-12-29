@@ -60,7 +60,7 @@
     return {runKva:runKva, surgeKva:surgeKva, need:need, size:size, load:load, loadPct:loadPct(s.w,size,s.pf),
       lph:lph, fuelMonth:fuelMonth, fuelCostMonth:fuelCostMonth, maintMonth:maintMonth, kwhMonth:kwhMonth,
       costKwh:costKwh, gridMonth:s.grid*kwhMonth, saving:fuelCostMonth+maintMonth-s.grid*kwhMonth,
-      headroom:size-s.need};
+      headroom:size-need};
   }
 
   function renderSize(s,c){
