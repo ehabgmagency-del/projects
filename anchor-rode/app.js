@@ -11,6 +11,8 @@
     return trim(fixed(v,d));
   }
   function LTR(x){ return '\u2066'+x+'\u2069'; }
+  function FX(expr){ return '<span class="fx">'+expr+'</span>'; }
+  function twoLines(prose,formula){ return '<span class="ar">'+prose+'</span><span class="fxl" dir="ltr">'+formula+'</span>'; }
   function uv(v,u,d){ return ISOc+fmt(v,d)+' '+u+ISOE; }
   function pc(v,d){ return ISOc+fmt(v,d==null?1:d)+'%'+ISOE; }
   function money(v,d){ return ISOc+fixed(v,d==null?0:d)+' '+T('EGP','جنيه')+ISOE; }
@@ -87,8 +89,10 @@
         [T('Anchor away','بعد المرساة'), mU(c.hz), T('horizontal','أفقي')],
         [T('Swing circle','دايرة الدوران'), mU(c.hz), T('radius','نصف قطر')]
       ]);
-    noteS.textContent = T('With your numbers: vertical = '+LTR(fixed(s.depth,1))+' + '+LTR(fixed(s.roller,1))+' = '+LTR(fixed(c.vert,1))+' m. Rode = '+LTR(fixed(c.vert,1))+' × '+LTR(fixed(s.scope,1))+' = '+LTR(fixed(c.rode,1))+' m. Horizontal = √('+LTR(fixed(c.rode,1))+'² − '+LTR(fixed(c.vert,1))+'²) = '+LTR(fixed(c.hz,2))+' m.',
-      'بأرقامك: الرأسي = '+LTR(fixed(s.depth,1))+' + '+LTR(fixed(s.roller,1))+' = '+LTR(fixed(c.vert,1))+' م. والطول = '+LTR(fixed(c.vert,1))+' × '+LTR(fixed(s.scope,1))+' = '+LTR(fixed(c.rode,1))+' م. والأفقي = √('+LTR(fixed(c.rode,1))+'² − '+LTR(fixed(c.vert,1))+'²) = '+LTR(fixed(c.hz,2))+' م.');
+    noteS.innerHTML = (L()==='ar')
+      ? twoLines('بأرقامك: الرأسي = '+FX(fixed(c.vert,1))+' م، والطول = '+FX(fixed(c.rode,1))+' م، والأفقي = '+FX(fixed(c.hz,2))+' م.',
+          'vert '+fixed(s.depth,1)+' + '+fixed(s.roller,1)+' = '+fixed(c.vert,1)+' m · rode '+fixed(c.vert,1)+' × '+fixed(s.scope,1)+' = '+fixed(c.rode,1)+' m · horiz √('+fixed(c.rode,1)+'² − '+fixed(c.vert,1)+'²) = '+fixed(c.hz,2)+' m')
+      : 'With your numbers: vertical = '+LTR(fixed(s.depth,1))+' + '+LTR(fixed(s.roller,1))+' = '+LTR(fixed(c.vert,1))+' m. Rode = '+LTR(fixed(c.vert,1))+' × '+LTR(fixed(s.scope,1))+' = '+LTR(fixed(c.rode,1))+' m. Horizontal = √('+LTR(fixed(c.rode,1))+'² − '+LTR(fixed(c.vert,1))+'²) = '+LTR(fixed(c.hz,2))+' m.';
     var list=[3,4,5,6,7,8], tr=[];
     list.forEach(function(sc){
       var r=rodeFor(c.vert,sc);
@@ -110,8 +114,10 @@
         [T('Total weight','الوزن الكلي'), kgU(c.total), T('on the bow','على المقدمة')],
         [T('The rode costs','تكلفة الطول'), money(c.cost), T('chain plus rope','سلسلة وحبل')]
       ]);
-    noteW.textContent = T('With your numbers: rope = '+LTR(fixed(c.rode,1))+' − '+LTR(fixed(s.chainlen,0))+' = '+LTR(fixed(c.rope,1))+' m. Chain weight = '+LTR(fixed(s.chainlen,0))+' × '+LTR(fixed(s.chainkg,2))+' = '+LTR(fixed(c.chainKg,2))+' kg. Rope weight = '+LTR(fixed(c.rope,1))+' × '+LTR(fixed(s.ropekg,2))+' = '+LTR(fixed(c.ropeKg,2))+' kg. Cost = '+LTR(fixed(s.chainlen,0))+' × '+LTR(fixed(s.chainprice,0))+' + '+LTR(fixed(c.rope,1))+' × '+LTR(fixed(s.ropeprice,0))+' = '+LTR(fixed(c.cost,0))+'.',
-      'بأرقامك: الحبل = '+LTR(fixed(c.rode,1))+' − '+LTR(fixed(s.chainlen,0))+' = '+LTR(fixed(c.rope,1))+' م. ووزن السلسلة = '+LTR(fixed(s.chainlen,0))+' × '+LTR(fixed(s.chainkg,2))+' = '+LTR(fixed(c.chainKg,2))+' كجم. ووزن الحبل = '+LTR(fixed(c.rope,1))+' × '+LTR(fixed(s.ropekg,2))+' = '+LTR(fixed(c.ropeKg,2))+' كجم. والتكلفة = '+LTR(fixed(s.chainlen,0))+' × '+LTR(fixed(s.chainprice,0))+' + '+LTR(fixed(c.rope,1))+' × '+LTR(fixed(s.ropeprice,0))+' = '+LTR(fixed(c.cost,0))+'.');
+    noteW.innerHTML = (L()==='ar')
+      ? twoLines('بأرقامك: الحبل = '+FX(fixed(c.rope,1))+' م، ووزن السلسلة = '+FX(fixed(c.chainKg,2))+' كجم، ووزن الحبل = '+FX(fixed(c.ropeKg,2))+' كجم، والتكلفة = '+FX(fixed(c.cost,0))+' جنيه.',
+          'rope '+fixed(c.rode,1)+' − '+fixed(s.chainlen,0)+' = '+fixed(c.rope,1)+' m · chain wt '+fixed(s.chainlen,0)+' × '+fixed(s.chainkg,2)+' = '+fixed(c.chainKg,2)+' kg · rope wt '+fixed(c.rope,1)+' × '+fixed(s.ropekg,2)+' = '+fixed(c.ropeKg,2)+' kg · cost '+fixed(s.chainlen,0)+' × '+fixed(s.chainprice,0)+' + '+fixed(c.rope,1)+' × '+fixed(s.ropeprice,0)+' = '+fixed(c.cost,0)+' EGP')
+      : 'With your numbers: rope = '+LTR(fixed(c.rode,1))+' − '+LTR(fixed(s.chainlen,0))+' = '+LTR(fixed(c.rope,1))+' m. Chain weight = '+LTR(fixed(s.chainlen,0))+' × '+LTR(fixed(s.chainkg,2))+' = '+LTR(fixed(c.chainKg,2))+' kg. Rope weight = '+LTR(fixed(c.rope,1))+' × '+LTR(fixed(s.ropekg,2))+' = '+LTR(fixed(c.ropeKg,2))+' kg. Cost = '+LTR(fixed(s.chainlen,0))+' × '+LTR(fixed(s.chainprice,0))+' + '+LTR(fixed(c.rope,1))+' × '+LTR(fixed(s.ropeprice,0))+' = '+LTR(fixed(c.cost,0))+'.';
     var list=[20,25,30,40,50], tr=[];
     list.forEach(function(cl){
       var rp=Math.max(0,c.rode-cl), w=cl*s.chainkg+rp*s.ropekg, cost=cl*s.chainprice+rp*s.ropeprice;
@@ -133,8 +139,10 @@
         [T('Margin','الهامش'), pc(c.margin,0), T('over the wind','فوق الهوا')],
         [T('Gives up at','بتسيب عند'), knU(c.brk,0), T('of wind','هوا')]
       ]);
-    noteH.textContent = T('With your numbers: wind = 0.5 × 1.225 × 1.2 × '+LTR(fixed(s.area,1))+' × ('+LTR(fixed(s.wind,0))+' × 0.514)² = '+LTR(fixed(c.load,0))+' N = '+LTR(fixed(c.loadKg,1))+' kgf. Holding = '+LTR(fixed(s.anchor,0))+' × '+LTR(fixed(s.ratio,0))+' = '+LTR(fixed(c.hold,0))+' kgf. Break = √('+LTR(fixed(c.hold,0))+' × 9.81 ÷ (0.5 × 1.225 × 1.2 × '+LTR(fixed(s.area,1))+')) ÷ 0.514 = '+LTR(fixed(c.brk,1))+' knots.',
-      'بأرقامك: الهوا = 0.5 × 1.225 × 1.2 × '+LTR(fixed(s.area,1))+' × ('+LTR(fixed(s.wind,0))+' × 0.514)² = '+LTR(fixed(c.load,0))+' نيوتن = '+LTR(fixed(c.loadKg,1))+' كجم قوة. والمسك = '+LTR(fixed(s.anchor,0))+' × '+LTR(fixed(s.ratio,0))+' = '+LTR(fixed(c.hold,0))+' كجم قوة. والانفصال = √('+LTR(fixed(c.hold,0))+' × 9.81 ÷ (0.5 × 1.225 × 1.2 × '+LTR(fixed(s.area,1))+')) ÷ 0.514 = '+LTR(fixed(c.brk,1))+' عقدة.');
+    noteH.innerHTML = (L()==='ar')
+      ? twoLines('بأرقامك: حمل الهوا = '+FX(fixed(c.loadKg,1))+' كجم قوة، والمسك = '+FX(fixed(c.hold,0))+' كجم قوة، والمرساة بتسيب عند '+FX(fixed(c.brk,1))+' عقدة.',
+          'wind 0.5 × 1.225 × 1.2 × '+fixed(s.area,1)+' × ('+fixed(s.wind,0)+' × 0.514)² = '+fixed(c.load,0)+' N = '+fixed(c.loadKg,1)+' kgf · hold '+fixed(s.anchor,0)+' × '+fixed(s.ratio,0)+' = '+fixed(c.hold,0)+' kgf · break √('+fixed(c.hold,0)+' × 9.81 ÷ '+fixed(0.5*1.225*1.2*s.area,2)+') ÷ 0.514 = '+fixed(c.brk,1)+' kn')
+      : 'With your numbers: wind = 0.5 × 1.225 × 1.2 × '+LTR(fixed(s.area,1))+' × ('+LTR(fixed(s.wind,0))+' × 0.514)² = '+LTR(fixed(c.load,0))+' N = '+LTR(fixed(c.loadKg,1))+' kgf. Holding = '+LTR(fixed(s.anchor,0))+' × '+LTR(fixed(s.ratio,0))+' = '+LTR(fixed(c.hold,0))+' kgf. Break = √('+LTR(fixed(c.hold,0))+' × 9.81 ÷ (0.5 × 1.225 × 1.2 × '+LTR(fixed(s.area,1))+')) ÷ 0.514 = '+LTR(fixed(c.brk,1))+' knots.';
     var list=[10,15,20,25,30], tr=[];
     list.forEach(function(w){
       var l=windLoad(s.area,w)/9.81;
