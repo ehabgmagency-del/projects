@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقاس الدكت · الهوا والصاج والتكلفة</title>
+<meta name="title-en" data-title-en="Duct sizing · the air, the sheet and the cost of a duct" data-title-ar="مقاس الدكت · الهوا والصاج والتكلفة">
+<meta name="description" content="حاسبة الدكت: مقاس مجرى الهوا والتصرف والسرعة، والصاج المطلوب للمتر وتكلفته.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/duct-air/ar/">
+<meta property="og:title" content="مقاس الدكت · الهوا والصاج والتكلفة">
+<meta property="og:description" content="حاسبة الدكت: مقاس مجرى الهوا والتصرف والسرعة، والصاج المطلوب للمتر وتكلفته.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/duct-air/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Duct sizing","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The air a rectangular duct carries at a chosen speed, its round equivalent, kilos of galvanised sheet and the cost a metre, and whether the size fits the outlets on the run.","url":"https://ehabgmagency-del.github.io/projects/duct-air/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much air does a 500 by 300 duct carry?","acceptedAnswer":{"@type":"Answer","text":"A 500 by 300 mm duct is 0.15 square metres, so at 5 metres a second it moves 0.75 cubic metres a second, which is 2,700 cubic metres an hour. Its round equivalent, the round duct with the same pressure drop, is 420 mm, not 400."}},
+{"@type":"Question","name":"How much does a metre of duct weigh?","acceptedAnswer":{"@type":"Answer","text":"A metre of 500 by 300 duct has 1.6 square metres of sheet, 1.76 with 10 per cent for joints. At 0.7 mm that is 9.67 kilos, because galvanised steel is 7.85 kilos a square metre for every millimetre of thickness, and at 95 a kilo it costs 919 a metre."}},
+{"@type":"Question","name":"What size duct do six outlets need?","acceptedAnswer":{"@type":"Answer","text":"Six outlets at 250 cubic metres an hour are 1,500 an hour. In a 500 by 300 duct that is only 2.78 metres a second, so the duct is oversized. At 5 metres a second the same air needs a height of 167 mm at 500 wide, and the next standard size, 200 mm, gives 4.17."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/duct-air/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/duct-air/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/duct-air/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a sheet-metal duct really carries" data-ar="الدكت بيشيل هوا قد إيه فعلاً">الدكت بيشيل هوا قد إيه فعلاً</h1>
+  <p class="sub" data-en="A duct is bought by the metre of sheet and asked to carry air, and the two numbers never meet on the same page. This turns a duct size into the air it moves at the speed you choose, turns the same duct into kilos of galvanised sheet and the money it costs, and then checks the size against the outlets it is actually feeding, which is where most ducts are wrong." data-ar="الدكت بيتشرى بالمتر صاج وبيتطلب منه يشيل هوا، والرقمين مش بيتقابلوا على نفس الورقة. والحساب ده بيحول مقاس الدكت للهوا اللي بيشيله على السرعة اللي تختارها، وبيحول نفس الدكت لكيلو صاج مجلفن والتكلفة، وبعدين بيشوف المقاس على المخارج اللي بيغذيها فعلاً، وهنا بيغلط معظم الدكتات.">الدكت بيتشرى بالمتر صاج وبيتطلب منه يشيل هوا، والرقمين مش بيتقابلوا على نفس الورقة. والحساب ده بيحول مقاس الدكت للهوا اللي بيشيله على السرعة اللي تختارها، وبيحول نفس الدكت لكيلو صاج مجلفن والتكلفة، وبعدين بيشوف المقاس على المخارج اللي بيغذيها فعلاً، وهنا بيغلط معظم الدكتات.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="w" data-en="Duct width (mm)" data-ar="عرض الدكت (مم)">عرض الدكت (مم)</label><input type="number" id="w" value="500" min="50" max="3000" step="25"></div>
+      <div class="field"><label for="h" data-en="Duct height (mm)" data-ar="ارتفاع الدكت (مم)">ارتفاع الدكت (مم)</label><input type="number" id="h" value="300" min="50" max="3000" step="25"></div>
+      <div class="field"><label for="v" data-en="Air speed (m/s)" data-ar="سرعة الهوا (م/ث)">سرعة الهوا (م/ث)</label><input type="number" id="v" value="5" min="0.5" max="25" step="0.5"></div>
+      <div class="field"><label for="len" data-en="Run length (m)" data-ar="طول المشوار (م)">طول المشوار (م)</label><input type="number" id="len" value="12" min="0.5" max="200" step="0.5"></div>
+      <div class="field"><label for="t" data-en="Sheet thickness (mm)" data-ar="سُمك الصاج (مم)">سُمك الصاج (مم)</label><input type="number" id="t" value="0.7" min="0.3" max="3" step="0.1"></div>
+      <div class="field"><label for="price" data-en="Sheet price (EGP a kg)" data-ar="سعر الصاج (جنيه للكيلو)">سعر الصاج (جنيه للكيلو)</label><input type="number" id="price" value="95" min="10" max="2000" step="5"></div>
+      <div class="field"><label for="allow" data-en="Joints and bracing (%)" data-ar="وصلات وتقوية (%)">وصلات وتقوية (%)</label><input type="number" id="allow" value="10" min="0" max="50" step="5"></div>
+      <div class="field"><label for="outlets" data-en="Outlets on the run" data-ar="عدد المخارج على المشوار">عدد المخارج على المشوار</label><input type="number" id="outlets" value="6" min="1" max="200" step="1"></div>
+      <div class="field"><label for="each" data-en="Air an outlet (m³/h)" data-ar="هوا المخرج (م³/س)">هوا المخرج (م³/س)</label><input type="number" id="each" value="250" min="10" max="20000" step="10"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="duct" aria-pressed="true" data-en="The duct" data-ar="الدكت">الدكت</button>
+      <button data-tab="metal" aria-pressed="false" data-en="The metal" data-ar="الصاج">الصاج</button>
+      <button data-tab="air" aria-pressed="false" data-en="The air" data-ar="الهوا">الهوا</button>
+    </div>
+
+    <div id="pane-duct">
+      <p class="hint" data-en="Air is cross-section times speed, so a duct size only means something next to a velocity. Five metres a second is a quiet trunk and three is a branch; above seven the duct whistles whatever the fan. The round equivalent is the diameter of the round duct that drops the same pressure, and it is always bigger than you expect, because a flat duct rubs more of the air against more wall for the same area." data-ar="الهوا هو المقطع × السرعة، فمقاس الدكت مش معناه حاجة غير جنب سرعة. خمسة متر في الثانية خط رئيسي هادي وتلاتة فرع؛ وفوق سبعة الدكت بيصفر مهما كان المروحة. والقطر المكافئ هو قطر الدكت المدور اللي بيقع بنفس الضغط، وهو دايماً أكبر من اللي تتوقعه، لأن الدكت المسطح بيحتك بيه هوا أكتر على حيط أكتر لنفس المساحة.">الهوا هو المقطع × السرعة، فمقاس الدكت مش معناه حاجة غير جنب سرعة. خمسة متر في الثانية خط رئيسي هادي وتلاتة فرع؛ وفوق سبعة الدكت بيصفر مهما كان المروحة. والقطر المكافئ هو قطر الدكت المدور اللي بيقع بنفس الضغط، وهو دايماً أكبر من اللي تتوقعه، لأن الدكت المسطح بيحتك بيه هوا أكتر على حيط أكتر لنفس المساحة.</p>
+      <div class="out" id="out-duct"></div>
+      <p class="note" id="note-duct"></p>
+      <div class="tbl-wrap" id="wrap-duct"></div>
+    </div>
+
+    <div id="pane-metal" hidden>
+      <p class="hint" data-en="A duct is made of flat sheet cut and folded, so you pay for the perimeter, the thickness and the price of galvanised steel, not for the air inside. Twice the width plus height gives the sheet in a metre, 7.85 kilos a square metre for every millimetre of thickness turns it into weight, and a joints allowance covers the seams, the cleats and the bracing a real run needs." data-ar="الدكت معمول من صاج مسطح بيتقص ويتلزق، فإنت بتدفع المحيط والسُمك وسعر الصاج المجلفن، مش الهوا اللي جواه. ضعف (العرض + الارتفاع) هو الصاج في المتر، و7.85 كيلو للمتر المربع لكل ملليمتر سُمك بيحوله لوزن، وبدل الوصلات بيغطي اللحامات والكلاتس والتقوية اللي المشوار الحقيقي محتاجها.">الدكت معمول من صاج مسطح بيتقص ويتلزق، فإنت بتدفع المحيط والسُمك وسعر الصاج المجلفن، مش الهوا اللي جواه. ضعف (العرض + الارتفاع) هو الصاج في المتر، و7.85 كيلو للمتر المربع لكل ملليمتر سُمك بيحوله لوزن، وبدل الوصلات بيغطي اللحامات والكلاتس والتقوية اللي المشوار الحقيقي محتاجها.</p>
+      <div class="out" id="out-metal"></div>
+      <p class="note" id="note-metal"></p>
+      <div class="tbl-wrap" id="wrap-metal"></div>
+    </div>
+
+    <div id="pane-air" hidden>
+      <p class="hint" data-en="A duct size is only right or wrong against the load it feeds. Add up the outlets, divide by the area, and you have the speed the air will actually travel at, which is the number that decides whether the duct is oversized, right, or going to whistle. The height that gives the target speed at your width is the size to ask for, and the shop's standard sizes are what you will be quoted for." data-ar="مقاس الدكت صح أو غلط بس بالنسبة للحمل اللي بيغذيه. اجمع المخارج، اقسم على المساحة، يطلع لك السرعة اللي الهوا هيمشي بيها فعلاً، وهي الرقم اللي بيحدد إذا كان الدكت كبير ولا صح ولا هيصفر. والارتفاع اللي بيدي السرعة المستهدفة على عرضك هو المقاس اللي تطلبه، والمقاسات القياسية بتاعة المحل هي اللي هيتقالك عليها.">مقاس الدكت صح أو غلط بس بالنسبة للحمل اللي بيغذيه. اجمع المخارج، اقسم على المساحة، يطلع لك السرعة اللي الهوا هيمشي بيها فعلاً، وهي الرقم اللي بيحدد إذا كان الدكت كبير ولا صح ولا هيصفر. والارتفاع اللي بيدي السرعة المستهدفة على عرضك هو المقاس اللي تطلبه، والمقاسات القياسية بتاعة المحل هي اللي هيتقالك عليها.</p>
+      <div class="out" id="out-air"></div>
+      <p class="note" id="note-air"></p>
+      <div class="tbl-wrap" id="wrap-air"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="500 by 300 millimetres is 0.15 square metres, and at 5 metres a second that is 0.75 cubic metres a second, or 2,700 an hour. The round equivalent is 420 mm, not 400: it comes from 1.30 × (500 × 300)^0.625 ÷ (500 + 300)^0.25, and a flat duct has more wall for the same area than a round one, so it behaves like a round duct that is wider than its sides suggest. That is why a 500 × 300 duct is not the same as a 400 mm round one even though the area is close." data-ar="500 في 300 ملليمتر يعني 0.15 متر مربع، وعلى 5 متر في الثانية يبقوا 0.75 متر مكعب في الثانية، أو 2,700 في الساعة. والقطر المكافئ 420 مش 400: جاي من 1.30 × (500 × 300)^0.625 ÷ (500 + 300)^0.25، والدكت المسطح حيطانه أكتر لنفس المساحة من المدور، فبيتعامل كدكت مدور أعرض من اللي ضلعه بيقول. وعشان كده دكت 500 × 300 مش زي مدور 400 حتى لو المساحة قريبة.">500 في 300 ملليمتر يعني 0.15 متر مربع، وعلى 5 متر في الثانية يبقوا 0.75 متر مكعب في الثانية، أو 2,700 في الساعة. والقطر المكافئ 420 مش 400: جاي من 1.30 × (500 × 300)^0.625 ÷ (500 + 300)^0.25، والدكت المسطح حيطانه أكتر لنفس المساحة من المدور، فبيتعامل كدكت مدور أعرض من اللي ضلعه بيقول. وعشان كده دكت 500 × 300 مش زي مدور 400 حتى لو المساحة قريبة.</p>
+    <p data-en="A metre of that duct is 1.6 square metres of sheet, 1.76 with 10 per cent for joints, and at 0.7 mm that is 9.67 kilos, because galvanised steel weighs 7.85 kilos a square metre for every millimetre. At 95 a kilo the duct is 919 a metre, so a 12 metre run is 11,025, and the sheet is the part of a duct job you can actually compute: the labour, the hangers and the fittings are where quotes differ." data-ar="المتر من الدكت ده 1.6 متر مربع صاج، و1.76 مع 10% وصلات، وعلى 0.7 مم يبقوا 9.67 كيلو، لأن الصاج المجلفن وزنه 7.85 كيلو للمتر المربع لكل ملليمتر. وعلى 95 الكيلو الدكت بـ919 المتر، فمشوار 12 متر يبقى 11,025، والصاج هو الجزء اللي تقدر تحسبه في شغل الدكت: المصنعية والتعليق والقطع هي اللي بتفرق بين العروض.">المتر من الدكت ده 1.6 متر مربع صاج، و1.76 مع 10% وصلات، وعلى 0.7 مم يبقوا 9.67 كيلو، لأن الصاج المجلفن وزنه 7.85 كيلو للمتر المربع لكل ملليمتر. وعلى 95 الكيلو الدكت بـ919 المتر، فمشوار 12 متر يبقى 11,025، والصاج هو الجزء اللي تقدر تحسبه في شغل الدكت: المصنعية والتعليق والقطع هي اللي بتفرق بين العروض.</p>
+    <p data-en="Six outlets at 250 an hour are 1,500 an hour, and in a 0.15 square metre duct that is 2.78 metres a second, which is slow: the same air would move at 5 in a duct 167 mm high at 500 wide, and the next standard size, 200 mm, gives 4.17. What the arithmetic leaves out: the friction rate, which is the real design number and depends on the length, the elbows and the grilles, not on the speed alone; the fittings, which can cost more pressure than the whole straight run; the insulation and the hangers; the gauge rules, which set a minimum thickness for each duct size so thin sheet is not an option on a wide duct; and the noise, which depends on the fan and the grille as much as on the duct." data-ar="ستة مخارج على 250 في الساعة يبقوا 1,500 في الساعة، وفي دكت 0.15 متر مربع يبقوا 2.78 متر في الثانية، وده بطيء: نفس الهوا هيمشي على 5 في دكت ارتفاعه 167 مم وعرضه 500، والمقاس القياسي اللي بعده، 200 مم، بيدي 4.17. واللي الحساب سايبه: معدل الاحتكاك، وهو رقم التصميم الحقيقي وبيعتمد على الطول والكواعات والجريلات مش على السرعة لوحدها؛ والقطع، ودي ممكن تكلف ضغط أكتر من المشوار المستقيم كله؛ والعزل والتعليق؛ وقواعد السُمك، اللي بتحدد أقل سُمك لكل مقاس دكت فالصاج الرفيع مش اختيار على دكت عريض؛ والدوشة، ودي بتعتمد على المروحة والجريل زي الدكت.">ستة مخارج على 250 في الساعة يبقوا 1,500 في الساعة، وفي دكت 0.15 متر مربع يبقوا 2.78 متر في الثانية، وده بطيء: نفس الهوا هيمشي على 5 في دكت ارتفاعه 167 مم وعرضه 500، والمقاس القياسي اللي بعده، 200 مم، بيدي 4.17. واللي الحساب سايبه: معدل الاحتكاك، وهو رقم التصميم الحقيقي وبيعتمد على الطول والكواعات والجريلات مش على السرعة لوحدها؛ والقطع، ودي ممكن تكلف ضغط أكتر من المشوار المستقيم كله؛ والعزل والتعليق؛ وقواعد السُمك، اللي بتحدد أقل سُمك لكل مقاس دكت فالصاج الرفيع مش اختيار على دكت عريض؛ والدوشة، ودي بتعتمد على المروحة والجريل زي الدكت.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
