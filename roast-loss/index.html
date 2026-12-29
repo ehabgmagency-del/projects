@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roast loss · green to roasted, and what a cup costs</title>
+<meta name="title-en" data-title-en="Roast loss · green to roasted, and what a cup costs" data-title-ar="فقد التحميص · من الأخضر للمحمّص وتكلفة الفنجان">
+<meta name="description" content="Free coffee roasting calculator: the roasted weight your green beans give at a roast loss, the green a kilo of roasted needs, the cost of a batch and the cost of a cup.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/roast-loss/">
+<meta property="og:title" content="Roast loss and the cost of a cup">
+<meta property="og:description" content="Green in, roasted out, the loss in money, and what a cup of your own roast costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/roast-loss/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Roast loss","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The roasted weight a batch of green coffee gives at a roast loss, the green a kilo of roasted needs, the cost of a batch and the cost of a cup.","url":"https://ehabgmagency-del.github.io/projects/roast-loss/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much roasted coffee does 1 kg of green beans give?","acceptedAnswer":{"@type":"Answer","text":"At a 15 per cent roast loss, 850 grams. The other 150 grams leaves the drum as water, chaff and carbon dioxide, so the loss is a share of the green weight, not of the roasted weight."}},
+{"@type":"Question","name":"How much green coffee do I need for 1 kg of roasted?","acceptedAnswer":{"@type":"Answer","text":"1.176 kg at a 15 per cent loss, which is one kilo divided by 0.85. That is why a roasted kilo always costs more than the green kilo it came from."}},
+{"@type":"Question","name":"What does a cup of home-roasted coffee cost?","acceptedAnswer":{"@type":"Answer","text":"It is the batch cost divided by the cups the roasted weight makes. One kilo of green at 220, with 15 of gas and 20 minutes of your time, is 255 for 850 grams, which at 18 grams a cup is 47 cups and 5.40 a cup."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Green in, roasted out, and what the cup costs" data-ar="الأخضر داخل والمحمّص خارج، والفنجان بكام">Green in, roasted out, and what the cup costs</h1>
+  <p class="sub" data-en="Coffee leaves the roaster lighter than it went in, and that missing weight is money you paid for. Put in your batch, your roast loss and your price, and you get the roasted weight, the green a kilo of roasted really needs, the cost of the batch and the cost of a cup. This is arithmetic on the numbers you enter. It does not tell you how to roast anything." data-ar="القهوة بتطلع من المحمّصة أخف مما دخلت، والوزن الناقص ده فلوس إنت دفعتها. دخّل كمية الشحنة وفقد التحميص والسعر، وتطلعلك وزن المحمّص، والأخضر اللي كيلو المحمّص محتاجه فعلاً، وتكلفة الشحنة، وتكلفة الفنجان. ده حساب على الأرقام اللي إنت بتدخلها، ومش بيعلمك تحمّص حاجة.">Coffee leaves the roaster lighter than it went in, and that missing weight is money you paid for. Put in your batch, your roast loss and your price, and you get the roasted weight, the green a kilo of roasted really needs, the cost of the batch and the cost of a cup. This is arithmetic on the numbers you enter. It does not tell you how to roast anything.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="batch" data-en="Green a roast (kg)" data-ar="أخضر في التحميصة (كجم)">Green a roast (kg)</label><input type="number" id="batch" value="1" min="0.1" max="120" step="0.1"></div>
+      <div class="field"><label for="loss" data-en="Roast loss (%)" data-ar="فقد التحميص (%)">Roast loss (%)</label><input type="number" id="loss" value="15" min="1" max="40" step="0.5"></div>
+      <div class="field"><label for="price" data-en="Green a kg" data-ar="سعر كيلو الأخضر">Green a kg</label><input type="number" id="price" value="220" min="1" max="20000" step="10"></div>
+      <div class="field"><label for="dose" data-en="Coffee a cup (g)" data-ar="قهوة الفنجان (جم)">Coffee a cup (g)</label><input type="number" id="dose" value="18" min="4" max="60" step="1"></div>
+      <div class="field"><label for="energy" data-en="Gas or power a roast" data-ar="غاز أو كهربا التحميصة">Gas or power a roast</label><input type="number" id="energy" value="15" min="0" max="5000" step="1"></div>
+      <div class="field"><label for="mins" data-en="Minutes a roast" data-ar="دقايق التحميصة">Minutes a roast</label><input type="number" id="mins" value="20" min="1" max="600" step="1"></div>
+      <div class="field"><label for="rate" data-en="Your hour" data-ar="سعر ساعتك">Your hour</label><input type="number" id="rate" value="60" min="0" max="2000" step="5"></div>
+      <div class="field"><label for="cups" data-en="Cups a week" data-ar="فناجين في الأسبوع">Cups a week</label><input type="number" id="cups" value="70" min="1" max="5000" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="roast" aria-pressed="true" data-en="The roast" data-ar="التحميصة">The roast</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الفلوس">The money</button>
+      <button data-tab="week" aria-pressed="false" data-en="The week" data-ar="الأسبوع">The week</button>
+    </div>
+
+    <div id="pane-roast">
+      <p class="hint" data-en="The loss is a share of the green weight, so roasted weight is the green times what is left after it. Turned around, the green you need for a kilo of roasted is one kilo divided by that same share, and the difference is what the roaster takes and you still paid for. Weigh it once on your own machine: green in, roasted out after it cools." data-ar="الفقد نسبة من وزن الأخضر، فوزن المحمّص هو الأخضر × اللي فاضل بعد الفقد. ولو قلبتها، الأخضر اللي محتاجه لكيلو محمّص هو كيلو ÷ النسبة الفاضلة، والفرق هو اللي المحمّصة بتاخده وإنت لسه دافعه. وزنها مرة على ماكينتك: الأخضر داخل، والمحمّص خارج بعد ما يبرد.">The loss is a share of the green weight, so roasted weight is the green times what is left after it. Turned around, the green you need for a kilo of roasted is one kilo divided by that same share, and the difference is what the roaster takes and you still paid for. Weigh it once on your own machine: green in, roasted out after it cools.</p>
+      <div class="out" id="out-roast"></div>
+      <p class="note" id="note-roast"></p>
+      <div class="tbl-wrap" id="wrap-roast"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="A batch costs the green, the gas and your minutes, and nothing else is counted here. The green is almost all of it, and the loss is a second charge on the same kilo: you pay for 1.176 kilos to sell one. Labour is the only part that gets cheaper with a bigger batch, which is why the same roast done small and done large do not cost the same a kilo." data-ar="الشحنة بتتكلف الأخضر والغاز ودقايقك، ومفيش حاجة تانية محسوبة هنا. والأخضر هو كل حاجة تقريباً، والفقد بيبقى تحميلة تانية على نفس الكيلو: إنت بتدفع 1.176 كيلو عشان تبيع واحد. والوقت هو الجزء الوحيد اللي بيرخص مع شحنة أكبر، وعشان كده نفس التحميصة صغيرة وكبيرة مش بتتكلف نفس الحاجة للكيلو.">A batch costs the green, the gas and your minutes, and nothing else is counted here. The green is almost all of it, and the loss is a second charge on the same kilo: you pay for 1.176 kilos to sell one. Labour is the only part that gets cheaper with a bigger batch, which is why the same roast done small and done large do not cost the same a kilo.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+
+    <div id="pane-week" hidden>
+      <p class="hint" data-en="How often you stand at the machine follows from the cups you drink and the cups a batch makes. That number is what decides the green you buy a month and the hours it takes. The dose per cup moves the cup count more than any price does, so the table walks the doses: a bigger dose is a different drink, not just a dearer one." data-ar="كل قد إيه هتقف على الماكينة بيتحدد من الفناجين اللي بتشربها والفناجين اللي الشحنة بتعملها. والرقم ده هو اللي بيحدد الأخضر اللي هتشتريه في الشهر والساعات اللي هتاخدها. وجرعة الفنجان بتحرك عدد الفناجين أكتر من أي سعر، فالجدول بيمشي على الجرعات: الجرعة الأكبر مشروب تاني، مش بس أغلى.">How often you stand at the machine follows from the cups you drink and the cups a batch makes. That number is what decides the green you buy a month and the hours it takes. The dose per cup moves the cup count more than any price does, so the table walks the doses: a bigger dose is a different drink, not just a dearer one.</p>
+      <div class="out" id="out-week"></div>
+      <p class="note" id="note-week"></p>
+      <div class="tbl-wrap" id="wrap-week"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A kilo of green at a 15 per cent loss comes out at 850 grams: 150 grams left the drum as water, chaff and the gas the bean gives off. To put a kilo of roasted on the shelf you have to buy 1.176 kilos of green, one divided by 0.85, so that roasted kilo carries 258.8 of beans before gas or a minute of your time. The bag goes on losing a few grams a day after that as it rests, which is why a fresh bag weighs a little less every morning and why the weight you roast to is not the weight you sell." data-ar="كيلو الأخضر بفقد 15% بيطلع 850 جرام: 150 جرام خرجوا من الحمّاصة ماية وقشور والغاز اللي البن بيطلعه. وعشان تحط كيلو محمّص على الرف لازم تشتري 1.176 كيلو أخضر، واحد ÷ 0.85، فالكيلو المحمّص ده شايل 258.8 بن قبل الغاز وقبل دقيقة من وقتك. والكيس بيفضل يخسر جرامات كل يوم بعد كده وهو مرتاح، وعشان كده الكيس الطازة وزنه بيقل شوية كل صباح، والوزن اللي بتحمّص عليه مش هو الوزن اللي بتبيعه.">A kilo of green at a 15 per cent loss comes out at 850 grams: 150 grams left the drum as water, chaff and the gas the bean gives off. To put a kilo of roasted on the shelf you have to buy 1.176 kilos of green, one divided by 0.85, so that roasted kilo carries 258.8 of beans before gas or a minute of your time. The bag goes on losing a few grams a day after that as it rests, which is why a fresh bag weighs a little less every morning and why the weight you roast to is not the weight you sell.</p>
+    <p data-en="The batch: 220 of green, 15 of gas and 20 minutes at 60 is 255 for 850 grams, so 300 a kilo roasted and 5.40 a cup at 18 grams. Green is 86 per cent of that 255, and the loss is 38.8 of the 300 a roasted kilo, about 13 per cent of it. Your time is the only line that falls with size: the same 20 minutes over 5 kilos adds 4.7 a kilo instead of 23.5." data-ar="الشحنة: 220 أخضر و15 غاز و20 دقيقة على 60 يعني 255 لـ850 جرام، يعني 300 للكيلو المحمّص و5.40 للفنجان على 18 جرام. والأخضر 86% من الـ255، والفقد 38.8 من الـ300 بتوع الكيلو المحمّص، حوالي 13% منه. ووقتك هو السطر الوحيد اللي بيقل مع الحجم: نفس الـ20 دقيقة على 5 كيلو بتضيف 4.7 للكيلو بدل 23.5.">The batch: 220 of green, 15 of gas and 20 minutes at 60 is 255 for 850 grams, so 300 a kilo roasted and 5.40 a cup at 18 grams. Green is 86 per cent of that 255, and the loss is 38.8 of the 300 a roasted kilo, about 13 per cent of it. Your time is the only line that falls with size: the same 20 minutes over 5 kilos adds 4.7 a kilo instead of 23.5.</p>
+    <p data-en="What it leaves out: whether your machine really loses 15 per cent, which every bean, every roast level and every charge weight change; the rest between roasting and brewing, since a bag two weeks old and one brewed the same day are not the same coffee; the milk, the cup, the rent and the grinder; and that a heavier dose costs more a cup but also changes the brew ratio, so it is a different drink rather than the same one at a higher price." data-ar="واللي بتسيبه: إذا كانت ماكينتك فعلاً بتخسر 15%، وده بيتغير مع كل بن وكل درجة تحميص وكل كمية في الحمّاصة؛ والراحة بين التحميص والتحضير، لأن كيس عمره أسبوعين وكيس بيتحضّر في نفس اليوم مش نفس القهوة؛ واللبن والفنجان والإيجار والمطحنة؛ وإن الجرعة الأتقل بتغلي الفنجان بس كمان بتغير نسبة التحضير، فتبقى مشروب تاني مش نفس المشروب بسعر أعلى.">What it leaves out: whether your machine really loses 15 per cent, which every bean, every roast level and every charge weight change; the rest between roasting and brewing, since a bag two weeks old and one brewed the same day are not the same coffee; the milk, the cup, the rent and the grinder; and that a heavier dose costs more a cup but also changes the brew ratio, so it is a different drink rather than the same one at a higher price.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
