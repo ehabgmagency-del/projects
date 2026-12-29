@@ -217,7 +217,7 @@
     return new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x); }
   function n0(x){ return nf(x,0); } function n1(x){ return nf(x,1); }
   function num(el){ var v=parseFloat(String(el.value).replace(',','.')); return isFinite(v)?v:NaN; }
-  function money(x){ return iso(n0(x)+' '+elCur.value); }
+  function money(x){ return iso(n0(x))+' '+elCur.value; }
   function money1(x){ return iso(n1(x)+' '+elCur.value); }
   function pct(x){ return iso(n1(x)+'%'); }
 
