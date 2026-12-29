@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة القرض والتقسيط · التكلفة الحقيقية</title>
+<meta name="title-en" data-title-en="Loan & instalment calculator · what it really costs" data-title-ar="حاسبة القرض والتقسيط · التكلفة الحقيقية">
+<meta name="description" content="حاسبة القرض: القسط الشهري، وإجمالي الفوايد، والمبلغ اللي هتدفعه في الآخر.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/loan-payment/ar/">
+<meta property="og:title" content="حاسبة القرض والتقسيط · التكلفة الحقيقية">
+<meta property="og:description" content="حاسبة القرض: القسط الشهري، وإجمالي الفوايد، والمبلغ اللي هتدفعه في الآخر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/loan-payment/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr.own{background:var(--acc-soft)}
+  table.tbl tr.own td{font-weight:600}
+  table.tbl tr:last-child td{border-bottom:0}
+  .sec-h{font-size:17px;margin:34px 0 4px}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .cmp-line{margin:14px 0 0;font-size:15px;color:var(--ink2)}
+  .cmp-line b{color:var(--ink)}
+  .mono{font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Loan & instalment calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Monthly payment, total interest and the real annual cost of a loan or shop instalment, with reducing balance compared against flat rate at the same quoted percentage.","url":"https://ehabgmagency-del.github.io/projects/loan-payment/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does a flat interest rate cost more than a reducing one at the same percentage?","acceptedAnswer":{"@type":"Answer","text":"Flat interest is charged on the full original amount for the whole term, even though you only hold the full amount on the first day. Reducing interest is charged on what is still owed, which falls every month. The average balance of a reducing loan is about half the original amount, so the same quoted percentage on a flat loan buys roughly twice the interest."}},
+{"@type":"Question","name":"What does the real annual cost mean in this calculator?","acceptedAnswer":{"@type":"Answer","text":"It is the effective annual rate: the yearly rate that, compounded monthly, produces exactly the same payments for the same amount borrowed. It is calculated from the payment schedule, not from the quoted number, so offers with different wording can be compared on one figure."}},
+{"@type":"Question","name":"Does a longer term make a loan cheaper?","acceptedAnswer":{"@type":"Answer","text":"No. A longer term lowers the monthly payment and raises the total interest, because interest is charged on the balance for more months. The calculator shows both the payment and the total, so the trade-off is visible before signing."}},
+{"@type":"Question","name":"Are bank fees and insurance included?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator models interest only, compounded monthly, with no administrative fees, no insurance and no early-settlement penalty. Add any fixed fee to the borrowed amount to see its effect."}}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/loan-payment/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/loan-payment/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/loan-payment/">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a loan really costs you" data-ar="القرض بيكلفك كام فعلاً">القرض بيكلفك كام فعلاً</h1>
+  <p class="sub" data-en="Enter the amount, the quoted rate and the term. You get the monthly payment, the total interest, and the real annual cost of a flat-rate offer that hides behind a small percentage. Everything is computed here in your browser." data-ar="اكتب المبلغ والنسبة المعلنة والمدة. هتشوف القسط الشهري وإجمالي الفايدة والتكلفة السنوية الحقيقية للتقسيط بفايدة ثابتة اللي بيستخبى ورا نسبة صغيرة. كل الحساب بيتم هنا جوه المتصفح.">اكتب المبلغ والنسبة المعلنة والمدة. هتشوف القسط الشهري وإجمالي الفايدة والتكلفة السنوية الحقيقية للتقسيط بفايدة ثابتة اللي بيستخبى ورا نسبة صغيرة. كل الحساب بيتم هنا جوه المتصفح.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid g3">
+      <div class="field">
+        <label for="amount" data-en="Amount borrowed" data-ar="المبلغ المطلوب">المبلغ المطلوب</label>
+        <input type="number" id="amount" min="1" step="1000" value="100000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="rate" data-en="Quoted annual rate (%)" data-ar="النسبة السنوية المعلنة (%)">النسبة السنوية المعلنة (%)</label>
+        <input type="number" id="rate" min="0" step="0.25" value="18" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="years" data-en="Term (years)" data-ar="المدة (سنوات)">المدة (سنوات)</label>
+        <input type="number" id="years" min="0.5" max="30" step="0.5" value="3" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint" id="methodHint"></p>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="Why the monthly payment is the number it is" data-ar="ليه القسط الشهري بيطلع بالرقم ده">ليه القسط الشهري بيطلع بالرقم ده</h2>
+    <p data-en="Every month the lender charges interest on the balance that is still outstanding, and the rest of your payment reduces that balance. Because the balance falls, the interest part falls with it and the principal part grows, so the loan clears exactly on the last month. The payment is the one fixed amount that makes that sequence end at zero, which is why it is not simply the amount divided by the number of months." data-ar="كل شهر المُقرض بياخد فايدة على المتبقي من المبلغ، والباقي من القسط بيقلل المبلغ نفسه. ولأن المبلغ بيقل، جزء الفايدة بيقل معاه وجزء أصل المبلغ بيكبر، فالتمويل بيخلص بالظبط في آخر شهر. القسط هو المبلغ الثابت الوحيد اللي بيخلي السلسلة دي تنتهي عند صفر، عشان كده مش مجرد المبلغ مقسوم على عدد الشهور.">كل شهر المُقرض بياخد فايدة على المتبقي من المبلغ، والباقي من القسط بيقلل المبلغ نفسه. ولأن المبلغ بيقل، جزء الفايدة بيقل معاه وجزء أصل المبلغ بيكبر، فالتمويل بيخلص بالظبط في آخر شهر. القسط هو المبلغ الثابت الوحيد اللي بيخلي السلسلة دي تنتهي عند صفر، عشان كده مش مجرد المبلغ مقسوم على عدد الشهور.</p>
+
+    <h2 style="margin-top:26px" data-en="Why a flat rate is not the rate" data-ar="ليه الفايدة الثابتة مش هي النسبة">ليه الفايدة الثابتة مش هي النسبة</h2>
+    <p data-en="A flat rate is charged on the original amount for the whole term. You hold the full amount only on day one: by the middle of the term you owe about half of it, and the interest is still being charged on all of it. The average balance you actually use is roughly half the loan, so a flat percentage costs close to twice what the same percentage costs on a reducing balance. The calculator does not guess this: it finds the monthly rate that reproduces exactly the payments a flat offer asks for, then reports that rate for the year." data-ar="الفايدة الثابتة بتتحسب على المبلغ الأصلي طول المدة. انت ماسك المبلغ كامل في أول يوم بس: في نص المدة بتكون مديون بحوالي نصه، والفايدة لسه بتتحسب على المبلغ كله. يعني متوسط المبلغ اللي بتستخدمه فعليًا حوالي نص التمويل، فالنسبة الثابتة بتكلفك حوالي الضعف مقارنة بنفس النسبة على فايدة متناقصة. الحاسبة مش بتخمّن: بتدور على النسبة الشهرية اللي بتطلع نفس الأقساط بالظبط وبعدين تقولك النسبة السنوية الحقيقية.">الفايدة الثابتة بتتحسب على المبلغ الأصلي طول المدة. انت ماسك المبلغ كامل في أول يوم بس: في نص المدة بتكون مديون بحوالي نصه، والفايدة لسه بتتحسب على المبلغ كله. يعني متوسط المبلغ اللي بتستخدمه فعليًا حوالي نص التمويل، فالنسبة الثابتة بتكلفك حوالي الضعف مقارنة بنفس النسبة على فايدة متناقصة. الحاسبة مش بتخمّن: بتدور على النسبة الشهرية اللي بتطلع نفس الأقساط بالظبط وبعدين تقولك النسبة السنوية الحقيقية.</p>
+
+    <h2 style="margin-top:26px" data-en="What to compare before you sign" data-ar="تقارن إيه قبل ما توقّع">تقارن إيه قبل ما توقّع</h2>
+    <ul>
+      <li data-en="Total interest and real annual cost, never the monthly payment on its own. A longer term always lowers the payment and always raises the interest." data-ar="إجمالي الفايدة والتكلفة السنوية الحقيقية، مش القسط الشهري لوحده. المدة الأطول بتنزّل القسط وبتزوّد الفايدة دايمًا.">إجمالي الفايدة والتكلفة السنوية الحقيقية، مش القسط الشهري لوحده. المدة الأطول بتنزّل القسط وبتزوّد الفايدة دايمًا.</li>
+      <li data-en="Ask which method the quote uses. The same percentage means two very different totals depending on the answer." data-ar="اسأل العرض محسوب بأي طريقة. نفس النسبة بتعني إجماليين مختلفين جدًا حسب الإجابة.">اسأل العرض محسوب بأي طريقة. نفس النسبة بتعني إجماليين مختلفين جدًا حسب الإجابة.</li>
+      <li data-en="Add every fixed fee to the amount you borrow before comparing. An administrative fee is money you pay for the same loan." data-ar="ضيف أي مصاريف إدارية على المبلغ قبل المقارنة. المصاريف الثابتة فلوس بتدفعها على نفس التمويل.">ضيف أي مصاريف إدارية على المبلغ قبل المقارنة. المصاريف الثابتة فلوس بتدفعها على نفس التمويل.</li>
+      <li data-en="Check the early-settlement terms. A loan that charges the remaining interest when you pay it off early can cost more than one with a higher rate." data-ar="شوف شروط السداد المبكر. تمويل بياخد الفايدة المتبقية لو سددت بدري ممكن يكلفك أكتر من تمويل بنسبة أعلى.">شوف شروط السداد المبكر. تمويل بياخد الفايدة المتبقية لو سددت بدري ممكن يكلفك أكتر من تمويل بنسبة أعلى.</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <h2 data-en="Questions people ask" data-ar="أسئلة بتتكرر">أسئلة بتتكرر</h2>
+    <p><b data-en="Why is flat more expensive at the same percentage?" data-ar="ليه الفايدة الثابتة أغلى بنفس النسبة؟">ليه الفايدة الثابتة أغلى بنفس النسبة؟</b><br>
+      <span data-en="Because it is charged on the original amount for every month, while a reducing loan charges on a balance that keeps falling." data-ar="لأنها بتتحسب على المبلغ الأصلي كل شهر، بينما الفايدة المتناقصة بتتحسب على مبلغ بينزل كل شهر.">لأنها بتتحسب على المبلغ الأصلي كل شهر، بينما الفايدة المتناقصة بتتحسب على مبلغ بينزل كل شهر.</span></p>
+    <p><b data-en="What is the real annual cost?" data-ar="إيه هي التكلفة السنوية الحقيقية؟">إيه هي التكلفة السنوية الحقيقية؟</b><br>
+      <span data-en="The yearly rate that, compounded monthly, produces exactly the payments you were quoted. It is computed from the schedule, so two offers worded differently can be compared on one number." data-ar="النسبة السنوية اللي لو اتحسبت شهريًا بتطلع نفس الأقساط اللي اتعرضت عليك بالظبط. بتتحسب من جدول السداد، فتقدر تقارن عرضين مكتوبين بطريقتين مختلفتين برقم واحد.">النسبة السنوية اللي لو اتحسبت شهريًا بتطلع نفس الأقساط اللي اتعرضت عليك بالظبط. بتتحسب من جدول السداد، فتقدر تقارن عرضين مكتوبين بطريقتين مختلفتين برقم واحد.</span></p>
+    <p><b data-en="Does a longer term help?" data-ar="المدة الأطول بتفيد؟">المدة الأطول بتفيد؟</b><br>
+      <span data-en="It lowers the monthly payment and raises the total interest. Only you can weigh the two, but both figures are on screen before you decide." data-ar="بتنزّل القسط الشهري وبتزوّد إجمالي الفايدة. الموازنة بينهم قرارك، بس الرقمين قدامك قبل ما تقرر.">بتنزّل القسط الشهري وبتزوّد إجمالي الفايدة. الموازنة بينهم قرارك، بس الرقمين قدامك قبل ما تقرر.</span></p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out');
+  var tabsEl=document.getElementById('tabs');
+  var hintEl=document.getElementById('methodHint');
+  var state={amount:100000, rate:18, years:3, method:'reducing'};
+
+  var T={
+    en:{
+      cur:'EGP', month:'Monthly payment', totalInt:'Total interest', totalPaid:'Total paid',
+      real:'Real annual cost', perYear:'a year', ofLoan:'Interest as a share of the loan',
+      tabRed:'Reducing balance', tabFlat:'Flat rate',
+      hintRed:'Interest is charged on what is still owed, so it falls every month. This is how a bank loan or a car loan is usually priced.',
+      hintFlat:'Interest is charged on the original amount for the whole term. Most shop and appliance instalments are quoted this way.',
+      badge:'Real cost', badgeFlat:'Flat rate',
+      flatV:'{r}% flat is really {e} a year',
+      flatP:'Flat interest is charged on the full {p} for all {n} months, so you pay {ti} in interest: {pc} of what you borrowed.',
+      redV:'Real annual cost: {e}',
+      redP:'{n} months at {r}% reducing balance costs {ti} in interest on {p}.',
+      cmpH:'Reducing vs flat at the same quoted rate', colMethod:'Method',
+      colMonth:'Monthly', colInt:'Total interest', colReal:'Real annual cost',
+      cmpMore:'At the same quoted rate the flat offer costs {d} more in interest, {p} more.',
+      cmpSame:'Both methods come to the same cost with these inputs.',
+      schedH:'Year by year', y:'Year', paid:'Paid', int:'Interest', prin:'Principal', bal:'Balance at year end',
+      note:'Interest compounds monthly, payments at the end of each month, no administrative fees and no insurance. Add any fixed fee to the amount to see its effect.',
+      bad:'Enter an amount, a rate and a term to see the numbers.',
+      months:'months'
+    },
+    ar:{
+      cur:'ج.م', month:'القسط الشهري', totalInt:'إجمالي الفايدة', totalPaid:'إجمالي المسدد',
+      real:'التكلفة السنوية الحقيقية', perYear:'في السنة', ofLoan:'الفايدة كنسبة من المبلغ',
+      tabRed:'فايدة متناقصة', tabFlat:'فايدة ثابتة',
+      hintRed:'الفايدة بتتحسب على المتبقي من المبلغ، فبتقل كل شهر. دي الطريقة اللي بيتحسب بيها قرض البنك أو تمويل العربية عادةً.',
+      hintFlat:'الفايدة بتتحسب على المبلغ الأصلي طول المدة. أغلب تقسيط المحلات والأجهزة بيتحسب بالطريقة دي.',
+      badge:'التكلفة الحقيقية', badgeFlat:'فايدة ثابتة',
+      flatV:'{r}% ثابتة معناها {e} في السنة فعليًا',
+      flatP:'الفايدة الثابتة بتتحسب على المبلغ كامل ({p}) طول الـ{n} شهر، فبتدفع {ti} فايدة، يعني {pc} من المبلغ اللي استلفته.',
+      redV:'التكلفة السنوية الحقيقية: {e}',
+      redP:'تمويل {p} بفايدة متناقصة {r}% على {n} شهر بيكلفك {ti} فايدة.',
+      cmpH:'المتناقصة مقابل الثابتة بنفس النسبة المعلنة', colMethod:'الطريقة',
+      colMonth:'القسط الشهري', colInt:'إجمالي الفايدة', colReal:'التكلفة السنوية الحقيقية',
+      cmpMore:'بنفس النسبة المعلنة، التقسيط بفايدة ثابتة بيكلفك {d} زيادة في الفايدة، {p} أكتر.',
+      cmpSame:'الطريقتين بيطلعوا نفس التكلفة بالأرقام دي.',
+      schedH:'سنة بسنة', y:'السنة', paid:'المسدد', int:'الفايدة', prin:'أصل المبلغ', bal:'المتبقي آخر السنة',
+      note:'الفايدة بتتحسب شهريًا، والقسط في آخر كل شهر، من غير مصاريف إدارية ولا تأمين. ضيف أي مصاريف ثابتة على المبلغ عشان تشوف تأثيرها.',
+      bad:'اكتب المبلغ والنسبة والمدة عشان تشوف الأرقام.',
+      months:'شهر'
+    }
+  };
+
+  function lang(){ return document.documentElement.lang==='ar'?'ar':'en'; }
+  function t(k){ return T[lang()][k]; }
+  function iso(s){ return '\u2066'+s+'\u2069'; }
+  function num(x,d){
+    if(!isFinite(x)) return '—';
+    var dd=(d===undefined)?0:d;
+    return new Intl.NumberFormat('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}).format(x);
+  }
+  function money(x){ return iso(num(x,0))+' '+t('cur'); }
+  function pct(x,d){ return '\u2066'+num(x,(d===undefined)?1:d)+'%\u2069'; }
+  function trim(x){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(x); }
+  function fill(str,map){
+    return str.replace(/\{(\w+)\}/g,function(m,k){ return (k in map)?map[k]:m; });
+  }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+  // ---- math ----
+  function annuity(P,i,n){ if(i===0) return P/n; return P*i/(1-Math.pow(1+i,-n)); }
+  function buildReducing(P,i,n,pay){
+    var bal=P, rows=[];
+    for(var m=1;m<=n;m++){
+      var int=bal*i, prin=pay-int;
+      if(m===n || prin>bal) prin=bal;
+      bal=bal-prin; if(bal<0) bal=0;
+      rows.push({int:int,prin:prin,paid:int+prin,bal:bal});
+    }
+    return rows;
+  }
+  function buildFlat(P,r,n){
+    var intP=P*(r/100)/12, prinP=P/n, bal=P, rows=[];
+    for(var m=1;m<=n;m++){
+      var prin=(m===n)?bal:prinP;
+      bal=Math.max(0,bal-prin);
+      rows.push({int:intP,prin:prin,paid:intP+prin,bal:bal});
+    }
+    return rows;
+  }
+  function sumInt(rows){ var s=0; rows.forEach(function(r){s+=r.int;}); return s; }
+  function effective(pay,P,n){
+    function f(m){ return (m<=0)? pay*n-P : pay*(1-Math.pow(1+m,-n))/m - P; }
+    if(f(0)<=0) return 0;
+    var lo=0, hi=1;
+    if(f(hi)>0) return hi;
+    for(var k=0;k<160;k++){ var mid=(lo+hi)/2; if(f(mid)>0) lo=mid; else hi=mid; }
+    var m=(lo+hi)/2;
+    return Math.pow(1+m,12)-1;
+  }
+  function yearly(rows){
+    var ys=[], cur=null;
+    rows.forEach(function(r,idx){
+      if(idx%12===0){ cur={paid:0,int:0,prin:0,bal:0}; ys.push(cur); }
+      cur.paid+=r.paid; cur.int+=r.int; cur.prin+=r.prin; cur.bal=r.bal;
+    });
+    return ys;
+  }
+
+  // ---- ui ----
+  function buildTabs(){
+    tabsEl.innerHTML='';
+    [['reducing',t('tabRed')],['flat',t('tabFlat')]].forEach(function(pair){
+      var b=document.createElement('button');
+      b.textContent=pair[1];
+      b.setAttribute('aria-pressed', state.method===pair[0]);
+      b.onclick=function(){ state.method=pair[0]; buildTabs(); render(); };
+      tabsEl.appendChild(b);
+    });
+    hintEl.textContent = state.method==='flat' ? t('hintFlat') : t('hintRed');
+  }
+  function kpi(label,val,sub){
+    return '<div class="kpi"><span>'+esc(label)+'</span><strong>'+val+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</div>';
+  }
+  function cmpRow(name,pay,intR,ear,own){
+    return '<tr'+(own?' class="own"':'')+'><td>'+esc(name)+'</td><td class="n">'+money(pay)+'</td><td class="n">'+money(intR)+'</td><td class="n">'+pct(ear*100,2)+'</td></tr>';
+  }
+  function render(){
+    var P=+state.amount, r=+state.rate, yrs=+state.years;
+    if(!(P>0) || !(r>=0) || !(yrs>0)){ out.innerHTML='<p class="hint">'+esc(t('bad'))+'</p>'; return; }
+    var n=Math.round(yrs*12), i=r/100/12;
+
+    var payR=annuity(P,i,n);
+    var rowsR=buildReducing(P,i,n,payR);
+    var intR=sumInt(rowsR);
+    var earR=effective(payR,P,n);
+
+    var intF=P*(r/100)*(n/12);
+    var payF=(P+intF)/n;
+    var earF=effective(payF,P,n);
+
+    var flat=state.method==='flat';
+    var pay=flat?payF:payR, intTot=flat?intF:intR, ear=flat?earF:earR;
+    var rows=flat?buildFlat(P,r,n):rowsR;
+    var total=pay*n;
+
+    var h3 = flat
+      ? fill(t('flatV'),{r:iso(trim(r)),e:pct(ear*100,2)})
+      : fill(t('redV'),{e:pct(ear*100,2)});
+    var p = flat
+      ? fill(t('flatP'),{p:money(P),n:iso(num(n)),ti:money(intTot),pc:pct(intTot/P*100,1)})
+      : fill(t('redP'),{r:iso(trim(r)),n:iso(num(n)),ti:money(intTot),p:money(P)});
+
+    var html='';
+    html+='<div class="verdict '+(flat?'v-warn':'v-ok')+'">'
+        + '<span class="badge">'+esc(flat?t('badgeFlat'):t('badge'))+'</span>'
+        + '<div><h3>'+h3+'</h3><p>'+p+'</p></div></div>';
+
+    html+='<div class="kpis">'
+        + kpi(t('month'),money(pay))
+        + kpi(t('totalInt'),money(intTot))
+        + kpi(t('totalPaid'),money(total))
+        + kpi(t('real'),pct(ear*100,2))
+        + kpi(t('ofLoan'),pct(intTot/P*100,1))
+        + '</div>';
+
+    // comparison
+    var diff=intF-intR, diffPct=(intR>0)?(diff/intR*100):0;
+    html+='<h3 class="sec-h">'+esc(t('cmpH'))+'</h3>';
+    html+='<div class="tbl-wrap"><table class="tbl"><thead><tr>'
+        + '<th>'+esc(t('colMethod'))+'</th><th>'+esc(t('colMonth'))+'</th><th>'+esc(t('colInt'))+'</th><th>'+esc(t('colReal'))+'</th>'
+        + '</tr></thead><tbody>'
+        + cmpRow(t('tabRed'),payR,intR,earR,!flat)
+        + cmpRow(t('tabFlat'),payF,intF,earF,flat)
+        + '</tbody></table></div>';
+    html+='<p class="cmp-line">'+ (Math.abs(diff)<1 ? esc(t('cmpSame')) : fill(t('cmpMore'),{d:'<b>'+money(diff)+'</b>', p:'<b>'+pct(diffPct,0)+'</b>'})) +'</p>';
+
+    // schedule
+    var ys=yearly(rows);
+    html+='<h3 class="sec-h">'+esc(t('schedH'))+'</h3>';
+    html+='<div class="tbl-wrap"><table class="tbl"><thead><tr>'
+        + '<th>'+esc(t('y'))+'</th><th>'+esc(t('paid'))+'</th><th>'+esc(t('int'))+'</th><th>'+esc(t('prin'))+'</th><th>'+esc(t('bal'))+'</th>'
+        + '</tr></thead><tbody>';
+    ys.forEach(function(yv,idx){
+      html+='<tr><td class="n">'+iso(num(idx+1))+'</td><td class="n">'+money(yv.paid)+'</td><td class="n">'+money(yv.int)+'</td><td class="n">'+money(yv.prin)+'</td><td class="n">'+money(yv.bal)+'</td></tr>';
+    });
+    html+='</tbody></table></div>';
+    html+='<p class="note">'+esc(t('note'))+'</p>';
+
+    out.innerHTML=html;
+  }
+
+  ['amount','rate','years'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',function(){ state[id]=el.value; render(); });
+  });
+  document.addEventListener('langchange',function(){ buildTabs(); render(); });
+
+  var q=new URLSearchParams(location.search);
+  if(q.get('method')==='flat') state.method='flat';
+  ['amount','rate','years'].forEach(function(k){
+    var v=q.get(k); if(v && +v>0){ state[k]=v; document.getElementById(k).value=v; }
+  });
+
+  buildTabs();
+  render();
+})();
+</script>
+</body></html>
