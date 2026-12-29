@@ -21,7 +21,8 @@
   function kvaNeeded(watts,pf){ return pf>0?watts/(pf*1000):0; }
   function pickSize(kva,ladder){ for(var i=0;i<ladder.length;i++){ if(ladder[i]>=kva) return ladder[i]; } return ladder[ladder.length-1]; }
   function loadPct(watts,sizeKva,pf){ var cap=sizeKva*pf*1000; return cap>0?watts/cap*100:0; }
-  function litresHour(sizeKva,loadFrac,lpkwh){ return sizeKva*loadFrac*lpkwh; }
+  function kwOut(sizeKva,pf,loadFrac){ return sizeKva*pf*loadFrac; }
+  function litresHour(kw,lpkwh){ return kw*lpkwh; }
   /*MATH-END*/
 
   var elW=document.getElementById('watts'), elS=document.getElementById('surge'), elPF=document.getElementById('pf');
@@ -52,12 +53,13 @@
     var need=Math.max(runKva,surgeKva);
     var size=pickSize(need,LADDER);
     var load=loadPct(s.w,size,s.pf)/100;
-    var lph=litresHour(size,load,s.lp);
+    var kw=kwOut(size,s.pf,load);
+    var lph=litresHour(kw,s.lp);
     var fuelMonth=lph*s.h*30, fuelCostMonth=fuelMonth*s.fp;
     var maintMonth=s.mt*s.h*30;
-    var kwhMonth=size*load*s.h*30;
+    var kwhMonth=kw*s.h*30;
     var costKwh=kwhMonth>0?(fuelCostMonth+maintMonth)/kwhMonth:0;
-    return {runKva:runKva, surgeKva:surgeKva, need:need, size:size, load:load, loadPct:loadPct(s.w,size,s.pf),
+    return {runKva:runKva, surgeKva:surgeKva, need:need, size:size, load:load, kw:kw, loadPct:loadPct(s.w,size,s.pf),
       lph:lph, fuelMonth:fuelMonth, fuelCostMonth:fuelCostMonth, maintMonth:maintMonth, kwhMonth:kwhMonth,
       costKwh:costKwh, gridMonth:s.grid*kwhMonth, saving:fuelCostMonth+maintMonth-s.grid*kwhMonth,
       headroom:size-need};
@@ -98,16 +100,16 @@
         [T('An hour','في الساعة'), lU(c.lph,2), T('at this load','على التحميل ده')],
         [T('A month','في الشهر'), lU(c.fuelMonth,0), hU(s.h)+T(' a day',' في اليوم')],
         [T('Output a month','الكهربا في الشهر'), uv(c.kwhMonth,T('kWh','كيلوواط ساعة'),0), T('at this load','على التحميل ده')],
-        [T('A kWh','الكيلوواط ساعة'), lU(c.lph/Math.max(c.size*c.load,0.001),3), T('of fuel','بنزين')]
+        [T('A kWh','الكيلوواط ساعة'), lU(c.lph/Math.max(c.kw,0.001),3), T('of fuel','بنزين')]
       ]);
     noteF.innerHTML = (L()==='ar')
       ? twoLines('بأرقامك: '+FX(fixed(c.lph,2))+' لتر في الساعة، و'+FX(fixed(c.fuelMonth,0))+' لتر في الشهر، و'+FX(fixed(c.kwhMonth,0))+' كيلوواط ساعة.',
-          'size '+fixed(c.size,1)+' × load '+fixed(c.load,3)+' × '+fixed(s.lp,2)+' = '+fixed(c.lph,2)+' L/h · month '+fixed(c.lph,2)+' × '+fixed(s.h,0)+' × 30 = '+fixed(c.fuelMonth,0)+' L · output '+fixed(c.size,1)+' × '+fixed(c.load,3)+' × '+fixed(s.h,0)+' × 30 = '+fixed(c.kwhMonth,0)+' kWh')
-      : 'With your numbers: '+LTR(fixed(c.size,1))+' kVA at '+LTR(fixed(c.load,3))+' of its capacity is '+LTR(fixed(c.size*c.load,2))+' kW out, and at '+LTR(fixed(s.lp,2))+' litres a kilowatt hour that is '+LTR(fixed(c.lph,2))+' litres an hour. A month of '+LTR(fixed(s.h,0))+' hours a day is '+LTR(fixed(c.fuelMonth,0))+' litres and '+LTR(fixed(c.kwhMonth,0))+' kWh.';
+          'kW out '+fixed(c.size,1)+' kVA × '+fixed(s.pf,2)+' × '+fixed(c.load,3)+' = '+fixed(c.kw,2)+' kW · fuel '+fixed(c.kw,2)+' × '+fixed(s.lp,2)+' = '+fixed(c.lph,2)+' L/h · month '+fixed(c.lph,2)+' × '+fixed(s.h,0)+' × 30 = '+fixed(c.fuelMonth,0)+' L · output '+fixed(c.kw,2)+' × '+fixed(s.h,0)+' × 30 = '+fixed(c.kwhMonth,0)+' kWh')
+      : 'With your numbers: '+LTR(fixed(c.size,1))+' kVA at '+LTR(fixed(s.pf,2))+' power factor and '+LTR(fixed(c.load,3))+' load is '+LTR(fixed(c.kw,2))+' kW of real output, and at '+LTR(fixed(s.lp,2))+' litres a kilowatt hour that is '+LTR(fixed(c.lph,2))+' litres an hour. A month of '+LTR(fixed(s.h,0))+' hours a day is '+LTR(fixed(c.fuelMonth,0))+' litres and '+LTR(fixed(c.kwhMonth,0))+' kWh.';
     var tr=[];
     [0.25,0.4,0.5,0.75,1].forEach(function(ld){
-      var l2=litresHour(c.size,ld,s.lp);
-      tr.push([{t:pc(ld*100,0),hl:Math.abs(ld-c.load)<0.03},{t:kwU(c.size*ld),n:1},{t:lU(l2,2),n:1},{t:money(l2*s.fp),n:1}]);
+      var k2=kwOut(c.size,s.pf,ld), l2=litresHour(k2,s.lp);
+      tr.push([{t:pc(ld*100,0),hl:Math.abs(ld-c.load)<0.03},{t:kwU(k2),n:1},{t:lU(l2,2),n:1},{t:money(l2*s.fp),n:1}]);
     });
     wrapF.innerHTML = table([T('Load','التحميل'),T('Out','الخارج'),T('An hour','في الساعة'),T('Cost','تكلفة')],tr);
   }
@@ -131,7 +133,7 @@
       : 'With your numbers: fuel = '+LTR(fixed(c.fuelMonth,0))+' litres × '+LTR(fixed(s.fp,2))+' = '+LTR(fixed(c.fuelCostMonth,0))+' EGP. Service = '+LTR(fixed(s.mt,2))+' an hour × '+LTR(fixed(s.h,0))+' × 30 = '+LTR(fixed(c.maintMonth,0))+' EGP. Over '+LTR(fixed(c.kwhMonth,0))+' kWh that is '+LTR(fixed(c.costKwh,2))+' EGP a kWh, against '+LTR(fixed(s.grid,2))+' on the grid.';
     var tr=[];
     [1,2,4,6,8].forEach(function(hh){
-      var fm=litresHour(c.size,c.load,s.lp)*hh*30, fc=fm*s.fp, mt=s.mt*hh*30, kwh=c.size*c.load*hh*30;
+      var fm=litresHour(c.kw,s.lp)*hh*30, fc=fm*s.fp, mt=s.mt*hh*30, kwh=c.kw*hh*30;
       var per=kwh>0?(fc+mt)/kwh:0;
       tr.push([{t:hU(hh),hl:Math.abs(hh-s.h)<0.01},{t:money(fc+mt),n:1},{t:uv(kwh,T('kWh','كيلوواط ساعة'),0),n:1},{t:money(per,2),n:1}]);
     });
