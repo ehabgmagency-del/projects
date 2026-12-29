@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://ehabgmagency-del.github.io/projects/appliance-cost/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/cold-box/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/cold-box/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/cold-box/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/cold-box/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/cold-box/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/cold-box/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/cold-box/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/cold-box/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/cold-box/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/generator/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/generator/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/generator/ar/"/>
@@ -64,7 +71,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/concrete-slab/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/concrete-slab/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/concrete-slab/"/></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/glass-pane/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/glass-pane/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/glass-pane/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/glass-pane/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/glass-pane/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/glass-pane/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/glass-pane/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/glass-pane/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/glass-pane/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/gypsum-ceiling/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/gypsum-ceiling/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/gypsum-ceiling/ar/"/>
@@ -115,7 +129,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/duct-air/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/duct-air/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/lift-sizing/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/plot-area/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/plot-area/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/plot-area/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/plot-area/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/plot-area/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/plot-area/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/plot-area/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/plot-area/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/plot-area/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/book-binding/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/book-binding/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/book-binding/ar/"/>
@@ -125,7 +146,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/book-binding/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/book-binding/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/camera-planner/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/carton-loading/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/carton-loading/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/carton-loading/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/carton-loading/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/carton-loading/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/carton-loading/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/carton-loading/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/carton-loading/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/carton-loading/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/paper-weight/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/paper-weight/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/paper-weight/ar/"/>
@@ -195,7 +223,14 @@
   <url><loc>https://ehabgmagency-del.github.io/projects/weld-cost/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/key-bitting/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/lye-calc/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/ac-sizing/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/ac-sizing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/ac-sizing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/ac-sizing/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/ac-sizing/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/ac-sizing/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/ac-sizing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/ac-sizing/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/ac-sizing/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/fabric-yardage/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/fabric-yardage/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/fabric-yardage/ar/"/>
@@ -242,7 +277,14 @@
   <url><loc>https://ehabgmagency-del.github.io/projects/tyre-cost/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/aquarium-planner/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/bread-dough/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/curtain-fabric/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/curtain-fabric/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/curtain-fabric/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/curtain-fabric/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/gas-cylinder/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/gas-cylinder/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/gas-cylinder/ar/"/>
@@ -253,7 +295,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/gas-cylinder/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/pan-converter/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/pet-planner/</loc></url>
-  <url><loc>https://ehabgmagency-del.github.io/projects/sofa-recover/</loc></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/sofa-recover/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/sofa-recover/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/sofa-recover/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/sofa-recover/"/></url>
+  <url><loc>https://ehabgmagency-del.github.io/projects/sofa-recover/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/sofa-recover/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/sofa-recover/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/sofa-recover/"/></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/tv-distance/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/room-reverb/</loc></url>
   <url><loc>https://ehabgmagency-del.github.io/projects/download-time/</loc></url>
