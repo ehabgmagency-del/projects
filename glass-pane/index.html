@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass: weight, cutting and what the offcuts cost</title>
+<meta name="title-en" data-title-en="Glass: weight, cutting and what the offcuts cost" data-title-ar="الزجاج: الوزن والقص وتكلفة الهوالك">
+<meta name="description" content="Free glass calculator: the weight of a pane from its size and thickness, how many panes fit a sheet either way round, the sheets you have to buy, and the real cost of the glass you use.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/glass-pane/">
+<meta property="og:title" content="Glass weight, cutting and offcut cost">
+<meta property="og:description" content="Weight a pane, panes a sheet, sheets to buy and the cost of the glass you use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/glass-pane/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Glass calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"The weight of a glass pane from size and thickness, the panes a sheet takes both ways round, the sheets to buy with waste, and the cost of the glass actually used.","url":"https://ehabgmagency-del.github.io/projects/glass-pane/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much does a square metre of 10 mm glass weigh?","acceptedAnswer":{"@type":"Answer","text":"25 kilograms. Glass is about 2.5 kilograms a square metre for every millimetre of thickness, so a square metre of 10 mm is 25 and a square metre of 4 mm is 10."}},
+{"@type":"Question","name":"How many 1000 by 500 panes fit a 3210 by 2250 glass sheet?","acceptedAnswer":{"@type":"Answer","text":"Twelve, and the same either way round: three by four the way the pane is drawn and six by two turned. A pane of a different proportion often fits better one way than the other."}},
+{"@type":"Question","name":"Why does cut glass cost more than the price a square metre?","acceptedAnswer":{"@type":"Answer","text":"Because you pay for the whole sheet and use part of it. Six panes of half a square metre is 3 square metres, but they come off one 7.22 square metre sheet, so the glass you use costs 2.4 times the list price."}}]}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What a pane weighs, what it cuts from, and what it really costs" data-ar="اللوح وزنه كام، وبيتقص من إيه، وتكلفته الحقيقية">What a pane weighs, what it cuts from, and what it really costs</h1>
+  <p class="sub" data-en="Glass is about 2.5 kilograms a square metre for every millimetre of thickness, and that one number gives you the weight of any pane, the load on the frame and whether one person can carry it. Then the cutting: a sheet takes a certain number of panes either way round, and you buy the whole sheet whether you use it or not. This is arithmetic on the numbers you enter, not a glazing or a safety specification." data-ar="الزجاج حوالي 2.5 كيلو للمتر المربع لكل مللي تخانة، والرقم الواحد ده بيديك وزن أي لوح والحمل على الإطار وهل واحد يقدر يشيله. وبعدين القص: الفرخ بياخد عدد ألواح معين في الاتجاهين، وإنت بتشتري الفرخ كله استخدمته أو لأ. ده حساب على الأرقام اللي إنت بتدخلها، ومش مواصفة زجاج ولا مواصفة أمان.">Glass is about 2.5 kilograms a square metre for every millimetre of thickness, and that one number gives you the weight of any pane, the load on the frame and whether one person can carry it. Then the cutting: a sheet takes a certain number of panes either way round, and you buy the whole sheet whether you use it or not. This is arithmetic on the numbers you enter, not a glazing or a safety specification.</p>
+
+  <div class="panel">
+    <div class="grid g3" style="margin-bottom:6px">
+      <div class="field"><label for="pw" data-en="Pane width (mm)" data-ar="عرض اللوح (مم)">Pane width (mm)</label><input type="number" id="pw" value="1000" min="50" max="6000" step="10"></div>
+      <div class="field"><label for="ph" data-en="Pane height (mm)" data-ar="طول اللوح (مم)">Pane height (mm)</label><input type="number" id="ph" value="500" min="50" max="6000" step="10"></div>
+      <div class="field"><label for="thick" data-en="Thickness (mm)" data-ar="التخانة (مم)">Thickness (mm)</label><input type="number" id="thick" value="10" min="2" max="25" step="1"></div>
+      <div class="field"><label for="panes" data-en="Panes needed" data-ar="عدد الألواح المطلوبة">Panes needed</label><input type="number" id="panes" value="6" min="1" max="500" step="1"></div>
+      <div class="field"><label for="sw" data-en="Sheet width (mm)" data-ar="عرض الفرخ (مم)">Sheet width (mm)</label><input type="number" id="sw" value="3210" min="300" max="9000" step="10"></div>
+      <div class="field"><label for="sh" data-en="Sheet height (mm)" data-ar="طول الفرخ (مم)">Sheet height (mm)</label><input type="number" id="sh" value="2250" min="300" max="9000" step="10"></div>
+      <div class="field"><label for="price" data-en="Glass a m²" data-ar="سعر متر الزجاج">Glass a m²</label><input type="number" id="price" value="900" min="1" max="20000" step="50"></div>
+      <div class="field"><label for="waste" data-en="Waste (%)" data-ar="الهالك (%)">Waste (%)</label><input type="number" id="waste" value="10" min="0" max="50" step="5"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="pane" aria-pressed="true" data-en="The pane" data-ar="اللوح">The pane</button>
+      <button data-tab="cut" aria-pressed="false" data-en="The cutting" data-ar="القص">The cutting</button>
+      <button data-tab="money" aria-pressed="false" data-en="The money" data-ar="الفلوس">The money</button>
+    </div>
+
+    <div id="pane-pane">
+      <p class="hint" data-en="Weight is the area in square metres times the thickness in millimetres times 2.5, so the thickness is what makes a pane heavy: doubling it doubles the weight, and the area is already doing the rest. That number is what the frame, the hinges and your back have to carry, and it is the first thing to know before ordering." data-ar="الوزن هو المساحة بالمتر المربع × التخانة بالمللي × 2.5، فالتخانة هي اللي بتخلي اللوح تقيل: تضاعفها يتضاعف الوزن، والمساحة أصلاً بتعمل الباقي. والرقم ده هو اللي الإطار والمفصلات وضهرك بيشيلوه، وهو أول حاجة تعرفها قبل ما تطلب.">Weight is the area in square metres times the thickness in millimetres times 2.5, so the thickness is what makes a pane heavy: doubling it doubles the weight, and the area is already doing the rest. That number is what the frame, the hinges and your back have to carry, and it is the first thing to know before ordering.</p>
+      <div class="out" id="out-pane"></div>
+      <p class="note" id="note-pane"></p>
+      <div class="tbl-wrap" id="wrap-pane"></div>
+    </div>
+
+    <div id="pane-cut">
+      <p class="hint" data-en="A sheet takes whole panes only, so the count is the sheet edge divided by the pane edge, rounded down, in each direction, multiplied together, and you try both orientations because a rotated pane often fits differently. Sheets are then the panes divided by what fits, plus the waste for breaks and bad cuts." data-ar="الفرخ بياخد ألواح كاملة بس، فالعدد هو حرف الفرخ ÷ حرف اللوح مقرّب لتحت في كل اتجاه، مضروبين في بعض، وبتجرب الاتجاهين لأن اللوح الملفوف بيدخل غير المقلوب. وبعد كده الأفرخ هي الألواح ÷ اللي بيدخل، زايد الهالك للكسر والقص الغلط.">A sheet takes whole panes only, so the count is the sheet edge divided by the pane edge, rounded down, in each direction, multiplied together, and you try both orientations because a rotated pane often fits differently. Sheets are then the panes divided by what fits, plus the waste for breaks and bad cuts.</p>
+      <div class="out" id="out-cut"></div>
+      <p class="note" id="note-cut"></p>
+      <div class="tbl-wrap" id="wrap-cut"></div>
+    </div>
+
+    <div id="pane-money" hidden>
+      <p class="hint" data-en="You pay for the sheet, not for the panes, so the price a square metre is only the start: the cost that matters is the sheet divided by the glass you actually use. A job that fills the sheet pays the list price, and a job that uses a corner of it pays several times that. That is why a small order is often cheaper cut from an offcut the workshop already has." data-ar="إنت بتدفع تمن الفرخ مش تمن الألواح، فسعر المتر مربع بداية بس: التكلفة اللي تهم هي الفرخ ÷ الزجاج اللي بتستخدمه فعلاً. الشغل اللي بيملا الفرخ بيدفع السعر المعلن، والشغل اللي بياخد ركن منه بيدفع أضعافه. وعشان كده الطلبية الصغيرة كتير بتبقى أرخص لو اتقصت من هالك موجود عند الورشة.">You pay for the sheet, not for the panes, so the price a square metre is only the start: the cost that matters is the sheet divided by the glass you actually use. A job that fills the sheet pays the list price, and a job that uses a corner of it pays several times that. That is why a small order is often cheaper cut from an offcut the workshop already has.</p>
+      <div class="out" id="out-money"></div>
+      <p class="note" id="note-money"></p>
+      <div class="tbl-wrap" id="wrap-money"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">Why the numbers are what they are</h2>
+    <p data-en="A pane of 1000 by 500 at 10 mm is half a square metre, so it weighs 12.5 kilograms: half a metre times 10 millimetres times 2.5. Six of them are 3 square metres and 75 kilograms, which is a two person lift and a frame that has to be told about it. The same pane at 6 mm is 7.5 kilograms and at 15 mm it is 18.75, and nothing else about the pane changed." data-ar="لوح 1000 في 500 على 10 مم نص متر مربع، فوزنه 12.5 كيلو: نص متر × 10 مللي × 2.5. وستة منهم 3 متر مربع و75 كيلو، ودي شيلة اتنين وإطار لازم يبقى عارف. ونفس اللوح على 6 مم يبقى 7.5 كيلو وعلى 15 مم يبقى 18.75، ومفيش حاجة تانية في اللوح اتغيرت.">A pane of 1000 by 500 at 10 mm is half a square metre, so it weighs 12.5 kilograms: half a metre times 10 millimetres times 2.5. Six of them are 3 square metres and 75 kilograms, which is a two person lift and a frame that has to be told about it. The same pane at 6 mm is 7.5 kilograms and at 15 mm it is 18.75, and nothing else about the pane changed.</p>
+    <p data-en="The 3210 by 2250 sheet takes 12 of them, three across by four up, and turned it is six by two, which is also 12: the pane divides the sheet neatly both ways, and that is the lucky case. One sheet is 7.22 square metres at 900, which is 6,500.25 for 3 square metres of glass you will use, so the glass in the job costs 2,167 a square metre rather than 900, and the offcuts are the difference." data-ar="الفرخ 3210 في 2250 بياخد 12 منهم، تلاتة في العرض وأربعة في الطول، وملفوف بيبقى ستة في اتنين، وبرضه 12: اللوح بيقسم الفرخ مظبوط في الاتجاهين، ودي الحالة الحلوة. والفرخ 7.22 متر مربع على 900 يعني 6,500.25 مقابل 3 متر مربع هتستخدمهم، فالزجاج في الشغل بيتكلف 2,167 للمتر بدل 900، والهوالك هي الفرق.">The 3210 by 2250 sheet takes 12 of them, three across by four up, and turned it is six by two, which is also 12: the pane divides the sheet neatly both ways, and that is the lucky case. One sheet is 7.22 square metres at 900, which is 6,500.25 for 3 square metres of glass you will use, so the glass in the job costs 2,167 a square metre rather than 900, and the offcuts are the difference.</p>
+    <p data-en="What it leaves out: whether the glass is the right thickness for the span and the wind load, which is a glazing calculation and not this one; whether it has to be tempered or laminated, which changes both the price and the cutting, because tempered glass is cut before it is tempered and cannot be cut after; the edge work, the holes and the delivery, which workshops charge separately; and the fact that glass breaks in handling, which is what the waste percentage is standing in for. Check the span and the type with the workshop before you order, and measure the opening twice." data-ar="واللي بتسيبه: إذا كانت التخانة مظبوطة على البحر وحمل الريح، وده حساب زجاج مش الحساب ده؛ وإذا كان لازم يتسخّن أو يتلزق، وده بيغير السعر والقص، لأن الزجاج المسخّن بيتقص قبل التسخين ومش بيتقص بعده؛ وتشطيب الحروف والخروم والتوصيل، والورشة بتحاسبهم لوحدهم؛ وإن الزجاج بيتكسر في الشيل، ودي اللي نسبة الهالك واقفة مكانها. اتأكد من البحر والنوع مع الورشة قبل ما تطلب، وقيس الفتحة مرتين.">What it leaves out: whether the glass is the right thickness for the span and the wind load, which is a glazing calculation and not this one; whether it has to be tempered or laminated, which changes both the price and the cutting, because tempered glass is cut before it is tempered and cannot be cut after; the edge work, the holes and the delivery, which workshops charge separately; and the fact that glass breaks in handling, which is what the waste percentage is standing in for. Check the span and the type with the workshop before you order, and measure the opening twice.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">printing, advertising, marketing and digital services, Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
