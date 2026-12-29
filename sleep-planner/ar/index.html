@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة النوم · ميعاد النوم والدورات والكافيين</title>
+<meta name="title-en" data-title-en="Sleep planner · bedtimes, sleep cycles and caffeine" data-title-ar="مخطط النوم · مواعيد النوم ودورات النوم والكافيين">
+<meta name="description" content="حاسبة النوم: ميعاد النوم اللي يديك دورات نوم كاملة 90 دقيقة قبل المنبه، ودين النوم اللي أسبوع من الليالي القصيرة بيسيبه، وكام كافيين فاضل في جسمك وقت النوم.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/sleep-planner/ar/">
+<meta property="og:title" content="حاسبة النوم · ميعاد النوم والدورات والكافيين">
+<meta property="og:description" content="حاسبة النوم: ميعاد النوم اللي يديك دورات نوم كاملة 90 دقيقة قبل المنبه، ودين النوم اللي أسبوع من الليالي القصيرة بيسيبه، وكام كافيين فاضل في جسمك وقت النوم.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/sleep-planner/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .nights{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  @media(max-width:640px){.nights{grid-template-columns:repeat(4,1fr)}}
+  .nights label{font-size:12px;text-align:center}
+  .nights input{text-align:center;padding:9px 4px}
+  .beds{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+  .bed{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--soft);min-width:104px}
+  .bed span{display:block;font-size:12px;color:var(--mut)}
+  .bed strong{font-size:19px;font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sleep planner","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Bedtimes that give whole 90 minute sleep cycles before an alarm, the sleep debt a week of short nights leaves, and the caffeine still in the body at bedtime.","url":"https://ehabgmagency-del.github.io/projects/sleep-planner/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"inLanguage": "ar",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "ليه دورة النوم 90 دقيقة؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "ليلة النوم ماشية في دورات حوالي 90 دقيقة، من النوم الخفيف للعميق وبعدين REM وترجع قريب من الصحيان. والدورة عادة من 80 لـ110 دقيقة، فالـ90 متوسط شغل مش قاعدة ثابتة. والصحيان في آخر الدورة بيبقى أحسن بكتير من الصحيان في نص النوم العميق، وده الإحساس اللي الناس بتسميه خمول الصحيان."
+}
+},
+{
+"@type": "Question",
+"name": "أقدر أسدّد النوم اللي فات؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "جزئياً. دين النوم بيتجمع على الليالي القصيرة وجزء منه بيتسدّد بليالي أطول، بس الاستشفاء أبطأ من الخسارة: ساعة دين عادة محتاجة أكتر من ساعة نوم زيادة، وليلة نوم طويلة واحدة مش بتصلّح أسبوع من خمس ساعات. الحاسبة بتحسب الدين بالساعات وبتقول كام ليلة بساعة زيادة، وده حد أدنى مش وعد."
+}
+},
+{
+"@type": "Question",
+"name": "الكافيين بيفضل في الجسم قد إيه؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "نصف العمر حوالي خمس ساعات لأغلب البالغين، يعني نص الجرعة بتروح بعد خمس ساعات وتلاتة أرباع بعد عشر. والمدى من 3 لـ7 ساعات حسب الجينات والحمل والتدخين وبعض الأدوية. وده اللي بيخلي قهوة 200 مللي جرام الساعة 3 العصر تسيب حوالي 66 مللي جرام في الجسم الساعة 11 بالليل."
+}
+}
+]
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/sleep-planner/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/sleep-planner/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/sleep-planner/">
+<!--seo-graph--><script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.ehabgmagency.online/#org", "name": "EhabGM & El7elm", "alternateName": "EhabGM Agency", "url": "https://www.ehabgmagency.online", "founder": {"@id": "https://www.ehabgmagency.online/#ehab"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+201022679250", "contactType": "customer service", "areaServed": "EG"}, "sameAs": ["https://www.ehabgmagency.online"]}, {"@type": "Person", "@id": "https://www.ehabgmagency.online/#ehab", "name": "Ehab Mohamed", "jobTitle": "Founder, EhabGM Agency", "url": "https://www.ehabgmagency.online", "worksFor": {"@id": "https://www.ehabgmagency.online/#org"}}, {"@type": "WebApplication", "name": "Sleep planner · bedtimes, sleep cycles and caffeine", "alternateName": "حاسبة النوم", "url": "https://ehabgmagency-del.github.io/projects/sleep-planner/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": ["ar", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "مواعيد النوم والصحى على دورات النوم.", "author": {"@id": "https://www.ehabgmagency.online/#ehab"}, "publisher": {"@id": "https://www.ehabgmagency.online/#org"}, "isPartOf": {"@type": "WebSite", "name": "EhabGM tools", "url": "https://ehabgmagency-del.github.io/projects/"}, "about": [{"@type": "WebApplication", "name": "حاسبة نمو الطفل", "url": "https://ehabgmagency-del.github.io/projects/kid-growth/"}, {"@type": "WebApplication", "name": "حاسبة أقصى وزن", "url": "https://ehabgmagency-del.github.io/projects/one-rep-max/"}, {"@type": "WebApplication", "name": "حاسبة السرعة", "url": "https://ehabgmagency-del.github.io/projects/pace-calculator/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدوات EhabGM", "item": "https://ehabgmagency-del.github.io/projects/"}, {"@type": "ListItem", "position": 2, "name": "صحة ورياضة", "item": "https://ehabgmagency-del.github.io/projects/#health"}, {"@type": "ListItem", "position": 3, "name": "حاسبة النوم", "item": "https://ehabgmagency-del.github.io/projects/sleep-planner/"}]}]}
+</script><!--/seo-graph-->
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What time should you sleep to wake up fine?" data-ar="تنام امتى عشان تصحى كويس؟">تنام امتى عشان تصحى كويس؟</h1>
+  <p class="sub" data-en="Sleep runs in cycles of about 90 minutes. This works back from your alarm to the bedtimes that end a cycle instead of cutting one in half, adds up the debt a short week leaves you with, and shows how much of your coffee is still there at bedtime." data-ar="النوم بيمشي في دورات حوالي 90 دقيقة. الأداة بتحسب من ورا المنبه مواعيد النوم اللي بتخلص دورة كاملة بدل ما تقطع دورة في نصها، وبتحسب الدين اللي أسبوع نومه قليل بيسيبه، وبتقولك فاضل قد إيه من القهوة في جسمك وقت النوم.">النوم بيمشي في دورات حوالي 90 دقيقة. الأداة بتحسب من ورا المنبه مواعيد النوم اللي بتخلص دورة كاملة بدل ما تقطع دورة في نصها، وبتحسب الدين اللي أسبوع نومه قليل بيسيبه، وبتقولك فاضل قد إيه من القهوة في جسمك وقت النوم.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button data-tab="bed" aria-pressed="true" data-en="Bedtime" data-ar="معاد النوم">معاد النوم</button>
+      <button data-tab="debt" aria-pressed="false" data-en="Sleep debt" data-ar="دين النوم">دين النوم</button>
+      <button data-tab="caff" aria-pressed="false" data-en="Caffeine" data-ar="الكافيين">الكافيين</button>
+    </div>
+
+    <div id="pane-bed">
+      <div class="grid g2">
+        <div class="field"><label for="wake" data-en="Alarm (wake time)" data-ar="المنبه (وقت الصحيان)">المنبه (وقت الصحيان)</label><input type="time" id="wake" value="06:30"></div>
+        <div class="field"><label for="bed" data-en="Bedtime you would pick" data-ar="معاد النوم اللي هتختاره">معاد النوم اللي هتختاره</label><input type="time" id="bed" value="23:00"></div>
+        <div class="field"><label for="fall" data-en="Minutes to fall asleep" data-ar="دقايق لحد ما تنام">دقايق لحد ما تنام</label><input type="number" id="fall" value="15" min="0" max="120" step="1"></div>
+        <div class="field"><label for="cyc" data-en="Cycle length (minutes)" data-ar="طول الدورة (دقيقة)">طول الدورة (دقيقة)</label><input type="number" id="cyc" value="90" min="60" max="120" step="1"></div>
+      </div>
+      <p class="hint" data-en="Fifteen minutes to fall asleep is the usual figure. Cycle length is a working average; most people run between 80 and 110 minutes." data-ar="خمستاشر دقيقة لحد النوم هو الرقم المعتاد. طول الدورة متوسط تقريبي؛ أغلب الناس بين 80 و110 دقيقة.">خمستاشر دقيقة لحد النوم هو الرقم المعتاد. طول الدورة متوسط تقريبي؛ أغلب الناس بين 80 و110 دقيقة.</p>
+      <div class="out" id="out-bed"></div>
+      <p class="note" id="bedNote"></p>
+    </div>
+
+    <div id="pane-debt" hidden>
+      <div class="nights">
+        <div><label data-en="Sat" data-ar="السبت">السبت</label><input type="number" id="d0" value="6.5" step="0.25" min="0" max="16"></div>
+        <div><label data-en="Sun" data-ar="الحد">الحد</label><input type="number" id="d1" value="5" step="0.25" min="0" max="16"></div>
+        <div><label data-en="Mon" data-ar="الاتنين">الاتنين</label><input type="number" id="d2" value="7" step="0.25" min="0" max="16"></div>
+        <div><label data-en="Tue" data-ar="التلات">التلات</label><input type="number" id="d3" value="6" step="0.25" min="0" max="16"></div>
+        <div><label data-en="Wed" data-ar="الأربع">الأربع</label><input type="number" id="d4" value="6.5" step="0.25" min="0" max="16"></div>
+        <div><label data-en="Thu" data-ar="الخميس">الخميس</label><input type="number" id="d5" value="8" step="0.25" min="0" max="16"></div>
+        <div><label data-en="Fri" data-ar="الجمعة">الجمعة</label><input type="number" id="d6" value="7" step="0.25" min="0" max="16"></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="field"><label for="target" data-en="What you need a night (hours)" data-ar="اللي محتاجه في الليلة (ساعات)">اللي محتاجه في الليلة (ساعات)</label><input type="number" id="target" value="7.5" step="0.25" min="4" max="12"></div>
+      </div>
+      <p class="hint" data-en="Seven to nine hours suits most adults; the exact need is personal and fairly stable. Enter the hours you actually slept, not the hours you were in bed." data-ar="سبع لتسع ساعات بتناسب أغلب البالغين؛ الرقم بالظبط شخصي وثابت نسبيًا. اكتب الساعات اللي نمتها فعلًا، مش الساعات اللي كنت في السرير.">سبع لتسع ساعات بتناسب أغلب البالغين؛ الرقم بالظبط شخصي وثابت نسبيًا. اكتب الساعات اللي نمتها فعلًا، مش الساعات اللي كنت في السرير.</p>
+      <div class="out" id="out-debt"></div>
+      <p class="note" id="debtNote"></p>
+    </div>
+
+    <div id="pane-caff" hidden>
+      <div class="grid g2">
+        <div class="field"><label for="mg" data-en="Caffeine in the drink (mg)" data-ar="الكافيين في المشروب (مجم)">الكافيين في المشروب (مجم)</label><input type="number" id="mg" value="200" min="1" max="1000" step="1"></div>
+        <div class="field"><label for="drank" data-en="When you drank it" data-ar="شربته امتى">شربته امتى</label><input type="time" id="drank" value="15:00"></div>
+        <div class="field"><label for="hl" data-en="Half life (hours)" data-ar="نصف العمر (ساعات)">نصف العمر (ساعات)</label><input type="number" id="hl" value="5" min="1" max="12" step="0.5"></div>
+        <div class="field"><label for="thr" data-en="The level you want to be under (mg)" data-ar="المستوى اللي عايز تنزل تحته (مجم)">المستوى اللي عايز تنزل تحته (مجم)</label><input type="number" id="thr" value="30" min="1" max="200" step="1"></div>
+      </div>
+      <p class="hint" data-en="The bedtime used here is the one from the Bedtime tab, so change it there." data-ar="معاد النوم المستخدم هنا هو اللي في تبويب معاد النوم، غيّره من هناك.">معاد النوم المستخدم هنا هو اللي في تبويب معاد النوم، غيّره من هناك.</p>
+      <div class="out" id="out-caff"></div>
+      <p class="note" id="caffNote"></p>
+      <div class="tbl-wrap" id="drinkWrap"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="A night of sleep is not one long block. It runs in cycles of roughly 90 minutes: light sleep, then deep sleep, then REM, then a near-waking moment before the next cycle starts. Waking at the top of a cycle feels different from waking in the middle of deep sleep, which is the heavy, disoriented feeling called sleep inertia. So the useful bedtime is the one that puts a whole number of cycles between you and the alarm, after the minutes you spend falling asleep." data-ar="نومة الليل مش بلوك واحد طويل. بتمشي في دورات حوالي 90 دقيقة: نوم خفيف، بعدين نوم عميق، بعدين REM، وبعدها لحظة قريبة من الصحيان قبل ما الدورة اللي بعدها تبدأ. الصحيان في آخر دورة مختلف عن الصحيان في نص النوم العميق، والتاني هو الإحساس التقيل اللي اسمه خمول النوم. فمعاد النوم المفيد هو اللي بيحط عدد دورات كامل بينك وبين المنبه، بعد الدقايق اللي بتاخدها لحد ما تنام.">نومة الليل مش بلوك واحد طويل. بتمشي في دورات حوالي 90 دقيقة: نوم خفيف، بعدين نوم عميق، بعدين REM، وبعدها لحظة قريبة من الصحيان قبل ما الدورة اللي بعدها تبدأ. الصحيان في آخر دورة مختلف عن الصحيان في نص النوم العميق، والتاني هو الإحساس التقيل اللي اسمه خمول النوم. فمعاد النوم المفيد هو اللي بيحط عدد دورات كامل بينك وبين المنبه، بعد الدقايق اللي بتاخدها لحد ما تنام.</p>
+    <p data-en="Sleep debt is the gap between what you need and what you got, added up. It is real: short nights raise sleepiness and slow reaction time, and the effect accumulates across a week. It can be partly repaid, but slower than it was lost, so the repayment count here is a floor. The calculator also does not pretend a lie-in fixes everything, because the body clock shifts with it." data-ar="دين النوم هو الفرق بين اللي محتاجه واللي نمته، مجموع. وهو حقيقي: الليالي القصيرة بتزوّد النعاس وبتقلل سرعة رد الفعل، والتأثير بيتراكم على مدار الأسبوع. ممكن يتسدد جزء منه، بس أبطأ من ما اتصرف، فالعدد اللي هنا حد أدنى. والحاسبة مش بتقول إن نومة طويلة بتحل كل حاجة، لأن ساعة الجسم نفسها بتتزحزح معاها.">دين النوم هو الفرق بين اللي محتاجه واللي نمته، مجموع. وهو حقيقي: الليالي القصيرة بتزوّد النعاس وبتقلل سرعة رد الفعل، والتأثير بيتراكم على مدار الأسبوع. ممكن يتسدد جزء منه، بس أبطأ من ما اتصرف، فالعدد اللي هنا حد أدنى. والحاسبة مش بتقول إن نومة طويلة بتحل كل حاجة، لأن ساعة الجسم نفسها بتتزحزح معاها.</p>
+    <p data-en="Caffeine leaves the body at a steady rate, not all at once: every half life, half of what is left is gone. Five hours is the usual figure for adults, with a range of three to seven depending on genes, pregnancy, smoking and some medicines. Two hundred milligrams at three in the afternoon is about 66 mg at eleven at night, which is a quarter of a strong coffee still working when you want to be asleep." data-ar="الكافيين بيخرج من الجسم بمعدل ثابت، مش مرة واحدة: كل نصف عمر، نص اللي فاضل بيروح. خمس ساعات هو الرقم المعتاد للبالغين، والمدى من تلات لسبع حسب الجينات والحمل والتدخين وبعض الأدوية. مئتين مجم الساعة تلاتة العصر تبقى حوالي 66 مجم الساعة حداشر بالليل، يعني ربع كوباية قهوة قوية لسه شغالة وقت ما إنت عايز تنام.">الكافيين بيخرج من الجسم بمعدل ثابت، مش مرة واحدة: كل نصف عمر، نص اللي فاضل بيروح. خمس ساعات هو الرقم المعتاد للبالغين، والمدى من تلات لسبع حسب الجينات والحمل والتدخين وبعض الأدوية. مئتين مجم الساعة تلاتة العصر تبقى حوالي 66 مجم الساعة حداشر بالليل، يعني ربع كوباية قهوة قوية لسه شغالة وقت ما إنت عايز تنام.</p>
+    <p data-en="These are estimates, not a diagnosis. If you are sleepy through the day on seven hours, snore heavily, or wake unrefreshed for weeks, that is worth a doctor rather than a better bedtime." data-ar="دي تقديرات، مش تشخيص. لو بتنام في النهار على سبع ساعات، أو بتشخر بصوت عالي، أو بتصحى مش مرتاح لأسابيع، ده محتاج دكتور مش معاد نوم أحسن.">دي تقديرات، مش تشخيص. لو بتنام في النهار على سبع ساعات، أو بتشخر بصوت عالي، أو بتصحى مش مرتاح لأسابيع، ده محتاج دكتور مش معاد نوم أحسن.</p>
+  </section>
+</main>
+
+<!--seo-links--><section class="byline" style="margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fbfbfd"><p style="margin:0 0 10px;font-size:14.5px;line-height:1.6" data-en="Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup." data-ar="الأداة دي صنعها EhabGM، مطبعة واستوديو تصميم في حلوان، القاهرة، وبيعمل الأدوات دي بين الشغل. كل رقم بيتحسب جوه المتصفح: مفيش حاجة بتتبعت ولا فيه تسجيل.">Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup.</p><p style="margin:0;font-size:14px" data-en="Related: " data-ar="أدوات قريبة: ">Related: </p><p style="margin:8px 0 0;font-size:14px;display:flex;gap:14px;flex-wrap:wrap"><a href="../kid-growth/" data-en="Kid growth planner" data-ar="حاسبة نمو الطفل">حاسبة نمو الطفل</a><a href="../one-rep-max/" data-en="One-rep max &amp; plate loading" data-ar="حاسبة أقصى وزن">حاسبة أقصى وزن</a><a href="../pace-calculator/" data-en="Pace calculator" data-ar="حاسبة السرعة">حاسبة السرعة</a><a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a><a href="https://www.ehabgmagency.online" data-en="EhabGM services" data-ar="خدمات EhabGM">EhabGM services</a></p></section><!--/seo-links-->
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var L=function(){return document.documentElement.lang==='ar'?'ar':'en';};
+  var T=function(en,ar){return L()==='ar'?ar:en;};
+  var ISO='\u2066', ISOE='\u2069';
+  function num(v,d){
+    if(!isFinite(v)) return '—';
+    var s=Number(v).toFixed(d==null?0:d);
+    var parts=s.split('.');
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return parts.join('.');
+  }
+  function q(v,d){ var s=num(v,d); return L()==='ar'?ISO+s+ISOE:s; }
+  function clock(mins){
+    mins=((Math.round(mins)%1440)+1440)%1440;
+    var h=Math.floor(mins/60), m=mins%60;
+    var s=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+    return L()==='ar'?ISO+s+ISOE:s;
+  }
+  function dur(mins){
+    mins=Math.max(0,Math.round(mins));
+    var h=Math.floor(mins/60), m=mins%60;
+    if(L()==='ar'){
+      var hs = h===0?'':(h===1?'ساعة':(h===2?'ساعتين':(h<=10?q(h,0)+' ساعات':q(h,0)+' ساعة')));
+      var ms = m===0?'':(m===1?'دقيقة':(m===2?'دقيقتين':(m<=10?q(m,0)+' دقايق':q(m,0)+' دقيقة')));
+      if(hs&&ms) return hs+' و'+ms;
+      return hs||ms||q(0,0)+' دقيقة';
+    }
+    if(h===0) return m+(m===1?' minute':' minutes');
+    if(m===0) return h+(h===1?' hour':' hours');
+    return h+(h===1?' hour':' hours')+' and '+m+(m===1?' minute':' minutes');
+  }
+  function hrs(v){ var d=Math.abs(v-Math.round(v))<0.05?0:1; return (L()==='ar'?q(v,d):num(v,d))+(L()==='ar'?' ساعة':' h'); }
+  function toMin(str){ var p=(str||'0:0').split(':'); return (+p[0]||0)*60+(+p[1]||0); }
+
+  var wakeEl=document.getElementById('wake'), bedEl=document.getElementById('bed'),
+      fallEl=document.getElementById('fall'), cycEl=document.getElementById('cyc');
+  var targetEl=document.getElementById('target');
+  var mgEl=document.getElementById('mg'), drankEl=document.getElementById('drank'),
+      hlEl=document.getElementById('hl'), thrEl=document.getElementById('thr');
+  var outBed=document.getElementById('out-bed'), bedNote=document.getElementById('bedNote');
+  var outDebt=document.getElementById('out-debt'), debtNote=document.getElementById('debtNote');
+  var outCaff=document.getElementById('out-caff'), caffNote=document.getElementById('caffNote'), drinkWrap=document.getElementById('drinkWrap');
+  var state={tab:'bed'};
+
+  var DRINKS=[
+    ['Espresso (30 ml)','إسبريسو (30 مل)',63],
+    ['Filter coffee (250 ml)','قهوة فلتر (250 مل)',95],
+    ['Instant coffee (250 ml)','نسكافيه (250 مل)',60],
+    ['Energy drink (250 ml)','مشروب طاقة (250 مل)',80],
+    ['Black tea (250 ml)','شاي أسود (250 مل)',47],
+    ['Cola (330 ml)','كولا (330 مل)',34],
+    ['Green tea (250 ml)','شاي أخضر (250 مل)',28],
+    ['Dark chocolate (30 g)','شوكولاتة دارك (30 جم)',24]
+  ];
+
+  function kpis(rows){
+    return '<div class="kpis">'+rows.map(function(r){return '<div class="kpi"><span>'+r[0]+'</span><strong>'+r[1]+'</strong>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div>';}).join('')+'</div>';
+  }
+  function verdict(cls,badge,h,p){
+    return '<div class="verdict '+cls+'"><span class="badge">'+badge+'</span><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div>';
+  }
+
+  function renderBed(){
+    var wake=toMin(wakeEl.value), bed=toMin(bedEl.value);
+    var fall=parseFloat(fallEl.value), cyc=parseFloat(cycEl.value);
+    if(!(fall>=0)||!isFinite(fall)) fall=0;
+    if(!(cyc>=60)||!isFinite(cyc)) cyc=90;
+    var asleep=(bed+fall)%1440;
+    var slept=((wake-asleep)%1440+1440)%1440;
+    if(slept>16*60) slept=0; // alarm is before bedtime on the same evening: treat as too short
+    var cycles=Math.floor(slept/cyc);
+    var left=Math.round(slept-cycles*cyc);
+    var cls = cycles>=5?'v-ok':(cycles>=4?'v-warn':'v-bad');
+    var cycWord = cycles===1?'دورة':(cycles===2?'دورتين':(cycles<=10?q(cycles,0)+' دورات':q(cycles,0)+' دورة'));
+    var head = T('You get '+dur(slept)+' of sleep, which is '+cycles+' full '+(cycles===1?'cycle':'cycles')+'.',
+                 'بتاخد '+dur(slept)+' نوم، يعني '+cycWord+' كاملة.');
+    var sub = T('Bedtime '+clock(bed)+', asleep by '+clock(asleep)+', alarm '+clock(wake)+'. '+
+                (left?('The last cycle is cut short by '+left+' minutes.'):'That lands exactly on a cycle.'),
+                'نوم '+clock(bed)+'، وتنام فعليًا '+clock(asleep)+'، والمنبه '+clock(wake)+'. '+
+                (left?('آخر دورة مقطوعة بـ'+q(left,0)+' دقيقة.'):'ده بالظبط على آخر دورة.'));
+    var beds=[];
+    [6,5,4].forEach(function(n){
+      var t=wake-n*cyc-fall;
+      beds.push('<div class="bed"><span>'+q(n,0)+(L()==='ar'?' دورات':' cycles')+' · '+dur(n*cyc)+'</span><strong>'+clock(t)+'</strong></div>');
+    });
+    outBed.innerHTML=verdict(cls, T('TONIGHT','الليلة'), head, sub)+
+      '<div class="beds">'+beds.join('')+'</div>'+
+      kpis([
+        [T('Sleep','النوم'), dur(slept)],
+        [T('Full cycles','دورات كاملة'), q(cycles,0)],
+        [T('Time in bed','وقت في السرير'), dur(slept+fall)],
+        [T('Falling asleep','لحد النوم'), dur(fall)]
+      ]);
+    bedNote.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? 'المنبه '+clock(wake)+' ناقص '+q(fall,0)+' دقيقة لحد النوم = تنام '+clock(asleep)+'. من '+clock(bed)+' لـ'+clock(asleep)+' هي '+dur(slept)+'، ÷ '+q(cyc,0)+' = '+q(slept/cyc,1)+' دورة، يعني '+q(cycles,0)+' كاملة وفاضل '+q(left,0)+' دقيقة.'
+        : 'The alarm at '+clock(wake)+' minus '+fall+' minutes to fall asleep means you are asleep by '+clock(asleep)+'. From '+clock(bed)+' to '+clock(asleep)+' is '+dur(slept)+', divided by '+cyc+' is '+(slept/cyc).toFixed(1)+' cycles, so '+cycles+' whole ones with '+left+' minutes left over.');
+  }
+
+  function renderDebt(){
+    var vals=[], sum=0, ok=true;
+    for(var i=0;i<7;i++){
+      var v=parseFloat(document.getElementById('d'+i).value);
+      if(!isFinite(v)||v<0||v>16){ ok=false; v=0; }
+      vals.push(v); sum+=v;
+    }
+    var target=parseFloat(targetEl.value);
+    if(!isFinite(target)||target<4||target>12) target=7.5;
+    if(!ok){
+      outDebt.innerHTML=verdict('v-bad', T('CHECK','راجع'), T('Fill all seven nights with 0 to 16 hours.','املا السبعة ليالي من 0 لـ16 ساعة.'),'');
+      debtNote.textContent=''; return;
+    }
+    var need=target*7;
+    var debt=need-sum;
+    var avg=sum/7;
+    var max=Math.max.apply(null,vals), min=Math.min.apply(null,vals);
+    var nights=debt>0?Math.ceil(debt):0;
+    var cls=debt<=0?'v-ok':(debt<=3.5?'v-warn':'v-bad');
+    var head = debt>0
+      ? T('You are '+num(debt,1)+' hours short over the week.','إنت ناقص '+q(debt,1)+' ساعة على مدار الأسبوع.')
+      : T('You covered the week with '+num(-debt,1)+' hours to spare.','غطيت الأسبوع وفاضل '+q(-debt,1)+' ساعة.');
+    var sub = debt>0
+      ? T('That is like losing '+num(debt/24,1)+' whole days of sleep. One extra hour a night takes '+nights+' nights to repay it, and repayment is usually slower than that.',
+          'ده زي ما تكون خسرت '+q(debt/24,1)+' يوم نوم كامل. ساعة زيادة كل ليلة محتاجة '+q(nights,0)+' ليالي لتسديده، والتسديد عادة أبطأ من كده.')
+      : T('Your average night is '+num(avg,1)+' hours against a need of '+num(target,1)+'. Keep the short nights rare rather than regular.',
+          'متوسط ليلتك '+q(avg,1)+' ساعة مقابل احتياج '+q(target,1)+'. خلّي الليالي القصيرة استثناء مش عادة.');
+    outDebt.innerHTML=verdict(cls, T('THE WEEK','الأسبوع'), head, sub)+
+      kpis([
+        [T('Short by','النقص'), debt>0?hrs(debt):hrs(0)],
+        [T('Average night','متوسط الليلة'), hrs(avg)],
+        [T('Longest night','أطول ليلة'), hrs(max)],
+        [T('Shortest night','أقصر ليلة'), hrs(min)],
+        [T('Nights to repay','ليالي التسديد'), q(nights,0), T('at +1 hour a night','بساعة زيادة كل ليلة')]
+      ]);
+    debtNote.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? q(target,1)+' ساعة × 7 = '+dur(need*60)+' محتاجة، وإنت نمت '+dur(sum*60)+'، الفرق '+dur(Math.abs(debt)*60)+'. المتوسط '+q(avg,2)+' ساعة في الليلة.'
+        : num(target,1)+' hours times seven is '+dur(need*60)+' needed; you slept '+dur(sum*60)+', a gap of '+dur(Math.abs(debt)*60)+'. The average night is '+num(avg,2)+' hours.');
+  }
+
+  function renderCaff(){
+    var mg=parseFloat(mgEl.value), hl=parseFloat(hlEl.value), thr=parseFloat(thrEl.value);
+    var bed=toMin(bedEl.value), drank=toMin(drankEl.value);
+    if(!(mg>0)) mg=0;
+    if(!(hl>0)) hl=5;
+    if(!(thr>0)) thr=30;
+    var gap=((bed-drank)%1440+1440)%1440;
+    var gapH=gap/60;
+    var atBed=mg*Math.pow(2,-gapH/hl);
+    var hoursToThr=mg>thr?hl*Math.log2(mg/thr):0;
+    var clearAt=drank+hoursToThr*60;
+    var share=mg>0?atBed/mg*100:0;
+    var cls = atBed<=thr?'v-ok':(atBed<=100?'v-warn':'v-bad');
+    var head = atBed<=thr
+      ? T('By bedtime only '+num(atBed,0)+' mg is left, under your '+num(thr,0)+' mg line.','وقت النوم فاضل '+q(atBed,0)+' مجم بس، تحت حد '+q(thr,0)+' مجم.')
+      : T(num(atBed,0)+' mg of caffeine is still in your body at bedtime.','فاضل '+q(atBed,0)+' مجم كافيين في جسمك وقت النوم.');
+    var sub = atBed<=thr
+      ? T('The drink is out of the way before you sleep.','المشروب خلص قبل ما تنام.')
+      : T('It drops under '+num(thr,0)+' mg at '+clock(clearAt)+', which is '+(clearAt>bed?dur(clearAt-bed)+' after your bedtime':dur(bed-clearAt)+' before it')+'.',
+          'بينزل تحت '+q(thr,0)+' مجم الساعة '+clock(clearAt)+'، يعني '+(clearAt>bed?dur(clearAt-bed)+' بعد معاد نومك':dur(bed-clearAt)+' قبله')+'.');
+    outCaff.innerHTML=verdict(cls, T('CAFFEINE','الكافيين'), head, sub)+
+      kpis([
+        [T('At bedtime','وقت النوم'), q(atBed,0)+' mg'],
+        [T('Hours before bed','ساعات قبل النوم'), q(gapH,1)],
+        [T('Share of the dose left','نسبة اللي فاضل'), q(share,0)+'%'],
+        [T('Under '+num(thr,0)+' mg at','تحت '+num(thr,0)+' مجم الساعة'), clock(clearAt)]
+      ]);
+    caffNote.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? q(mg,0)+' مجم × 0.5^('+q(gapH,1)+'÷'+q(hl,1)+') = '+q(atBed,0)+' مجم وقت النوم. للوصول لـ'+q(thr,0)+' مجم محتاج '+q(hoursToThr,1)+' ساعة.'
+        : num(mg,0)+' mg times 0.5 to the power of ('+num(gapH,1)+' divided by '+num(hl,1)+') is '+num(atBed,0)+' mg at bedtime. Getting under '+num(thr,0)+' mg takes '+num(hoursToThr,1)+' hours.');
+    var rows=DRINKS.slice().sort(function(a,b){return b[2]-a[2];});
+    drinkWrap.innerHTML='<table class="tbl"><thead><tr>'+
+      '<th>'+T('Drink','المشروب')+'</th><th>'+T('Caffeine','كافيين')+'</th>'+
+      '<th>'+T('At your bedtime','وقت نومك')+'</th><th>'+T('Under '+num(thr,0)+' mg in','ينزل تحت '+num(thr,0)+' مجم في')+'</th>'+
+      '</tr></thead><tbody>'+rows.map(function(r){
+        var left2=r[2]*Math.pow(2,-gapH/hl);
+        var t2=r[2]>thr?hl*Math.log2(r[2]/thr):0;
+        return '<tr><td>'+(L()==='ar'?r[1]:r[0])+'</td><td class="n">'+q(r[2],0)+' mg</td><td class="n">'+
+          q(left2,0)+' mg</td><td class="n">'+(t2>0?q(t2,1)+' '+(L()==='ar'?'ساعة':'h'):T('already under','تحت الحد أصلًا'))+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('One serving, drunk at '+clock(drank)+', the same hours before bed as your own drink.','حصة واحدة، مشروبة '+clock(drank)+'، نفس عدد الساعات قبل النوم زي مشروبك.')+'</p>';
+  }
+
+  function render(){
+    if(state.tab==='bed') renderBed();
+    if(state.tab==='debt') renderDebt();
+    if(state.tab==='caff') renderCaff();
+  }
+  function show(tab){
+    state.tab=tab;
+    ['bed','debt','caff'].forEach(function(k){
+      document.getElementById('pane-'+k).hidden = (k!==tab);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-tab')===tab?'true':'false');
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.addEventListener('click',function(){ show(b.getAttribute('data-tab')); });
+  });
+  [wakeEl,bedEl,fallEl,cycEl,targetEl,mgEl,drankEl,hlEl,thrEl].forEach(function(el){
+    el.addEventListener('input',render); el.addEventListener('change',render);
+  });
+  for(var i=0;i<7;i++){ document.getElementById('d'+i).addEventListener('input',render); }
+  document.addEventListener('langchange',function(){ render(); });
+
+  var wanted=new URLSearchParams(location.search).get('tab');
+  show(wanted==='debt'||wanted==='caff'?wanted:'bed');
+})();
+</script>
+</body>
+</html>

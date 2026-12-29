@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة التصوير · التعريض ومقاس الطباعة والمسافة</title>
+<meta name="title-en" data-title-en="Camera planner · exposure, print size and framing distance" data-title-ar="حاسبة الكاميرا · التعريض ومقاس الطباعة ومسافة التصوير">
+<meta name="description" content="حاسبة التصوير: رقم التعريض لإعداداتك والشتر اللي يناسب أي فتحة، وأكبر مقاس طباعة الميجابكسل بتاعتك بتشيله على 300 و200 و150 بي بي آي، والمسافة اللي تقف عليها عشان تملأ الكادر.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/camera-planner/ar/">
+<meta property="og:title" content="حاسبة التصوير · التعريض ومقاس الطباعة والمسافة">
+<meta property="og:description" content="حاسبة التصوير: رقم التعريض لإعداداتك والشتر اللي يناسب أي فتحة، وأكبر مقاس طباعة الميجابكسل بتاعتك بتشيله على 300 و200 و150 بي بي آي، والمسافة اللي تقف عليها عشان تملأ الكادر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/camera-planner/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Camera planner","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Exposure value from aperture, shutter and ISO with equivalent settings, the largest print a megapixel count holds at 300, 200 and 150 ppi, and the distance that fills the frame with a subject.","url":"https://ehabgmagency-del.github.io/projects/camera-planner/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"inLanguage": "ar",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "رقم التعريض إيه وفايدته إيه؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "رقم التعريض بيجمع الفتحة والشتر والحساسية في رقم واحد. 15 على ISO 100 هو قاعدة sunny sixteen، و12 نهار غايم، و6 أوضة مضيّة بالليل. ولأنه رقم واحد، تقدر تحرّك الشتر لما تغيّر الفتحة وتفضل بنفس السطوع، وده اللي جدول التعادل بيوريه."
+}
+},
+{
+"@type": "Question",
+"name": "أطبع 24 ميجابكسل بحجم قد إيه؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "حساس 24 ميجابكسل بنسبة 3:2 بيطلع 6000 في 4000 بكسل. على 300 بي بي آي يبقى 50.8 في 33.9 سم، وعلى 200 يبقى 76.2 في 50.8، وعلى 150 يبقى 101.6 في 67.7. الـ300 هو الرقم الحاد للطبعة اللي بتتقري من قريب، والطبعة الكبيرة على الحيطة بتتقري من بعيد وبتطلع كويس على 150."
+}
+},
+{
+"@type": "Question",
+"name": "أقف على بعد قد إيه عشان أملأ الكادر؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "المسافة = الطول البؤري × عرض اللي بتصوره ÷ عرض الحساس. عدسة 50 مم على حساس فُل فريم عرضه 36 مم بتملا الكادر بشخص عرضه 1.8 متر على مسافة 2.5 متر. ولو نصّيت الطول البؤري، تقف على نص المسافة."
+}
+}
+]
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/camera-planner/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/camera-planner/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/camera-planner/">
+<!--seo-graph--><script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.ehabgmagency.online/#org", "name": "EhabGM & El7elm", "alternateName": "EhabGM Agency", "url": "https://www.ehabgmagency.online", "founder": {"@id": "https://www.ehabgmagency.online/#ehab"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+201022679250", "contactType": "customer service", "areaServed": "EG"}, "sameAs": ["https://www.ehabgmagency.online"]}, {"@type": "Person", "@id": "https://www.ehabgmagency.online/#ehab", "name": "Ehab Mohamed", "jobTitle": "Founder, EhabGM Agency", "url": "https://www.ehabgmagency.online", "worksFor": {"@id": "https://www.ehabgmagency.online/#org"}}, {"@type": "WebApplication", "name": "Camera planner · exposure, print size and framing distance", "alternateName": "حاسبة تصوير", "url": "https://ehabgmagency-del.github.io/projects/camera-planner/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": ["ar", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "المسافة والبعد البؤري والدقة للصورة اللي عايزها.", "author": {"@id": "https://www.ehabgmagency.online/#ehab"}, "publisher": {"@id": "https://www.ehabgmagency.online/#org"}, "isPartOf": {"@type": "WebSite", "name": "EhabGM tools", "url": "https://ehabgmagency-del.github.io/projects/"}, "about": [{"@type": "WebApplication", "name": "حاسبة التجليد", "url": "https://ehabgmagency-del.github.io/projects/book-binding/"}, {"@type": "WebApplication", "name": "حاسبة تحميل الكراتين", "url": "https://ehabgmagency-del.github.io/projects/carton-loading/"}, {"@type": "WebApplication", "name": "حاسبة وزن الورق", "url": "https://ehabgmagency-del.github.io/projects/paper-weight/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدوات EhabGM", "item": "https://ehabgmagency-del.github.io/projects/"}, {"@type": "ListItem", "position": 2, "name": "مطبعة وتصميم", "item": "https://ehabgmagency-del.github.io/projects/#print"}, {"@type": "ListItem", "position": 3, "name": "حاسبة تصوير", "item": "https://ehabgmagency-del.github.io/projects/camera-planner/"}]}]}
+</script><!--/seo-graph-->
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="What are your settings actually doing?" data-ar="إعداداتك بتعمل إيه بالظبط؟">إعداداتك بتعمل إيه بالظبط؟</h1>
+  <p class="sub" data-en="Three numbers decide a photo: how much light gets in, how many pixels you have to print with, and how far you stand. This turns your aperture, shutter and ISO into one exposure value with the settings that match it, tells you the biggest print your camera really holds, and works out the distance that fills the frame." data-ar="تلات أرقام بيحددوا الصورة: قد إيه نور داخل، وكام بكسل عندك للطباعة، وبتقف على بعد قد إيه. الأداة بتحوّل الفتحة والسرعة والحساسية لرقم تعريض واحد مع الإعدادات اللي بتساويه، وبتقولك أكبر مقاس طباعة كاميرتك بتشيله فعلًا، ومسافة الوقوف اللي تملأ الكادر.">تلات أرقام بيحددوا الصورة: قد إيه نور داخل، وكام بكسل عندك للطباعة، وبتقف على بعد قد إيه. الأداة بتحوّل الفتحة والسرعة والحساسية لرقم تعريض واحد مع الإعدادات اللي بتساويه، وبتقولك أكبر مقاس طباعة كاميرتك بتشيله فعلًا، ومسافة الوقوف اللي تملأ الكادر.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button data-tab="ev" aria-pressed="true" data-en="Exposure" data-ar="التعريض">التعريض</button>
+      <button data-tab="print" aria-pressed="false" data-en="Print size" data-ar="مقاس الطباعة">مقاس الطباعة</button>
+      <button data-tab="frame" aria-pressed="false" data-en="Framing distance" data-ar="مسافة التصوير">مسافة التصوير</button>
+    </div>
+
+    <div id="pane-ev">
+      <div class="grid g3">
+        <div class="field"><label for="ap" data-en="Aperture" data-ar="الفتحة">الفتحة</label>
+          <select id="ap"><option>1.4</option><option>2</option><option selected>2.8</option><option>4</option><option>5.6</option><option>8</option><option>11</option><option>16</option><option>22</option></select></div>
+        <div class="field"><label for="sh" data-en="Shutter" data-ar="سرعة الشتر">سرعة الشتر</label>
+          <select id="sh"><option>1/2000</option><option>1/1000</option><option>1/500</option><option>1/250</option><option>1/125</option><option selected>1/60</option><option>1/30</option><option>1/15</option><option>1/8</option><option>1/4</option><option>1/2</option></select></div>
+        <div class="field"><label for="iso" data-en="ISO" data-ar="الحساسية">الحساسية</label>
+          <select id="iso"><option>100</option><option>200</option><option selected>400</option><option>800</option><option>1600</option><option>3200</option><option>6400</option></select></div>
+      </div>
+      <p class="hint" data-en="Exposure value is measured at ISO 100 so two photos can be compared. Same value, same brightness, whatever the settings were." data-ar="رقم التعريض بيتقاس على ISO 100 عشان تقدر تقارن صورتين. نفس الرقم يعني نفس الإضاءة، مهما كانت الإعدادات.">رقم التعريض بيتقاس على ISO 100 عشان تقدر تقارن صورتين. نفس الرقم يعني نفس الإضاءة، مهما كانت الإعدادات.</p>
+      <div class="out" id="out-ev"></div>
+      <p class="note" id="evNote"></p>
+      <div class="tbl-wrap" id="evWrap"></div>
+    </div>
+
+    <div id="pane-print" hidden>
+      <div class="grid g3">
+        <div class="field"><label for="mp" data-en="Megapixels" data-ar="الميجابكسل">الميجابكسل</label><input type="number" id="mp" value="24" min="1" max="200" step="0.1"></div>
+        <div class="field"><label for="ar" data-en="Aspect ratio" data-ar="نسبة الكادر">نسبة الكادر</label>
+          <select id="ar"><option selected>3:2</option><option>4:3</option><option>1:1</option><option>16:9</option></select></div>
+        <div class="field"><label for="ppi" data-en="Print resolution (ppi)" data-ar="دقة الطباعة (ppi)">دقة الطباعة (ppi)</label><input type="number" id="ppi" value="300" min="50" max="600" step="10"></div>
+      </div>
+      <p class="hint" data-en="300 ppi is a print you hold in your hand. 150 ppi is normal for a poster on a wall, because nobody stands that close to it." data-ar="300 ppi لطباعة بتمسكها في إيدك. 150 ppi عادي لبوستر على الحيطة، لأن محدش بيقف قريب منه للدرجة دي.">300 ppi لطباعة بتمسكها في إيدك. 150 ppi عادي لبوستر على الحيطة، لأن محدش بيقف قريب منه للدرجة دي.</p>
+      <div class="out" id="out-print"></div>
+      <p class="note" id="printNote"></p>
+      <div class="tbl-wrap" id="printWrap"></div>
+    </div>
+
+    <div id="pane-frame" hidden>
+      <div class="grid g3">
+        <div class="field"><label for="fl" data-en="Focal length (mm)" data-ar="البعد البؤري (مم)">البعد البؤري (مم)</label><input type="number" id="fl" value="50" min="4" max="1200" step="1"></div>
+        <div class="field"><label for="sensor" data-en="Sensor width" data-ar="عرض الحساس">عرض الحساس</label>
+          <select id="sensor"><option value="36" selected>Full frame (36 mm)</option><option value="23.5">APS-C (23.5 mm)</option><option value="17.3">Micro four thirds (17.3 mm)</option><option value="13.2">1 inch (13.2 mm)</option><option value="6.17">Phone (6.17 mm)</option></select></div>
+        <div class="field"><label for="subject" data-en="Subject width (metres)" data-ar="عرض اللي بتصوره (متر)">عرض اللي بتصوره (متر)</label><input type="number" id="subject" value="1.8" min="0.05" max="200" step="0.1"></div>
+      </div>
+      <p class="hint" data-en="The subject fills the frame exactly when its width is the sensor width times the distance over the focal length. A person 1.8 m wide is shoulder to shoulder plus a little room." data-ar="اللي بتصوره بيملأ الكادر بالظبط لما عرضه يساوي عرض الحساس × المسافة ÷ البعد البؤري. شخص بعرض 1.8 متر يعني كتف لكتف وشوية فراغ.">اللي بتصوره بيملأ الكادر بالظبط لما عرضه يساوي عرض الحساس × المسافة ÷ البعد البؤري. شخص بعرض 1.8 متر يعني كتف لكتف وشوية فراغ.</p>
+      <div class="out" id="out-frame"></div>
+      <p class="note" id="frameNote"></p>
+      <div class="tbl-wrap" id="frameWrap"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="Light through a lens depends on two things: the hole it passes through and how long the hole stays open. The hole is the focal length divided by the f number, so f/2.8 on a 50 mm lens is a 17.9 mm hole and f/4 is 12.5 mm, which is half the area and so one stop less light. Doubling the shutter time puts that stop back. ISO is the third lever: doubling it doubles the brightness but also the noise. That is why the exposure value of f/2.8, 1/60 and ISO 400 is 6.9, and why f/4 wants 1/30 to look the same." data-ar="النور اللي بيدخل من العدسة بيتحدد بحاجتين: الفتحة اللي بيعدي منها، والوقت اللي الفتحة دي فاضلة مفتوحة. الفتحة هي البعد البؤري ÷ رقم الـf، فـf/2.8 على عدسة 50 مم يعني فتحة 17.9 مم، وf/4 يعني 12.5 مم، وده نص المساحة يعني وقفة نور أقل. تضعيف وقت الشتر بيرجّع الوقفة دي. الحساسية هي الرافعة التالتة: تضعيفها بيضاعف الإضاءة وبيضاعف التشويش معاها. عشان كده رقم التعريض لـf/2.8 و1/60 وISO 400 هو 6.9، وعشان كده f/4 عايز 1/30 عشان يبان زيه.">النور اللي بيدخل من العدسة بيتحدد بحاجتين: الفتحة اللي بيعدي منها، والوقت اللي الفتحة دي فاضلة مفتوحة. الفتحة هي البعد البؤري ÷ رقم الـf، فـf/2.8 على عدسة 50 مم يعني فتحة 17.9 مم، وf/4 يعني 12.5 مم، وده نص المساحة يعني وقفة نور أقل. تضعيف وقت الشتر بيرجّع الوقفة دي. الحساسية هي الرافعة التالتة: تضعيفها بيضاعف الإضاءة وبيضاعف التشويش معاها. عشان كده رقم التعريض لـf/2.8 و1/60 وISO 400 هو 6.9، وعشان كده f/4 عايز 1/30 عشان يبان زيه.</p>
+    <p data-en="Print size is pixels divided by ppi, and nothing else. A 24 megapixel 3:2 frame is 6000 by 4000 pixels, so 300 ppi gives 20 inches across, which is 50.8 cm. Upscaling does not add detail; it only makes bigger pixels. The honest limit is the ppi that suits the viewing distance, which is why a wall poster at 150 ppi looks sharp and a hand print at 150 ppi looks soft." data-ar="مقاس الطباعة هو البكسلات ÷ الـppi، ومفيش حاجة تانية. كادر 24 ميجابكسل بنسبة 3:2 يعني 6000×4000 بكسل، فـ300 ppi بتديك 20 بوصة عرض، يعني 50.8 سم. التكبير البرمجي مش بيضيف تفاصيل، هو بس بيكبّر البكسلات. الحد الأمين هو الـppi اللي يناسب مسافة المشاهدة، وعشان كده بوستر على الحيطة على 150 ppi بيبان حاد، وطباعة في اليد على 150 ppi بتبان مهزوزة.">مقاس الطباعة هو البكسلات ÷ الـppi، ومفيش حاجة تانية. كادر 24 ميجابكسل بنسبة 3:2 يعني 6000×4000 بكسل، فـ300 ppi بتديك 20 بوصة عرض، يعني 50.8 سم. التكبير البرمجي مش بيضيف تفاصيل، هو بس بيكبّر البكسلات. الحد الأمين هو الـppi اللي يناسب مسافة المشاهدة، وعشان كده بوستر على الحيطة على 150 ppi بيبان حاد، وطباعة في اليد على 150 ppi بتبان مهزوزة.</p>
+    <p data-en="Framing is similar triangles. The sensor is the small triangle at the camera and the subject is the big one out in the world, so subject width over sensor width equals distance over focal length. That is the whole rule, and it is why a 50 mm lens on a full frame body needs 2.5 m for a person, while the same lens on a phone sensor of 6.17 mm needs 14.6 m." data-ar="التأطير مثلثات متشابهة. الحساس هو المثلث الصغير عند الكاميرا، واللي بتصوره هو المثلث الكبير برة، فعرض اللي بتصوره ÷ عرض الحساس = المسافة ÷ البعد البؤري. دي القاعدة كلها، وعشان كده عدسة 50 مم على فول فريم محتاجة 2.5 متر لشخص، ونفس العدسة على حساس موبايل 6.17 مم محتاجة 14.6 متر.">التأطير مثلثات متشابهة. الحساس هو المثلث الصغير عند الكاميرا، واللي بتصوره هو المثلث الكبير برة، فعرض اللي بتصوره ÷ عرض الحساس = المسافة ÷ البعد البؤري. دي القاعدة كلها، وعشان كده عدسة 50 مم على فول فريم محتاجة 2.5 متر لشخص، ونفس العدسة على حساس موبايل 6.17 مم محتاجة 14.6 متر.</p>
+  </section>
+</main>
+
+<!--seo-links--><section class="byline" style="margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fbfbfd"><p style="margin:0 0 10px;font-size:14.5px;line-height:1.6" data-en="Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup." data-ar="الأداة دي صنعها EhabGM، مطبعة واستوديو تصميم في حلوان، القاهرة، وبيعمل الأدوات دي بين الشغل. كل رقم بيتحسب جوه المتصفح: مفيش حاجة بتتبعت ولا فيه تسجيل.">Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup.</p><p style="margin:0;font-size:14px" data-en="Related: " data-ar="أدوات قريبة: ">Related: </p><p style="margin:8px 0 0;font-size:14px;display:flex;gap:14px;flex-wrap:wrap"><a href="../book-binding/" data-en="Bookbinding" data-ar="حاسبة التجليد">حاسبة التجليد</a><a href="../carton-loading/" data-en="Cartons on a pallet and in a truck" data-ar="حاسبة تحميل الكراتين">حاسبة تحميل الكراتين</a><a href="../paper-weight/" data-en="Paper weight" data-ar="حاسبة وزن الورق">حاسبة وزن الورق</a><a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a><a href="https://www.ehabgmagency.online" data-en="EhabGM services" data-ar="خدمات EhabGM">EhabGM services</a></p></section><!--/seo-links-->
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var L=function(){return document.documentElement.lang==='ar'?'ar':'en';};
+  var T=function(en,ar){return L()==='ar'?ar:en;};
+  var ISOc='\u2066', ISOE='\u2069';
+  function num(v,d){
+    if(!isFinite(v)) return '—';
+    var s=Number(v).toFixed(d==null?0:d);
+    var p=s.split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return p.join('.');
+  }
+  function q(v,d){ var s=num(v,d); return L()==='ar'?ISOc+s+ISOE:s; }
+  function iso(x){ return L()==='ar'?ISOc+x+ISOE:x; }
+  function mm(v,d){ return iso(num(v,d)+(L()==='ar'?' مم':' mm')); }
+  function shutterStr(t){
+    if(t>=1) return iso(num(t,1)+(L()==='ar'?' ث':' s'));
+    return iso('1/'+num(Math.round(1/t),0)+(L()==='ar'?' ث':' s'));
+  }
+
+  var apEl=document.getElementById('ap'), shEl=document.getElementById('sh'), isoEl=document.getElementById('iso');
+  var mpEl=document.getElementById('mp'), arEl=document.getElementById('ar'), ppiEl=document.getElementById('ppi');
+  var flEl=document.getElementById('fl'), senEl=document.getElementById('sensor'), subEl=document.getElementById('subject');
+  var outEv=document.getElementById('out-ev'), evNote=document.getElementById('evNote'), evWrap=document.getElementById('evWrap');
+  var outP=document.getElementById('out-print'), printNote=document.getElementById('printNote'), printWrap=document.getElementById('printWrap');
+  var outF=document.getElementById('out-frame'), frameNote=document.getElementById('frameNote'), frameWrap=document.getElementById('frameWrap');
+  var state={tab:'ev'};
+
+  function kpis(rows){
+    return '<div class="kpis">'+rows.map(function(r){return '<div class="kpi"><span>'+r[0]+'</span><strong>'+r[1]+'</strong>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div>';}).join('')+'</div>';
+  }
+  function verdict(cls,badge,h,p){
+    return '<div class="verdict '+cls+'"><span class="badge">'+badge+'</span><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div>';
+  }
+  function scene(ev){
+    if(ev>=14) return T('bright sun on snow or sand','شمس قوية على تلج أو رمل');
+    if(ev>=12) return T('sunny day, sunny sixteen weather','نهار شمس، نفس ظروف قاعدة sunny sixteen');
+    if(ev>=10) return T('bright overcast or open shade','نهار غايم فاتح أو ظل مفتوح');
+    if(ev>=8) return T('indoor near a window, or a stage','جوه قريب من شباك، أو على مسرح');
+    if(ev>=6) return T('a lit room in the evening','أوضة مضيّة بالليل');
+    if(ev>=4) return T('dim indoor light','إضاءة داخلية خفيفة');
+    return T('night street or candlelight','شارع بالليل أو ضوء شمعة');
+  }
+
+  function renderEv(){
+    var N=parseFloat(apEl.value), t=1/parseFloat(shEl.value.split('/')[1]), S=parseFloat(isoEl.value);
+    if(shEl.value.indexOf('/')<0) t=parseFloat(shEl.value);
+    var ev=Math.log2(N*N/t)-Math.log2(S/100);
+    var e=ev+Math.log2(S/100); // log2(N^2/t) that matches this EV at this ISO
+    var cls = ev<4?'v-bad':(ev<6?'v-warn':'v-ok');
+    var head=T('Exposure value '+num(ev,1)+' at ISO 100.','رقم التعريض '+q(ev,1)+' على ISO 100.');
+    var sub=T('That is '+scene(ev)+'. The same scene at the same settings always lands near the same number.','ده يعني '+scene(ev)+'. نفس المشهد بنفس الإعدادات دايمًا بيوصل لنفس الرقم تقريبًا.');
+    outEv.innerHTML=verdict(cls, T('LIGHT','النور'), head, sub)+
+      kpis([
+        [T('Exposure value','رقم التعريض'), q(ev,1)],
+        [T('Aperture','الفتحة'), iso('f/'+num(N,1))],
+        [T('Shutter','الشتر'), shutterStr(t)],
+        [T('ISO','الحساسية'), q(S,0)],
+        [T('Hole in the lens','فتحة العدسة'), mm(50/N,1), T('on a 50 mm lens','على عدسة 50 مم')]
+      ]);
+    evNote.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? q(N,1)+'² ÷ '+q(t,4)+' = '+q(N*N/t,1)+'، واللوغاريتم بتاعه '+q(Math.log2(N*N/t),2)+'، ناقص '+q(Math.log2(S/100),1)+' (الحساسية '+q(S,0)+') = '+q(ev,2)+'.'
+        : num(N,1)+' squared divided by '+num(t,4)+' is '+num(N*N/t,1)+', its base 2 logarithm is '+num(Math.log2(N*N/t),2)+', minus '+num(Math.log2(S/100),1)+' for ISO '+num(S,0)+' gives '+num(ev,2)+'.');
+    var aps=[1.4,2,2.8,4,5.6,8,11];
+    evWrap.innerHTML='<table class="tbl"><thead><tr><th>'+T('Aperture','الفتحة')+'</th><th>'+T('Shutter for the same photo','الشتر لنفس الصورة')+'</th><th>'+T('What changes','اللي بيتغير')+'</th></tr></thead><tbody>'+
+      aps.map(function(f){
+        var tt=f*f/Math.pow(2,e);
+        var note = f<N?T('more blur behind the subject','بوكيه أكتر ورا اللي بتصوره'):(f>N?T('more of the scene in focus','جزء أكبر من المشهد يبان حاد'):T('your setting','إعدادك'));
+        return '<tr><td class="n">'+iso('f/'+num(f,1))+'</td><td class="n">'+shutterStr(tt)+'</td><td>'+note+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('At ISO '+num(S,0)+', each aperture with the shutter that keeps exposure value '+num(ev,1)+'. Long shutters blur movement, which is the real cost of stopping down.','على ISO '+num(S,0)+'، كل فتحة مع الشتر اللي بيحافظ على رقم التعريض '+num(ev,1)+'. الشتر الطويل بيعمل اهتزاز للحركة، وده الثمن الحقيقي لتضييق الفتحة.')+'</p>';
+  }
+
+  function renderPrint(){
+    var mp=parseFloat(mpEl.value), ppi=parseFloat(ppiEl.value);
+    if(!(mp>0)) mp=24;
+    if(!(ppi>0)) ppi=300;
+    var parts=arEl.value.split(':'), a=parseFloat(parts[0]), b=parseFloat(parts[1]);
+    var wpx=Math.sqrt(mp*1e6*a/b), hpx=wpx*b/a;
+    var wcm=wpx/ppi*2.54, hcm=hpx/ppi*2.54;
+    var cls = ppi>=240?'v-ok':(ppi>=140?'v-warn':'v-bad');
+    var head=T('At '+num(ppi,0)+' ppi you can print '+num(wcm,1)+' by '+num(hcm,1)+' cm.','على '+q(ppi,0)+' ppi تقدر تطبع '+q(wcm,1)+' × '+q(hcm,1)+' سم.');
+    var sub = ppi>=240
+      ? T('That is a print you can hold and read up close.','دي طباعة تقدر تمسكها وتشوفها من قريب.')
+      : (ppi>=140? T('Fine for a poster or a framed print on a wall, viewed from a metre or two.','مناسبة لبوستر أو برواز على الحيطة، بتتشاهد من متر أو اتنين.')
+        : T('Below 140 ppi the pixels start to show even at wall distance.','تحت 140 ppi البكسلات بتبان حتى من بعيد.'));
+    outP.innerHTML=verdict(cls, T('PRINT','الطباعة'), head, sub)+
+      kpis([
+        [T('Pixels','بكسلات'), q(wpx,0)+' × '+q(hpx,0)],
+        [T('Width','العرض'), q(wcm,1)+' cm'],
+        [T('Height','الطول'), q(hcm,1)+' cm'],
+        [T('Megapixels','ميجابكسل'), q(mp,1)],
+        [T('Resolution','الدقة'), q(ppi,0)+' ppi']
+      ]);
+    printNote.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? q(mp,1)+' ميجابكسل على '+arEl.value+' = '+q(wpx,0)+'×'+q(hpx,0)+' بكسل. ÷ '+q(ppi,0)+' ppi = '+q(wpx/ppi,1)+' بوصة، ×2.54 = '+q(wcm,1)+' سم.'
+        : num(mp,1)+' megapixels at '+arEl.value+' is '+num(wpx,0)+' by '+num(hpx,0)+' pixels. Divided by '+num(ppi,0)+' ppi that is '+num(wpx/ppi,1)+' inches, times 2.54, so '+num(wcm,1)+' cm.');
+    var rows=[[300,T('hand print','طباعة في اليد')],[200,T('framed print','برواز')],[150,T('poster on a wall','بوستر على الحيطة')]];
+    printWrap.innerHTML='<table class="tbl"><thead><tr><th>'+T('Resolution','الدقة')+'</th><th>'+T('Largest print','أكبر مقاس')+'</th><th>'+T('Good for','مناسبة لـ')+'</th></tr></thead><tbody>'+
+      rows.map(function(r){
+        return '<tr><td class="n">'+q(r[0],0)+' ppi</td><td class="n">'+q(wpx/r[0]*2.54,1)+' × '+q(hpx/r[0]*2.54,1)+' cm</td><td>'+r[1]+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('The same '+num(mp,1)+' megapixels at three print resolutions. Nothing is gained by asking for more ppi than the file has pixels for.','نفس الـ'+num(mp,1)+' ميجابكسل على تلات دقات طباعة. مفيش مكسب من طلب ppi أكتر من بكسلات الملف.')+'</p>';
+  }
+
+  function renderFrame(){
+    var f=parseFloat(flEl.value), sw=parseFloat(senEl.value), subj=parseFloat(subEl.value);
+    if(!(f>0)) f=50;
+    if(!(sw>0)) sw=36;
+    if(!(subj>0)) subj=1.8;
+    var dist=f*subj/sw;
+    var aov=2*Math.atan(sw/(2*f))*180/Math.PI;
+    var cls = dist<1?'v-warn':(dist<=8?'v-ok':'v-warn');
+    var head=T('Stand '+num(dist,2)+' m away to fill the frame.','قف على '+q(dist,2)+' متر عشان تملأ الكادر.');
+    var sub=T('That is '+num(aov,1)+' degrees across, with a '+num(f,0)+' mm lens on a '+num(sw,1)+' mm sensor.',
+              'ده '+q(aov,1)+' درجة عرض، بعدسة '+q(f,0)+' مم على حساس '+q(sw,1)+' مم.');
+    outF.innerHTML=verdict(cls, T('FRAMING','الكادر'), head, sub)+
+      kpis([
+        [T('Distance','المسافة'), q(dist,2)+' m'],
+        [T('Angle of view','زاوية الرؤية'), q(aov,1)+'°'],
+        [T('Focal length','البعد البؤري'), mm(f,0)],
+        [T('Sensor width','عرض الحساس'), mm(sw,1)]
+      ]);
+    frameNote.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? q(f,0)+' مم × '+q(subj,2)+' متر ÷ '+q(sw,1)+' مم = '+q(dist,2)+' متر. الزاوية = 2 × arctan('+q(sw,1)+' ÷ (2×'+q(f,0)+')) = '+q(aov,1)+'°.'
+        : num(f,0)+' mm times '+num(subj,2)+' m divided by '+num(sw,1)+' mm is '+num(dist,2)+' m. The angle is 2 times arctan('+num(sw,1)+' divided by 2 times '+num(f,0)+'), which is '+num(aov,1)+' degrees.');
+    var lenses=[24,35,50,85,135];
+    frameWrap.innerHTML='<table class="tbl"><thead><tr><th>'+T('Lens','العدسة')+'</th><th>'+T('Distance to fill the frame','المسافة لملء الكادر')+'</th><th>'+T('Angle of view','زاوية الرؤية')+'</th></tr></thead><tbody>'+
+      lenses.map(function(l){
+        var d=l*subj/sw, av=2*Math.atan(sw/(2*l))*180/Math.PI;
+        return '<tr><td class="n">'+mm(l,0)+'</td><td class="n">'+q(d,2)+' m</td><td class="n">'+q(av,1)+'°</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('Same '+num(subj,2)+' m subject, same sensor, five lenses. Doubling the focal length doubles the distance you need.','نفس اللي بتصوره ('+num(subj,2)+' متر) ونفس الحساس وخمس عدسات. تضعيف البعد البؤري بيضاعف المسافة.')+'</p>';
+  }
+
+  function render(){
+    if(state.tab==='ev') renderEv();
+    if(state.tab==='print') renderPrint();
+    if(state.tab==='frame') renderFrame();
+  }
+  function show(tab){
+    state.tab=tab;
+    ['ev','print','frame'].forEach(function(k){ document.getElementById('pane-'+k).hidden=(k!==tab); });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-tab')===tab?'true':'false');
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.addEventListener('click',function(){ show(b.getAttribute('data-tab')); });
+  });
+  [apEl,shEl,isoEl,mpEl,arEl,ppiEl,flEl,senEl,subEl].forEach(function(el){
+    el.addEventListener('input',render); el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ render(); });
+
+  var wanted=new URLSearchParams(location.search).get('tab');
+  show(wanted==='print'||wanted==='frame'?wanted:'ev');
+})();
+</script>
+</body>
+</html>

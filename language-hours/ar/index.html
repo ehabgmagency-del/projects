@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة ساعات اللغة · كام ساعة للمستوى اللي بعده</title>
+<meta name="title-en" data-title-en="Language hours planner · hours to the next level, reading coverage, speaking time" data-title-ar="مخطط ساعات اللغة · ساعات المستوى اللي بعده، وتغطية القراءة، ووقت الكلام">
+<meta name="description" content="حاسبة اللغة: ساعات الدراسة بين مستويين والتاريخ اللي توصل فيه على سرعتك الأسبوعية، ونسبة الكلمات اللي تعرفها في الصفحة، والمدة اللي السكريبت بياخدها في الكلام.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/projects/language-hours/ar/">
+<meta property="og:title" content="خطة ساعات اللغة · كام ساعة للمستوى اللي بعده">
+<meta property="og:description" content="حاسبة اللغة: ساعات الدراسة بين مستويين والتاريخ اللي توصل فيه على سرعتك الأسبوعية، ونسبة الكلمات اللي تعرفها في الصفحة، والمدة اللي السكريبت بياخدها في الكلام.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehabgmagency-del.github.io/projects/language-hours/ar/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tbl-wrap{overflow-x:auto;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+  table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+  table.tbl th{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);font-weight:700;white-space:nowrap}
+  table.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0}
+  .bar-track{height:10px;border-radius:999px;background:#e9ecf3;overflow:hidden;margin:16px 0 6px}
+  .bar-fill{height:100%;background:var(--acc);border-radius:999px}
+  .bar-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Language hours planner","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Study hours between two CEFR levels with the date you reach the target at your weekly pace, the share of words you know on a page, and how long a script takes to say.","url":"https://ehabgmagency-del.github.io/projects/language-hours/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"inLanguage": "ar",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "الوصول لـB1 أو B2 بياخد كام ساعة؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "ساعات الكورس الموجّه من الصفر تقريباً: 100 لـA1، و200 لـA2، و400 لـB1، و600 لـB2، و900 لـC1، و1200 لـC2 للغة أوروبية قريبة من الإنجليزي. يعني من A2 لـB1 حوالي 200 ساعة دراسة موجّهة، واللي على 5 ساعات في الأسبوع تبقى 40 أسبوع."
+}
+},
+{
+"@type": "Question",
+"name": "أقدر أستحمل كام كلمة جديدة في الصفحة؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "التغطية هي نسبة الكلمات اللي تعرفها. حوالي 98% قراية مستقلة مريحة، يعني خمس كلمات جديدة في 250، و95% شغل تقيل محتاج قاموس كل فقرة. وتحت 95% أغلب المتعلمين بيسيبوا القراية للمعنى ويبدأوا يفكوا حرف حرف."
+}
+},
+{
+"@type": "Question",
+"name": "السكريبت بياخد وقت قد إيه في الكلام؟",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "الكلام العادي حوالي 130 كلمة في الدقيقة، والعرض الواضح من 100 لـ120، وقارئ الأخبار السريع 160 وأكتر. سكريبت 350 كلمة يبقى حوالي دقيقتين و42 ثانية على 130 كلمة في الدقيقة."
+}
+}
+]
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://ehabgmagency-del.github.io/projects/language-hours/">
+<link rel="alternate" hreflang="ar" href="https://ehabgmagency-del.github.io/projects/language-hours/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ehabgmagency-del.github.io/projects/language-hours/">
+<!--seo-graph--><script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.ehabgmagency.online/#org", "name": "EhabGM & El7elm", "alternateName": "EhabGM Agency", "url": "https://www.ehabgmagency.online", "founder": {"@id": "https://www.ehabgmagency.online/#ehab"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+201022679250", "contactType": "customer service", "areaServed": "EG"}, "sameAs": ["https://www.ehabgmagency.online"]}, {"@type": "Person", "@id": "https://www.ehabgmagency.online/#ehab", "name": "Ehab Mohamed", "jobTitle": "Founder, EhabGM Agency", "url": "https://www.ehabgmagency.online", "worksFor": {"@id": "https://www.ehabgmagency.online/#org"}}, {"@type": "WebApplication", "name": "Language hours planner · hours to the next level, reading coverage, speaking time", "alternateName": "حاسبة ساعات اللغة", "url": "https://ehabgmagency-del.github.io/projects/language-hours/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": ["ar", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "كام ساعة محتاج توصل لمستوى معين في لغة.", "author": {"@id": "https://www.ehabgmagency.online/#ehab"}, "publisher": {"@id": "https://www.ehabgmagency.online/#org"}, "isPartOf": {"@type": "WebSite", "name": "EhabGM tools", "url": "https://ehabgmagency-del.github.io/projects/"}, "about": [{"@type": "WebApplication", "name": "حاسبة وقت التحميل", "url": "https://ehabgmagency-del.github.io/projects/download-time/"}, {"@type": "WebApplication", "name": "حاسبة الدرجة النهائية", "url": "https://ehabgmagency-del.github.io/projects/final-grade/"}, {"@type": "WebApplication", "name": "حاسبة تدريب الموسيقى", "url": "https://ehabgmagency-del.github.io/projects/music-practice/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدوات EhabGM", "item": "https://ehabgmagency-del.github.io/projects/"}, {"@type": "ListItem", "position": 2, "name": "دراسة ونت", "item": "https://ehabgmagency-del.github.io/projects/#study"}, {"@type": "ListItem", "position": 3, "name": "حاسبة ساعات اللغة", "item": "https://ehabgmagency-del.github.io/projects/language-hours/"}]}]}
+</script><!--/seo-graph-->
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><i></i> EhabGM tools</a>
+  <nav>
+    <a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>
+    <a href="https://www.ehabgmagency.online">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="How many hours until the next level?" data-ar="كام ساعة للِڤل اللي بعد كده؟">كام ساعة للِڤل اللي بعد كده؟</h1>
+  <p class="sub" data-en="Learning a language is mostly a count of hours, and hours are something you can plan. This turns a level gap into hours and a finish date at your own weekly pace, checks whether the page in front of you is readable yet, and says how long a script takes to say out loud." data-ar="تعلّم لغة في الأساس عدد ساعات، والساعات حاجة تقدر تخططها. الأداة بتحوّل الفرق بين لِڤلين لساعات وتاريخ خلاص بإيقاعك الأسبوعي، وبتقولك الصفحة اللي قدامك تتقرا ولا لأ، وبتقول النص بياخد وقت قد إيه لما تقوله بصوتك.">تعلّم لغة في الأساس عدد ساعات، والساعات حاجة تقدر تخططها. الأداة بتحوّل الفرق بين لِڤلين لساعات وتاريخ خلاص بإيقاعك الأسبوعي، وبتقولك الصفحة اللي قدامك تتقرا ولا لأ، وبتقول النص بياخد وقت قد إيه لما تقوله بصوتك.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button data-tab="hours" aria-pressed="true" data-en="Hours to the level" data-ar="ساعات للِڤل">ساعات للِڤل</button>
+      <button data-tab="read" aria-pressed="false" data-en="Reading coverage" data-ar="تغطية القراءة">تغطية القراءة</button>
+      <button data-tab="speak" aria-pressed="false" data-en="Speaking time" data-ar="وقت الكلام">وقت الكلام</button>
+    </div>
+
+    <div id="pane-hours">
+      <div class="grid g2">
+        <div class="field"><label for="from" data-en="Level you are at now" data-ar="اللِڤل اللي إنت فيه دلوقتي">اللِڤل اللي إنت فيه دلوقتي</label>
+          <select id="from"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select></div>
+        <div class="field"><label for="to" data-en="Level you want" data-ar="اللِڤل اللي عايزه">اللِڤل اللي عايزه</label>
+          <select id="to"><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+        <div class="field"><label for="perweek" data-en="Hours a week you can really give it" data-ar="ساعات في الأسبوع تقدر تديها فعلًا">ساعات في الأسبوع تقدر تديها فعلًا</label><input type="number" id="perweek" value="5" min="0.5" max="40" step="0.5"></div>
+        <div class="field"><label for="startdate" data-en="Start date" data-ar="تاريخ البداية">تاريخ البداية</label><input type="date" id="startdate"></div>
+      </div>
+      <p class="hint" data-en="The hours are guided course hours from zero, the usual figures for a European language close to English. A language far from English, or study without a course, usually takes more." data-ar="الساعات دي ساعات كورس من الصفر، الأرقام المعتادة للغات الأوروبية القريبة من الإنجليزي. لغة بعيدة عن الإنجليزي، أو مذاكرة من غير كورس، عادة بتاخد أكتر.">الساعات دي ساعات كورس من الصفر، الأرقام المعتادة للغات الأوروبية القريبة من الإنجليزي. لغة بعيدة عن الإنجليزي، أو مذاكرة من غير كورس، عادة بتاخد أكتر.</p>
+      <div class="out" id="out-hours"></div>
+      <p class="note" id="hoursNote"></p>
+    </div>
+
+    <div id="pane-read" hidden>
+      <div class="grid g2">
+        <div class="field"><label for="words" data-en="Words on the page" data-ar="كلمات في الصفحة">كلمات في الصفحة</label><input type="number" id="words" value="250" min="20" max="2000" step="10"></div>
+        <div class="field"><label for="unknown" data-en="Words you do not know on it" data-ar="كلمات مش عارفها فيها">كلمات مش عارفها فيها</label><input type="number" id="unknown" value="12" min="0" max="2000" step="1"></div>
+      </div>
+      <p class="hint" data-en="Count a page you are actually reading, not a textbook page with a glossary. Proper names you recognise count as known." data-ar="عدّ صفحة بتقراها فعلًا، مش صفحة كتاب مدرسي فيها قاموس. الأسماء اللي تعرفها بتتحسب معروفة.">عدّ صفحة بتقراها فعلًا، مش صفحة كتاب مدرسي فيها قاموس. الأسماء اللي تعرفها بتتحسب معروفة.</p>
+      <div class="out" id="out-read"></div>
+      <p class="note" id="readNote"></p>
+      <div class="tbl-wrap" id="coverageWrap"></div>
+    </div>
+
+    <div id="pane-speak" hidden>
+      <div class="grid g2">
+        <div class="field"><label for="script" data-en="Words in the script" data-ar="كلمات في النص">كلمات في النص</label><input type="number" id="script" value="350" min="1" max="20000" step="10"></div>
+        <div class="field"><label for="rate" data-en="Your speaking rate (words a minute)" data-ar="سرعة كلامك (كلمة في الدقيقة)">سرعة كلامك (كلمة في الدقيقة)</label><input type="number" id="rate" value="130" min="60" max="260" step="5"></div>
+      </div>
+      <p class="hint" data-en="Conversation runs about 130 words a minute. A clear talk to an audience is slower, 100 to 120, because you pause. Arabic and English scripts both count by word." data-ar="الكلام العادي حوالي 130 كلمة في الدقيقة. الكلام الواضح قدام ناس أبطأ، 100 لـ120، لأنك بتقف. العربي والإنجليزي الاتنين بيتحسبوا بالكلمة.">الكلام العادي حوالي 130 كلمة في الدقيقة. الكلام الواضح قدام ناس أبطأ، 100 لـ120، لأنك بتقف. العربي والإنجليزي الاتنين بيتحسبوا بالكلمة.</p>
+      <div class="out" id="out-speak"></div>
+      <p class="note" id="speakNote"></p>
+      <div class="tbl-wrap" id="rateWrap"></div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the numbers are what they are" data-ar="الأرقام دي جاية منين">الأرقام دي جاية منين</h2>
+    <p data-en="Language levels are not a mood, they are a description of what you can do, and the guided hours behind them are surprisingly stable: about 100 hours from zero to A1, 200 to A2, 400 to B1, 600 to B2, 900 to C1 and 1200 to C2 for a European language close to English. The gap between two levels is the difference of those figures, so A2 to B1 is 200 hours. That is why the honest answer to how long it takes is a division: hours needed divided by hours a week." data-ar="مستويات اللغة مش إحساس، هي وصف للي تقدر تعمله، والساعات اللي وراها ثابتة بشكل مفاجئ: حوالي 100 ساعة من الصفر لـA1، و200 لـA2، و400 لـB1، و600 لـB2، و900 لـC1، و1200 لـC2 للغات الأوروبية القريبة من الإنجليزي. الفرق بين لِڤلين هو فرق الأرقام دي، فمن A2 لـB1 يعني 200 ساعة. وعشان كده الإجابة الأمينة على «بتاخد وقت قد إيه» هي قسمة: الساعات المطلوبة ÷ الساعات في الأسبوع.">مستويات اللغة مش إحساس، هي وصف للي تقدر تعمله، والساعات اللي وراها ثابتة بشكل مفاجئ: حوالي 100 ساعة من الصفر لـA1، و200 لـA2، و400 لـB1، و600 لـB2، و900 لـC1، و1200 لـC2 للغات الأوروبية القريبة من الإنجليزي. الفرق بين لِڤلين هو فرق الأرقام دي، فمن A2 لـB1 يعني 200 ساعة. وعشان كده الإجابة الأمينة على «بتاخد وقت قد إيه» هي قسمة: الساعات المطلوبة ÷ الساعات في الأسبوع.</p>
+    <p data-en="Reading is a coverage problem. Coverage is the share of the words on the page you already know, and it decides whether you read for meaning or stop at every line. At 98 percent, about five unknown words in 250, reading flows. At 95 percent it is work, but it is the level where you still learn the most. Below 95 percent the page is usually above you and the useful move is an easier text, not more willpower." data-ar="القراءة مسألة تغطية. التغطية هي نسبة الكلمات اللي تعرفها في الصفحة، وهي اللي بتحدد إذا كنت بتقرا للمعنى ولا بتقف عند كل سطر. على 98%، يعني حوالي 5 كلمات مش معروفة في 250، القراءة بتمشي. على 95% بتبقى شغل، بس ده المستوى اللي بتتعلم فيه أكتر. تحت 95% الصفحة عادة أعلى من مستواك، والتصرف المفيد نص أسهل، مش إرادة أكتر.">القراءة مسألة تغطية. التغطية هي نسبة الكلمات اللي تعرفها في الصفحة، وهي اللي بتحدد إذا كنت بتقرا للمعنى ولا بتقف عند كل سطر. على 98%، يعني حوالي 5 كلمات مش معروفة في 250، القراءة بتمشي. على 95% بتبقى شغل، بس ده المستوى اللي بتتعلم فيه أكتر. تحت 95% الصفحة عادة أعلى من مستواك، والتصرف المفيد نص أسهل، مش إرادة أكتر.</p>
+    <p data-en="Speaking time is words divided by rate. The rate matters more than people expect: the same 350 word script is 3 minutes 30 at 100 words a minute and 2 minutes 11 at 160. Rehearsing against a clock is the only way to find out which one you are, and it is also how you find out that the script is too long for the slot." data-ar="وقت الكلام هو الكلمات ÷ السرعة. السرعة أهم مما الناس متوقعة: نفس النص 350 كلمة بياخد 3 دقايق و30 على 100 كلمة في الدقيقة، و2 دقيقة و11 على 160. التدريب على ساعة هو الطريقة الوحيدة تعرف إنت فين، وهي كمان اللي بتوريك إن النص طويل على الوقت المتاح.">وقت الكلام هو الكلمات ÷ السرعة. السرعة أهم مما الناس متوقعة: نفس النص 350 كلمة بياخد 3 دقايق و30 على 100 كلمة في الدقيقة، و2 دقيقة و11 على 160. التدريب على ساعة هو الطريقة الوحيدة تعرف إنت فين، وهي كمان اللي بتوريك إن النص طويل على الوقت المتاح.</p>
+  </section>
+</main>
+
+<!--seo-links--><section class="byline" style="margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fbfbfd"><p style="margin:0 0 10px;font-size:14.5px;line-height:1.6" data-en="Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup." data-ar="الأداة دي صنعها EhabGM، مطبعة واستوديو تصميم في حلوان، القاهرة، وبيعمل الأدوات دي بين الشغل. كل رقم بيتحسب جوه المتصفح: مفيش حاجة بتتبعت ولا فيه تسجيل.">Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup.</p><p style="margin:0;font-size:14px" data-en="Related: " data-ar="أدوات قريبة: ">Related: </p><p style="margin:8px 0 0;font-size:14px;display:flex;gap:14px;flex-wrap:wrap"><a href="../download-time/" data-en="Download time &amp; storage calculator" data-ar="حاسبة وقت التحميل">حاسبة وقت التحميل</a><a href="../final-grade/" data-en="Final grade calculator" data-ar="حاسبة الدرجة النهائية">حاسبة الدرجة النهائية</a><a href="../music-practice/" data-en="Music practice planner" data-ar="حاسبة تدريب الموسيقى">حاسبة تدريب الموسيقى</a><a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a><a href="https://www.ehabgmagency.online" data-en="EhabGM services" data-ar="خدمات EhabGM">EhabGM services</a></p></section><!--/seo-links-->
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var L=function(){return document.documentElement.lang==='ar'?'ar':'en';};
+  var T=function(en,ar){return L()==='ar'?ar:en;};
+  var ISO='\u2066', ISOE='\u2069';
+  function num(v,d){
+    if(!isFinite(v)) return '—';
+    var s=Number(v).toFixed(d==null?0:d);
+    var p=s.split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return p.join('.');
+  }
+  function q(v,d){ var s=num(v,d); return L()==='ar'?ISO+s+ISOE:s; }
+  function dur(mins){
+    mins=Math.max(0,Math.round(mins));
+    var h=Math.floor(mins/60), m=mins%60;
+    if(L()==='ar'){
+      var hs=h===0?'':(h===1?'ساعة':(h===2?'ساعتين':(h<=10?q(h,0)+' ساعات':q(h,0)+' ساعة')));
+      var ms=m===0?'':(m===1?'دقيقة':(m===2?'دقيقتين':(m<=10?q(m,0)+' دقايق':q(m,0)+' دقيقة')));
+      if(hs&&ms) return hs+' و'+ms;
+      return hs||ms||q(0,0)+' دقيقة';
+    }
+    if(h===0) return m+(m===1?' minute':' minutes');
+    if(m===0) return h+(h===1?' hour':' hours');
+    return h+(h===1?' hour':' hours')+' and '+m+(m===1?' minute':' minutes');
+  }
+  function durMin(minutes){
+    if(minutes>=10||minutes<=0) return dur(minutes);
+    var m=Math.floor(minutes), sec=Math.round((minutes-m)*60);
+    if(sec===60){ m++; sec=0; }
+    if(L()==='ar'){
+      var ms=m===0?'':(m===1?'دقيقة':(m===2?'دقيقتين':q(m,0)+' دقايق'));
+      var ss=sec===0?'':(sec===1?'ثانية':(sec===2?'ثانيتين':(sec<=10?q(sec,0)+' ثواني':q(sec,0)+' ثانية')));
+      if(ms&&ss) return ms+' و'+ss;
+      return ms||ss||q(0,0)+' ثانية';
+    }
+    if(m===0) return sec+(sec===1?' second':' seconds');
+    if(sec===0) return m+(m===1?' minute':' minutes');
+    return m+(m===1?' minute':' minutes')+' and '+sec+(sec===1?' second':' seconds');
+  }
+  function weeksWord(w){
+    w=Math.round(w);
+    if(L()==='ar') return w===1?'أسبوع':(w===2?'أسبوعين':(w<=10?q(w,0)+' أسابيع':q(w,0)+' أسبوع'));
+    return w+(w===1?' week':' weeks');
+  }
+  function monthsWord(m){
+    m=Math.round(m);
+    if(L()==='ar') return m===1?'شهر':(m===2?'شهرين':(m<=10?q(m,0)+' شهور':q(m,0)+' شهر'));
+    return m+(m===1?' month':' months');
+  }
+  var MN_en=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MN_ar=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function dateStr(d){
+    var s=q(d.getDate(),0)+' '+((L()==='ar')?MN_ar[d.getMonth()]:MN_en[d.getMonth()])+' '+ISO+d.getFullYear()+ISOE;
+    return s;
+  }
+  var HOURS={A1:100,A2:200,B1:400,B2:600,C1:900,C2:1200};
+
+  var fromEl=document.getElementById('from'), toEl=document.getElementById('to'),
+      perEl=document.getElementById('perweek'), startEl=document.getElementById('startdate');
+  var wordsEl=document.getElementById('words'), unknownEl=document.getElementById('unknown');
+  var scriptEl=document.getElementById('script'), rateEl=document.getElementById('rate');
+  var outH=document.getElementById('out-hours'), noteH=document.getElementById('hoursNote');
+  var outR=document.getElementById('out-read'), noteR=document.getElementById('readNote'), covWrap=document.getElementById('coverageWrap');
+  var outS=document.getElementById('out-speak'), noteS=document.getElementById('speakNote'), rateWrap=document.getElementById('rateWrap');
+  var state={tab:'hours'};
+
+  function kpis(rows){
+    return '<div class="kpis">'+rows.map(function(r){return '<div class="kpi"><span>'+r[0]+'</span><strong>'+r[1]+'</strong>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div>';}).join('')+'</div>';
+  }
+  function verdict(cls,badge,h,p){
+    return '<div class="verdict '+cls+'"><span class="badge">'+badge+'</span><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div>';
+  }
+
+  function renderHours(){
+    var f=fromEl.value, t=toEl.value;
+    var per=parseFloat(perEl.value);
+    if(!(per>0)||!isFinite(per)) per=5;
+    var start=new Date((startEl.value||'')+'T00:00:00');
+    if(isNaN(start.getTime())) start=new Date();
+    if(HOURS[t]<=HOURS[f]){
+      outH.innerHTML=verdict('v-bad', T('LEVELS','اللِڤلات'), T('The level you want is not above the one you are at.','اللِڤل اللي عايزه مش أعلى من اللي إنت فيه.'),'');
+      noteH.textContent=''; return;
+    }
+    var need=HOURS[t]-HOURS[f];
+    var weeks=need/per;
+    var months=weeks*7/30.44;
+    var finish=new Date(start.getTime()+Math.round(weeks*7)*86400000);
+    var cls = weeks<=26?'v-ok':(weeks<=78?'v-warn':'v-bad');
+    var perD=Math.abs(per-Math.round(per))<0.05?0:1;
+    var head=T('That is '+num(need,0)+' hours, about '+weeksWord(weeks)+' at '+num(per,perD)+' a week.',
+               'ده '+q(need,0)+' ساعة، حوالي '+weeksWord(weeks)+' على '+q(per,perD)+' ساعة في الأسبوع.');
+    var sub=T('Starting '+dateStr(start)+', you get there around '+dateStr(finish)+'. That is '+num(months,1)+' months of steady work.',
+              'لو بدأت '+dateStr(start)+'، بتوصل حوالي '+dateStr(finish)+'. يعني '+q(months,1)+' شهر شغل منتظم.');
+    outH.innerHTML=verdict(cls, T('THE GAP','الفرق'), head, sub)+
+      '<div class="bar-track"><div class="bar-fill" style="width:'+Math.min(100,Math.round(HOURS[f]/HOURS[t]*100))+'%"></div></div>'+
+      '<div class="bar-legend"><span>'+T(f+' done','خلصت '+f)+'</span><span>'+T(t+' target','الهدف '+t)+'</span></div>'+
+      kpis([
+        [T('Hours needed','الساعات المطلوبة'), q(need,0)],
+        [T('Weeks','أسابيع'), q(weeks,0)],
+        [T('Months','شهور'), q(months,1)],
+        [T('Finish','الخلاص'), dateStr(finish)],
+        [T('A day','في اليوم'), dur(need/(weeks*7)*60)]
+      ]);
+    noteH.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? 'اللِڤل '+t+' يعني '+q(HOURS[t],0)+' ساعة من الصفر، وإنت عند '+f+' يعني '+q(HOURS[f],0)+'، الفرق '+q(need,0)+' ساعة. ÷ '+q(per,perD)+' ساعة في الأسبوع = '+q(weeks,1)+' أسبوع، يعني '+q(weeks*7,0)+' يوم من '+dateStr(start)+'.'
+        : 'Level '+t+' is '+num(HOURS[t],0)+' hours from zero and level '+f+' is '+num(HOURS[f],0)+', so the gap is '+num(need,0)+' hours. Divided by '+num(per,perD)+' hours a week that is '+num(weeks,1)+' weeks, or '+num(weeks*7,0)+' days from '+dateStr(start)+'.');
+  }
+
+  function renderRead(){
+    var w=parseFloat(wordsEl.value), u=parseFloat(unknownEl.value);
+    if(!(w>0)) w=250;
+    if(!(u>=0)) u=0;
+    if(u>w) u=w;
+    var cov=(w-u)/w*100;
+    var cls = cov>=98?'v-ok':(cov>=95?'v-warn':'v-bad');
+    var label = cov>=98?T('Comfortable','مريحة'):(cov>=95?T('Hard but useful','صعبة ومفيدة'):T('Above your level','أعلى من مستواك'));
+    var head=T(num(cov,1)+' percent of the page is already yours.','أنت عارف '+q(cov,1)+'% من الصفحة أصلًا.');
+    var sub;
+    if(cov>=98) sub=T('At this coverage you can read for meaning and let the odd word pass. This is the level where reading becomes practice instead of study.','على التغطية دي بتقرا للمعنى وبتسيب الكلمة الغريبة تعدي. ده المستوى اللي القراءة فيه بتبقى تدريب مش مذاكرة.');
+    else if(cov>=95) sub=T('This is work but it is the range where you learn fastest. Keep a phone dictionary for the '+num(u,0)+' words and read a little every day.','دي شغل بس دي أكتر منطقة بتتعلم فيها. سيب قاموس على الموبايل للـ'+q(u,0)+' كلمة واقرا شوية كل يوم.');
+    else sub=T('Too many unknown words for the page to teach you anything except frustration. Drop to an easier text; come back to this one later.','كلمات كتير مش معروفة لدرجة إن الصفحة مش هتعلمك حاجة غير الزهق. انزل لنص أسهل وارجع للنص ده بعدين.');
+    var targetUnknown=Math.max(0,Math.round(w*0.02));
+    var learn=Math.max(0,Math.round(u-targetUnknown));
+    outR.innerHTML=verdict(cls, label, head, sub)+
+      kpis([
+        [T('Coverage','التغطية'), q(cov,1)+'%'],
+        [T('Known words','كلمات تعرفها'), q(w-u,0)],
+        [T('Unknown words','كلمات مش عارفها'), q(u,0)],
+        [T('For 98% you need','عشان 98% محتاج'), q(targetUnknown,0), T('unknown words a page','كلمة مش معروفة في الصفحة')],
+        [T('Words to pick up','كلمات تتعلمها'), q(learn,0)]
+      ]);
+    noteR.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? '('+q(w,0)+' − '+q(u,0)+') ÷ '+q(w,0)+' = '+q(cov,1)+'%. عشان توصل 98% لازم الكلمات المجهولة تبقى '+q(targetUnknown,0)+' في الصفحة، يعني تتعلم '+q(learn,0)+' منها.'
+        : '('+num(w,0)+' minus '+num(u,0)+') divided by '+num(w,0)+' is '+num(cov,1)+' percent. For 98 percent the unknown count has to be '+num(targetUnknown,0)+' on that page, so '+num(learn,0)+' words are the gap.');
+    var rows=[[98,0.02],[97,0.03],[95,0.05],[90,0.10]];
+    covWrap.innerHTML='<table class="tbl"><thead><tr><th>'+T('Coverage','التغطية')+'</th><th>'+T('Unknown on your page','مجهول في صفحتك')+'</th><th>'+T('What it feels like','إحساسها إيه')+'</th></tr></thead><tbody>'+
+      rows.map(function(r){
+        var unk=Math.round(w*r[1]);
+        var feel=r[0]>=98?T('Independent reading','قراءة مستقلة'):(r[0]>=96?T('Nearly independent, light study','قريبة من المستقلة، مذاكرة خفيفة'):(r[0]>=93?T('Study reading, you learn most here','قراءة بمذاكرة، بتتعلم أكتر هنا'):(r[0]>=90?T('Heavy going, dictionary in hand','تقيلة، والقاموس في إيدك'):T('Too hard to enjoy','أصعب من إنك تستمتع'))));
+        return '<tr><td class="n">'+q(r[0],0)+'%</td><td class="n">'+q(unk,0)+' '+T('words','كلمة')+'</td><td>'+feel+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('The same page of '+num(w,0)+' words at four coverage levels, so you can see what one more word in twenty changes.','نفس الصفحة ('+num(w,0)+' كلمة) على أربع مستويات تغطية، عشان تشوف الفرق اللي كلمة زيادة في عشرين بتعمله.')+'</p>';
+  }
+
+  function renderSpeak(){
+    var words=parseFloat(scriptEl.value), rate=parseFloat(rateEl.value);
+    if(!(words>0)) words=350;
+    if(!(rate>0)) rate=130;
+    var mins=words/rate;
+    var cls = rate<110?'v-ok':(rate<=145?'v-ok':'v-warn');
+    var head=T('Your script takes about '+durMin(mins)+' at '+num(rate,0)+' words a minute.',
+               'النص بتاعك بياخد حوالي '+durMin(mins)+' على '+q(rate,0)+' كلمة في الدقيقة.');
+    var sub=T('Add a breath every 40 or 50 words and a pause at each section break, which is where the extra half minute goes in a real room.',
+              'زوّد نفس كل 40 أو 50 كلمة ووقفة عند كل قسم، وهنا بيروح النص دقيقة الزيادة في القاعة الحقيقية.');
+    outS.innerHTML=verdict(cls, T('SAYING IT','لما تقوله'), head, sub)+
+      kpis([
+        [T('At your rate','على سرعتك'), durMin(mins)],
+        [T('Words','كلمات'), q(words,0)],
+        [T('Rate','السرعة'), q(rate,0)+' wpm'],
+        [T('Seconds a word','ثانية للكلمة'), q(60/rate,2)]
+      ]);
+    noteS.innerHTML='<b>'+T('With your numbers: ','بأرقامك: ')+'</b>'+
+      (L()==='ar'
+        ? q(words,0)+' كلمة ÷ '+q(rate,0)+' كلمة في الدقيقة = '+q(mins,2)+' دقيقة، يعني '+durMin(mins)+'.'
+        : num(words,0)+' words divided by '+num(rate,0)+' words a minute is '+num(mins,2)+' minutes, which is '+durMin(mins)+'.');
+    var rates=[[100,T('Slow and clear, for a big room','بطيء وواضح، لقاعة كبيرة')],[130,T('Conversation pace','سرعة الكلام العادي')],[160,T('Fast, news reader pace','سريع، زي قارئ نشرة')]];
+    rateWrap.innerHTML='<table class="tbl"><thead><tr><th>'+T('Rate','السرعة')+'</th><th>'+T('Your script takes','نصك بياخد')+'</th><th>'+T('Where it fits','تناسب إيه')+'</th></tr></thead><tbody>'+
+      rates.map(function(r){
+        return '<tr><td class="n">'+q(r[0],0)+' wpm</td><td class="n">'+durMin(words/r[0])+'</td><td>'+r[1]+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<p class="note">'+T('The same '+num(words,0)+' words at three rates. If the slot is fixed, the rate decides how much script fits.','نفس الـ'+num(words,0)+' كلمة على تلات سرعات. لو الوقت ثابت، السرعة هي اللي بتحدد النص يدخل قد إيه.')+'</p>';
+  }
+
+  function render(){
+    if(state.tab==='hours') renderHours();
+    if(state.tab==='read') renderRead();
+    if(state.tab==='speak') renderSpeak();
+  }
+  function show(tab){
+    state.tab=tab;
+    ['hours','read','speak'].forEach(function(k){ document.getElementById('pane-'+k).hidden=(k!==tab); });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-tab')===tab?'true':'false');
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.addEventListener('click',function(){ show(b.getAttribute('data-tab')); });
+  });
+  [fromEl,toEl,perEl,startEl,wordsEl,unknownEl,scriptEl,rateEl].forEach(function(el){
+    el.addEventListener('input',render); el.addEventListener('change',render);
+  });
+  document.addEventListener('langchange',function(){ render(); });
+
+  var today=new Date();
+  startEl.value=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
+  var wanted=new URLSearchParams(location.search).get('tab');
+  show(wanted==='read'||wanted==='speak'?wanted:'hours');
+})();
+</script>
+</body>
+</html>
